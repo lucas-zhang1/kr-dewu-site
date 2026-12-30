@@ -94,8 +94,15 @@
     }).catch(function () { return READONLY; });
   }
 
+  function bust(u) {
+    if (!u || u.indexOf('data/') < 0) return u;
+    if (u.indexOf('_v=') >= 0) return u;
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + '_v=' + Date.now();
+  }
+
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (/^data\//.test(url)) { input = bust(url); }
     var p = apiPath(url);
     if (p === null) return origFetch ? origFetch(input, init) : Promise.reject(new Error('no fetch'));
     var method = ((init && init.method) || 'GET').toUpperCase();
