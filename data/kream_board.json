@@ -1,6 +1,6 @@
 {
  "meta": {
-  "source_file": "collector/probes_v2/output/kream_rank_raw_20261230T085952Z.json",
+  "source_file": "collector/probes_v2/output/kream_rank_raw_cumulative_3batches_20261230T085952Z.json",
   "source_count": 115,
   "batch_count": 3,
   "batches": {
@@ -10,7 +10,7 @@
   },
   "snapshot_run": "dec-20261229T023216Z",
   "snapshot_file": "procurement/out/snapshots/dec-20261229T023216Z.json",
-  "generated_at": "2026-12-30T17:00:22+08:00",
+  "generated_at": "2026-12-30T17:00:53+08:00",
   "fx_krw_to_cny": 0.0050108,
   "fx_source": "中国外汇交易中心 2026-12-25 9:15 中间价：1元=199.57韩元",
   "quote_ready_count": 29,
@@ -49,7 +49,7 @@
   "covered_days": null,
   "attempts_today": 294,
   "consecutive_fail": null,
-  "last_batch_at": "2026-12-30 17:00:22",
+  "last_batch_at": "2026-12-30 17:00:53",
   "last_code": "OK",
   "channel": "reefapi"
  },
@@ -1198,7 +1198,7 @@
     "data_tag": null
    },
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "252714",
@@ -1604,7 +1604,7 @@
     "data_tag": null
    },
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "36753",
@@ -1691,7 +1691,7 @@
     "data_tag": null
    },
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "58098",
@@ -1778,7 +1778,7 @@
     "data_tag": null
    },
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "97785",
@@ -1865,7 +1865,7 @@
     "data_tag": null
    },
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "46020",
@@ -2700,7 +2700,7 @@
     "data_tag": null
    },
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "48453",
@@ -2787,7 +2787,7 @@
     "data_tag": null
    },
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "135056",
@@ -2874,7 +2874,7 @@
     "data_tag": null
    },
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "141639",
@@ -3412,7 +3412,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "53946",
@@ -3453,7 +3453,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "46025",
@@ -3729,7 +3729,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "49848",
@@ -4016,7 +4016,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "46027",
@@ -4764,7 +4764,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "53238",
@@ -4862,7 +4862,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "46018",
@@ -6361,7 +6361,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "62923",
@@ -6402,7 +6402,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "383115",
@@ -6443,7 +6443,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "346540",
@@ -6484,7 +6484,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "46026",
@@ -6621,7 +6621,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "112194",
@@ -6662,7 +6662,7 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261230T085952Z",
-   "collected_at": "2026-12-30T17:00:22+08:00"
+   "collected_at": "2026-12-30T17:00:53+08:00"
   },
   {
    "product_id": "599558",
