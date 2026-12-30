@@ -1,13 +1,18 @@
 {
  "meta": {
   "source_file": "collector/probes_v2/output/kream_rank_raw_20261230T084503Z.json",
-  "source_count": 20,
+  "source_count": 96,
+  "batch_count": 2,
+  "batches": {
+   "20261229_165843+20261230T080136Z": 76,
+   "20261230T084503Z": 20
+  },
   "snapshot_run": "dec-20261229T023216Z",
   "snapshot_file": "procurement/out/snapshots/dec-20261229T023216Z.json",
-  "generated_at": "2026-12-30T16:45:03+08:00",
+  "generated_at": "2026-12-30T16:57:24+08:00",
   "fx_krw_to_cny": 0.0050108,
   "fx_source": "中国外汇交易中心 2026-12-25 9:15 中间价：1元=199.57韩元",
-  "quote_ready_count": 14,
+  "quote_ready_count": 21,
   "trend_ready_count": 0,
   "history_files": [
    "20261224",
@@ -16,9 +21,24 @@
    "20261229",
    "20261230"
   ],
-  "note": "全部来自真实公开页面采集与本地缓存图；无图条目显示占位，未补齐 Bid/Ask/Last 的条目标 DATA_INCOMPLETE，不做估值补齐。",
+  "note": "累积模式：每次真实采集并入历史，不覆盖旧品牌与旧主图（每条保留所属批次标记）。无图条目显示占位，未补齐 Bid/Ask/Last 的条目标 DATA_INCOMPLETE，不做估值补齐。",
   "brands": [
-   "Celine"
+   "Alo Yoga",
+   "Arc'teryx",
+   "COS",
+   "Celine",
+   "Longchamp",
+   "Louis Vuitton",
+   "MM6",
+   "Marni",
+   "Matin Kim",
+   "Miu Miu",
+   "Montbell",
+   "Nike",
+   "Prada",
+   "Salomon",
+   "The North Face",
+   "카디널"
   ]
  },
  "collect_progress": {
@@ -26,11 +46,10 @@
   "covered_today": 0,
   "total_skus": 57,
   "covered_days": null,
-  "attempts_today": 294,
+  "attempts_today": 293,
   "consecutive_fail": null,
-  "last_batch_at": "2026-12-30 16:46:55",
-  "last_code": "OK",
-  "channel": "reefapi"
+  "last_batch_at": "2026-12-29 15:29:34",
+  "last_code": "000"
  },
  "quote_rule": {
   "trade_rows": 6,
@@ -44,6 +63,618 @@
   "note": "每日 3 款是运营目标，不是趋势判断门槛；重复采集同一商品不算新增商品覆盖。"
  },
  "items": [
+  {
+   "product_id": "83946",
+   "brand": "Arc'teryx",
+   "title_kr": "아크테릭스 헬리아드 15 백팩 블랙",
+   "model_en": "Arc'teryx Heliad 15 Backpack Black",
+   "price_krw": 155000,
+   "price_cny": 776.67,
+   "discount_pct": null,
+   "trades": 66000,
+   "reviews": 7362,
+   "watch": 73000,
+   "bid_krw": 148000,
+   "ask_krw": 155000,
+   "last_krw": 159000,
+   "trade_count_krw": 66498,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/83946",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA4MjdfMjg3/MDAxNzU2Mjg1MTkyMTA2.Yj96HRRpRId_QvgbK7Ms4YTR2mKFNvTQPe9UN4nghuMg.uVZeVcFgVkCDurbMXAwqQMt6Ux0ai7jOVXusNaio7xUg.PNG/a_dba23b2c07ce44cb8b56c12bdb6b98db.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 155000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:01:36+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T080136Z.json",
+    "trades": [
+     {
+      "date": "2026-12-30T07:21:22Z",
+      "price_krw": 159000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 159000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-30T06:35:24Z",
+      "price_krw": 159000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 159000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-30T06:09:30Z",
+      "price_krw": 159000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 159000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-30T06:09:20Z",
+      "price_krw": 159000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 159000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-30T06:02:39Z",
+      "price_krw": 158000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 158000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 155000,
+    "ask_status": null,
+    "last_sale_krw": 159000,
+    "trade_count": 66498,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "385408",
+   "brand": "Alo Yoga",
+   "title_kr": "알로 요가 아이코닉 쇼퍼 토트 백 그레이 타이다이",
+   "model_en": "Alo Yoga Iconic Shopper Tote Bag Grey Tiedye",
+   "price_krw": 86000,
+   "price_cny": 430.93,
+   "discount_pct": null,
+   "trades": 46000,
+   "reviews": 5694,
+   "watch": 52000,
+   "bid_krw": 82000,
+   "ask_krw": 86000,
+   "last_krw": 82000,
+   "trade_count_krw": 46054,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/385408",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA5MDhfMTEz/MDAxNzU3MzAyNzMwOTI5.aEl5Moh-8Ahvam0uAlNS1N8nkXrjin8x1afuYpuHiYQg.WA30nmIpO2AL1023WkMW_-0CLSEP1ROgmTs995oNSzog.PNG/a_c1ca9026ee0548549be4bba814c56ec4.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 86000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:01:36+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T080136Z.json",
+    "trades": [
+     {
+      "date": "2026-12-30T07:17:58Z",
+      "price_krw": 82000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 82000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-30T06:32:16Z",
+      "price_krw": 86000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 86000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
+     },
+     {
+      "date": "2026-12-30T06:05:17Z",
+      "price_krw": 85000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 85000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
+     },
+     {
+      "date": "2026-12-30T05:36:21Z",
+      "price_krw": 85000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 85000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
+     },
+     {
+      "date": "2026-12-30T05:01:45Z",
+      "price_krw": 85000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 85000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 86000,
+    "ask_status": null,
+    "last_sale_krw": 82000,
+    "trade_count": 46054,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "97807",
+   "brand": "Nike",
+   "title_kr": "나이키 브라질리아 9.5 트레이닝 더플백 스몰 41L 블랙",
+   "model_en": "Nike Brasilia 9.5 Training Duffle Bag Small 41L Black",
+   "price_krw": 41000,
+   "price_cny": 205.44,
+   "discount_pct": 8,
+   "trades": 36000,
+   "reviews": 5657,
+   "watch": 21000,
+   "bid_krw": 36000,
+   "ask_krw": 41000,
+   "last_krw": 45000,
+   "trade_count_krw": 36211,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/97807",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjAg/MDAxNzUzOTAwMTc2NjY4.x3EnMR_ipv13-XE0JxJvG8r7PsGri3Y6_JWNPEUtd6og.FrxkQahzNuEQKvD9_jXsVpWy4_-QLonyR7E-7izc60Mg.PNG/a_157a9fc3fd45407abfd3e69f32e653ff.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 41000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:01:36+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T080136Z.json",
+    "trades": [
+     {
+      "date": "2026-12-30T06:56:36Z",
+      "price_krw": 45000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 45000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
+     },
+     {
+      "date": "2026-12-30T02:41:09Z",
+      "price_krw": 45000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 45000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
+     },
+     {
+      "date": "2026-12-29T15:19:01Z",
+      "price_krw": 45000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 45000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
+     },
+     {
+      "date": "2026-12-29T14:46:11Z",
+      "price_krw": 45000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 45000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
+     },
+     {
+      "date": "2026-12-29T13:59:19Z",
+      "price_krw": 40000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 40000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026-"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 41000,
+    "ask_status": null,
+    "last_sale_krw": 45000,
+    "trade_count": 36211,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "115774",
+   "brand": "Longchamp",
+   "title_kr": "롱샴 르 플리아쥬 오리지널 핸들 파우치 블랙 26%",
+   "model_en": "Longchamp Le Pliage Original Handle Pouch Black",
+   "price_krw": 128000,
+   "price_cny": 641.38,
+   "discount_pct": 26,
+   "trades": 24000,
+   "reviews": 1579,
+   "watch": 28000,
+   "bid_krw": 126000,
+   "ask_krw": 128000,
+   "last_krw": 130000,
+   "trade_count_krw": 24037,
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/115774",
+   "image_local": "images/115774.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 129000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 129000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "detail_source": "reefapi_detail",
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "101705",
+   "brand": "Arc'teryx",
+   "title_kr": "아크테릭스 헬리아드 6 크로스바디백 블랙",
+   "model_en": "Arc'teryx Heliad 6 Crossbody Bag Black",
+   "price_krw": 86000,
+   "price_cny": 430.93,
+   "discount_pct": null,
+   "trades": 22000,
+   "reviews": 2861,
+   "watch": 25000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/101705",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjI4/MDAxNzUzOTA1MjAxMjE5.vXwNjz4DjtHp2VEoIn3qPV7cvyl9aMNyMaIj45GTvu4g.X49-94z0WUhxIP22Jf-8eZdWkbO1i_y8DRjiBM01uL0g.PNG/a_e2b7226e382749508cd5686430123cca.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 86000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "300957",
+   "brand": "Salomon",
+   "title_kr": "살로몬 트레일블레이저 10 블랙",
+   "model_en": "Salomon Trailblazer 10 Black",
+   "price_krw": 77000,
+   "price_cny": 385.83,
+   "discount_pct": 23,
+   "trades": 20000,
+   "reviews": 3196,
+   "watch": 40000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/300957",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjky/MDAxNzUzOTAxNTc2NjYy.w-geJeILvA-Vcms1c9drhMahQCGCwoveA29bLOM7tuYg.5jQA2zzk03W9hBGOjitEruB3EA8i4-XZ3Ri3d-VjjBog.PNG/a_15586a5cfb4c4685a8b06c5c67a7bb9a.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 77000
+    },
+    {
+     "batch": "20261230T080904Z",
+     "date": "20261230",
+     "price_krw": 75000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "235772",
+   "brand": "Salomon",
+   "title_kr": "살로몬 트레일블레이저 20 블랙",
+   "model_en": "Salomon Trailblazer 20 Black",
+   "price_krw": 92000,
+   "price_cny": 460.99,
+   "discount_pct": 23,
+   "trades": 18000,
+   "reviews": 2886,
+   "watch": 24000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/235772",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjEg/MDAxNzUzOTAxODYxMzUx.3LNHJLQJHQE-3T_GWR9jJaUhOlj2kt3ZdkjuXEBe78Ag.gIWdKdoDmPJqYnW4MygT_qLAwh8w-Cn4DFUuDswXpG4g.PNG/a_d31d18e7407f485d93318e6733956f65.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 92000
+    },
+    {
+     "batch": "20261230T080904Z",
+     "date": "20261230",
+     "price_krw": 92000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "276092",
+   "brand": "The North Face",
+   "title_kr": "노스페이스 빅샷 블랙",
+   "model_en": "The North Face Big Shot Black",
+   "price_krw": 130000,
+   "price_cny": 651.4,
+   "discount_pct": 23,
+   "trades": 17000,
+   "reviews": 3451,
+   "watch": 15000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/276092",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNjExMDVfMTQw/MDAxNzkzODYzODM5Nzc0.aEJlrenjfMxDHCD2FxvSmCEzE5kERt1bqZpYAA-1PlEg.MhVXCeRKgyGGmqKT1MKst-X5ZCTy4S0my-yJSK149oog.PNG/a_8a26812973dd43bf92668817035dbf83.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 130000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "97804",
+   "brand": "Nike",
+   "title_kr": "나이키 브라질리아 9.5 트레이닝 더플백 엑스트라 스몰 25L 블랙",
+   "model_en": "Nike Brasilia 9.5 Training Duffle Bag Extra Small 25L Black",
+   "price_krw": 32000,
+   "price_cny": 160.35,
+   "discount_pct": 17,
+   "trades": 16000,
+   "reviews": 2102,
+   "watch": 9607,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/97804",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjU4/MDAxNzUzOTAwMTIzNDYw.dw9kv6d6jyakoe9O9gfiQpcR0xeGwixohLKIqiLXwccg.7e5cFrYBpBABL05JfLNYFbCj81rz-MDWlg0C2s1Ipg8g.PNG/a_9ef2ae97fc9746baa8c64088104f7919.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 32000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
   {
    "product_id": "114689",
    "brand": "Celine",
@@ -138,7 +769,129 @@
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
+  },
+  {
+   "product_id": "231512",
+   "brand": "Matin Kim",
+   "title_kr": "마뗑킴 하프 셔링 리본 라운드백 블랙",
+   "model_en": "Matin Kim Half Shirring Ribbon Round Bag Black",
+   "price_krw": 83000,
+   "price_cny": 415.9,
+   "discount_pct": 39,
+   "trades": 13000,
+   "reviews": 1538,
+   "watch": 19000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/231512",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjY4/MDAxNzUzOTA0MzEzMjE0.eVUMldvqxI6vw7Zyp4s4amkBqAJRDf9RH7L6d9vdEnEg.jEV57y611xtHdRAd_qW7OnscqckGSmhnhncTDkb8iHUg.PNG/a_73afb96e09c8456998b8f4b1455fed1b.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 83000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "84450",
+   "brand": "Arc'teryx",
+   "title_kr": "아크테릭스 맨티스 26 백팩 블랙",
+   "model_en": "Arc'teryx Mantis 26 Backpack Black",
+   "price_krw": 236000,
+   "price_cny": 1182.55,
+   "discount_pct": null,
+   "trades": 12000,
+   "reviews": 1884,
+   "watch": 14000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/84450",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTAzMDZfNzgg/MDAxNzQxMjU0MzQxNTcx.uIyGIverfQ8goNIK3QI0rJ7r5it9MThc6fH16THoLuYg.sXewhIMchgHAszUOr_yNcdfq0zgmxT4FGBzPCS0NZEwg.PNG/a_6e6f45ae11bc43d3b16c71f325d707d2.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 236000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "100575",
+   "brand": "Arc'teryx",
+   "title_kr": "아크테릭스 맨티스 16 백팩 블랙",
+   "model_en": "Arc'teryx Mantis 16 Backpack Black",
+   "price_krw": 174000,
+   "price_cny": 871.88,
+   "discount_pct": 20,
+   "trades": 11000,
+   "reviews": 1757,
+   "watch": 18000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/100575",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTAzMDZfOTUg/MDAxNzQxMjUzODIxMDI2.PtgyE0vKDIFfHAnrFcxTNrDFuWwm2NAUYsQsQ0m-PoEg.4q1sbUTgTrAv9b9LRI7NzSuk_IOHyhd9zHIOLDTYON8g.PNG/a_95e5bb77332f42d8951b84f3fd53729b.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 174000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
   },
   {
    "product_id": "49567",
@@ -234,7 +987,249 @@
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
+  },
+  {
+   "product_id": "107609",
+   "brand": "Matin Kim",
+   "title_kr": "마뗑킴 스포티 토트백 블랙",
+   "model_en": "Matin Kim Sporty Tote Bag Black",
+   "price_krw": 74000,
+   "price_cny": 370.8,
+   "discount_pct": 48,
+   "trades": 10000,
+   "reviews": 1085,
+   "watch": 22000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/107609",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjEz/MDAxNzUzOTA2OTIxNDM0.7MTkgFS5FAT5LfK9EQra2CQthurCQBGv-ZbsFaV49Nkg.Di4R0j9WqPf_ABOetTXLLP0ubGGDehvWh4h7Yo2QJEAg.PNG/a_33002e67fd05401a8bf9e582795d6fd3.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 74000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "86011",
+   "brand": "Arc'teryx",
+   "title_kr": "아크테릭스 맨티스 1 웨이스트팩 블랙",
+   "model_en": "Arc'teryx Mantis 1 Waistpack Black",
+   "price_krw": 62000,
+   "price_cny": 310.67,
+   "discount_pct": null,
+   "trades": 10000,
+   "reviews": 1429,
+   "watch": 14000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/86011",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTQx/MDAxNzUzOTA1ODQ5OTk5.PSjgBbs02c-9nDIniJYUD9BCKPWisXztGxcNnqpxF2Yg.63Ix52YAbPPPWRNhRAet9xNv0t6xBgLjP1ml8Jl1l_cg.PNG/a_cf3794bcdb2149b599ea731c9fe66036.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 62000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "79218",
+   "brand": "Arc'teryx",
+   "title_kr": "아크테릭스 컨실 15 백팩 블랙",
+   "model_en": "Arc'teryx Konseal 15 Backpack Black",
+   "price_krw": 160000,
+   "price_cny": 801.73,
+   "discount_pct": 5,
+   "trades": 9892,
+   "reviews": 1601,
+   "watch": 20000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/79218",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTAzMDZfMzUg/MDAxNzQxMjU0MzM0MjQ2.MDPIXm8CZARQ2CNsCNvCbrekwKHIEkBM17XHWMDvK60g.XhWezfJILD-N5exJNXOTW7RORndxGWYBdfiwFGemu6Yg.PNG/a_3beba45955a8437199619254eb545d4c.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 160000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "252714",
+   "brand": "Salomon",
+   "title_kr": "살로몬 트레일블레이저 30 블랙",
+   "model_en": "Salomon Trailblazer 30 Black",
+   "price_krw": 100000,
+   "price_cny": 501.08,
+   "discount_pct": 33,
+   "trades": 8633,
+   "reviews": 1387,
+   "watch": 10000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/252714",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfNDcg/MDAxNzUzOTAxNTY4ODU4.zyCZ1_p88tI558CQkXOYtT-5ofncTUxsn7rZVMu9njIg.VSixhBURpdo78CKh7UmU2fGgXQR3NXPgkjgIHhk4LmEg.PNG/a_525649f1cb2a461d80754c50c7db5f10.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 100000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "82955",
+   "brand": "Arc'teryx",
+   "title_kr": "아크테릭스 맨티스 2 웨이스트팩 24K 블랙",
+   "model_en": "Arc'teryx Mantis 2 Waistpack 24K Black",
+   "price_krw": 72000,
+   "price_cny": 360.78,
+   "discount_pct": 9,
+   "trades": 8338,
+   "reviews": 1177,
+   "watch": 7711,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/82955",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTcy/MDAxNzUzOTA1OTUxMDk3.oOc_zxykuZimUQUn7rjBXJPmsXq3gc7otLuoEMOUufQg.b1cMMoDvySAS0n4O1YPOdBhSjzUsTQFC78Ik0XXOScQg.PNG/a_3d36a401d167449da3eba33f4b7fe90c.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 72000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "146207",
+   "brand": "Nike",
+   "title_kr": "나이키 헤이워드 백팩 26L 블랙",
+   "model_en": "Nike Hayward Backpack 26L Black",
+   "price_krw": 47000,
+   "price_cny": 235.51,
+   "discount_pct": 38,
+   "trades": 7750,
+   "reviews": 919,
+   "watch": 5265,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/146207",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTYw/MDAxNzUzOTAxMzIyOTkw.D342_V-i7cMBfLj6UHrMML8t15ygzxzS5ah8u621wTQg.9FfsfJjKNYNxcBOxRLMDWiVbu5fZa122JOFhNhFuL0Ug.PNG/a_e5fd1a8ea05541caa3411e3b27713403.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 47000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
   },
   {
    "product_id": "49566",
@@ -330,7 +1325,89 @@
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
+  },
+  {
+   "product_id": "192080",
+   "brand": "Montbell",
+   "title_kr": "몽벨 포케터블 라이트 숄더백 스몰 블랙",
+   "model_en": "Montbell Pocketable Light Shoulder Bag Small Black",
+   "price_krw": 57000,
+   "price_cny": 285.62,
+   "discount_pct": null,
+   "trades": 7107,
+   "reviews": 1056,
+   "watch": 11000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/192080",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjU5/MDAxNzUzOTAzNTg2NDAy.hZ3F83ktAHx74VRFV3msdi26N9d9zI2B6xp8UpF8aJkg.c-PpPDxmx8jIlb1aezHXb4bIbVAAjVRvRwO9pBO8u0Qg.PNG/a_ca3d3015f5a94bdbaa9d41d71dd39551.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 57000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "171487",
+   "brand": "Montbell",
+   "title_kr": "몽벨 버사라이트 팩 20 백팩 아이스 화이트",
+   "model_en": "Montbell Versalite Pack 20 Backpack Ice White",
+   "price_krw": 82000,
+   "price_cny": 410.89,
+   "discount_pct": 7,
+   "trades": 6782,
+   "reviews": 932,
+   "watch": 16000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/171487",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTI0/MDAxNzUzOTQwMzQyNzYw.wZFOVbg_eAxNfknqM3gYhbuqf3qWP1LtWhlD7TcGsEUg.MAz6YHGuM5FGL4lmmuOqHu094_-wYx30AbxKeNYj9Kgg.PNG/a_d0672490246847f6992a782f07104817.png",
+   "history": [
+    {
+     "batch": "20261230T080136Z",
+     "date": "20261230",
+     "price_krw": 82000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
   },
   {
    "product_id": "46020",
@@ -546,7 +1623,9 @@
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "36784",
@@ -642,7 +1721,9 @@
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "196880",
@@ -738,7 +1819,9 @@
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "49493",
@@ -956,7 +2039,9 @@
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "141639",
@@ -1052,7 +2137,9 @@
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "64516",
@@ -1102,7 +2189,9 @@
    ],
    "history_days": 2,
    "trend_ready": false,
-   "quote": null
+   "quote": null,
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "146445",
@@ -1343,7 +2432,9 @@
     "used_count": 1,
     "retail_price_krw": 3700000,
     "data_tag": "REAL_PAGE_CDP_DOM"
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "196879",
@@ -1393,7 +2484,9 @@
    ],
    "history_days": 2,
    "trend_ready": false,
-   "quote": null
+   "quote": null,
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "136084",
@@ -1443,7 +2536,244 @@
    ],
    "history_days": 2,
    "trend_ready": false,
-   "quote": null
+   "quote": null,
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
+  },
+  {
+   "product_id": "46025",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 트리옹프 캔버스 & 카프스킨 미니 베사체 탄 16%",
+   "model_en": "Mini Besace in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 1540000,
+   "price_cny": 7716.63,
+   "discount_pct": 16,
+   "trades": 1370,
+   "reviews": 154,
+   "watch": 12000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/46025",
+   "image_local": "images/46025.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261225_095042",
+     "date": "20261225",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1667000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1593000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1593000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1593000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1593000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1540000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1540000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1540000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1540000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1540000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-29T17:00:06.768470+08:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261229_165843.json",
+    "trades": [
+     {
+      "date": "2026-12-21",
+      "price_krw": 1739000,
+      "option": "본품+박스+더스트백",
+      "raw": "본품+박스+더스트백1,739,000원 26/12/21"
+     },
+     {
+      "date": "2026-12-20",
+      "price_krw": 1500000,
+      "option": "본품+더스트백",
+      "raw": "본품+더스트백1,500,000원 26/12/20"
+     },
+     {
+      "date": "2026-12-17",
+      "price_krw": 1400000,
+      "option": "본품+더스트백",
+      "raw": "본품+더스트백1,400,000원 26/12/17"
+     },
+     {
+      "date": "2026-12-16",
+      "price_krw": 1687000,
+      "option": "본품+더스트백",
+      "raw": "본품+더스트백1,687,000원 26/12/16"
+     },
+     {
+      "date": "2026-12-14",
+      "price_krw": 1758000,
+      "option": "본품+박스+더스트백",
+      "raw": "본품+박스+더스트백1,758,000원 26/12/14"
+     },
+     {
+      "date": null,
+      "price_krw": 1540000,
+      "option": "본품+더스트백",
+      "raw": "본품+더스트백1,540,000원 1"
+     }
+    ],
+    "bid_min_krw": 1525000,
+    "bid_max_krw": 1675000,
+    "bid_count": 10,
+    "bid_status": "OK",
+    "bid_by_option": {
+     "본품+더스트백": {
+      "min_krw": 1540000,
+      "max_krw": 1635000,
+      "count": 5
+     },
+     "본품+박스+더스트백": {
+      "min_krw": 1525000,
+      "max_krw": 1675000,
+      "count": 5
+     }
+    },
+    "bid_note": null,
+    "ask_krw": 1730000,
+    "ask_status": "HAS_ASK",
+    "last_sale_krw": 1739000,
+    "trade_count": 1371,
+    "used": [
+     {
+      "price_krw": 1000000,
+      "condition": "사용감 거의 없음",
+      "name": "셀린느 트리옹프 캔버스 & 카프스킨 미니 베사체 탄"
+     },
+     {
+      "price_krw": 1000000,
+      "condition": "가벼운 사용감",
+      "name": "셀린느 트리옹프 캔버스 & 카프스킨 미니 베사체 탄"
+     }
+    ],
+    "used_lowest_krw": 1000000,
+    "used_count": 2,
+    "retail_price_krw": 1850000,
+    "data_tag": "REAL_PAGE_CDP_DOM"
+   },
+   "batch": "20261229_165843+20261230T080136Z"
   },
   {
    "product_id": "49848",
@@ -1687,7 +3017,9 @@
     "used_count": 1,
     "retail_price_krw": 1950000,
     "data_tag": "REAL_PAGE_CDP_DOM"
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "46027",
@@ -1931,7 +3263,9 @@
     "used_count": 3,
     "retail_price_krw": 2400000,
     "data_tag": "REAL_PAGE_CDP_DOM"
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "146443",
@@ -2175,7 +3509,224 @@
     "used_count": 1,
     "retail_price_krw": 3300000,
     "data_tag": "REAL_PAGE_CDP_DOM"
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
+  },
+  {
+   "product_id": "49494",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 미니 클로드 트리옹프 캔버스 카프스킨 탄 8%",
+   "model_en": "Mini Claude in Triomphe Canvas Calfskin Tan",
+   "price_krw": 1550000,
+   "price_cny": 7766.74,
+   "discount_pct": 8,
+   "trades": 957,
+   "reviews": 138,
+   "watch": 11000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/49494",
+   "image_local": "images/49494.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1550000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1550000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-29T17:00:06.768470+08:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261229_165843.json",
+    "trades": [
+     {
+      "date": "2026-12-28",
+      "price_krw": 1600000,
+      "option": "본품+더스트백",
+      "raw": "본품+더스트백1,600,000원 26/12/28"
+     },
+     {
+      "date": "2026-12-25",
+      "price_krw": 1403000,
+      "option": "본품+더스트백",
+      "raw": "본품+더스트백1,403,000원 26/12/25"
+     },
+     {
+      "date": "2026-12-23",
+      "price_krw": 1717000,
+      "option": "본품+박스+더스트백",
+      "raw": "본품+박스+더스트백1,717,000원 26/12/23"
+     },
+     {
+      "date": "2026-12-21",
+      "price_krw": 1650000,
+      "option": "본품+박스+더스트백",
+      "raw": "본품+박스+더스트백1,650,000원 26/12/21"
+     },
+     {
+      "date": "2026-12-12",
+      "price_krw": 1580000,
+      "option": "본품+박스+더스트백",
+      "raw": "본품+박스+더스트백1,580,000원 26/12/12"
+     },
+     {
+      "date": null,
+      "price_krw": 1550000,
+      "option": "본품+더스트백",
+      "raw": "본품+더스트백1,550,000원 2"
+     }
+    ],
+    "bid_min_krw": 1418000,
+    "bid_max_krw": 1713000,
+    "bid_count": 10,
+    "bid_status": "OK",
+    "bid_by_option": {
+     "본품+더스트백": {
+      "min_krw": 1550000,
+      "max_krw": 1650000,
+      "count": 3
+     },
+     "본품+박스": {
+      "min_krw": 1501000,
+      "max_krw": 1713000,
+      "count": 3
+     },
+     "본품+박스+더스트백": {
+      "min_krw": 1418000,
+      "max_krw": 1503000,
+      "count": 4
+     }
+    },
+    "bid_note": null,
+    "ask_krw": null,
+    "ask_status": "NOT_IN_LIST_SECTION",
+    "last_sale_krw": 1600000,
+    "trade_count": 958,
+    "used": [
+     {
+      "price_krw": 850000,
+      "condition": "사용감 거의 없음",
+      "name": "셀린느 미니 클로드 트리옹프 캔버스 카프스킨 탄"
+     },
+     {
+      "price_krw": 950000,
+      "condition": "사용감 거의 없음",
+      "name": "셀린느 미니 클로드 트리옹프 캔버스 카프스킨 탄"
+     },
+     {
+      "price_krw": 980000,
+      "condition": "가벼운 사용감",
+      "name": "셀린느 미니 클로드 트리옹프 캔버스 카프스킨 탄"
+     }
+    ],
+    "used_lowest_krw": 850000,
+    "used_count": 3,
+    "retail_price_krw": 1700000,
+    "data_tag": "REAL_PAGE_CDP_DOM"
+   },
+   "batch": "20261229_165843+20261230T080136Z"
   },
   {
    "product_id": "46018",
@@ -2411,7 +3962,9 @@
     "used_count": 3,
     "retail_price_krw": 2100000,
     "data_tag": "REAL_PAGE_CDP_DOM"
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "58882",
@@ -2461,7 +4014,9 @@
    ],
    "history_days": 2,
    "trend_ready": false,
-   "quote": null
+   "quote": null,
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "46023",
@@ -2689,7 +4244,9 @@
     "used_count": 1,
     "retail_price_krw": 1400000,
     "data_tag": "REAL_PAGE_CDP_DOM"
-   }
+   },
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
    "product_id": "50524",
@@ -2857,7 +4414,156 @@
    ],
    "history_days": 5,
    "trend_ready": false,
-   "quote": null
+   "quote": null,
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
+  },
+  {
+   "product_id": "46029",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 트리옹프 캔버스 & 카프스킨 미디움 폴코백 탄 20%",
+   "model_en": "Medium Folco Bag in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 1829000,
+   "price_cny": 9164.75,
+   "discount_pct": 20,
+   "trades": 698,
+   "reviews": 113,
+   "watch": 6652,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/46029",
+   "image_local": "images/46029.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1838000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1838000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1838000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1838000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1838000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1838000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1838000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1838000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1839000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1839000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1839000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1839000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1839000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1829000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1829000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1829000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1829000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1829000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1829000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1829000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1829000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1829000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
   },
   {
    "product_id": "49489",
@@ -3020,7 +4726,5922 @@
    ],
    "history_days": 5,
    "trend_ready": false,
-   "quote": null
+   "quote": null,
+   "batch": "20261230T084503Z",
+   "collected_at": "2026-12-30T16:57:24+08:00"
+  },
+  {
+   "product_id": "465439",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 틴 룰루 트리옹프 캔버스 카프스킨 탄 28%",
+   "model_en": "Teen Lulu in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 1790000,
+   "price_cny": 8969.33,
+   "discount_pct": 28,
+   "trades": 667,
+   "reviews": 146,
+   "watch": 6848,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/465439",
+   "image_local": "images/465439.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1790000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1790000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "145624",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 스몰 보스턴 퀴르 트리옹프 트리옹프 캔버스 카프스킨 탄 25%",
+   "model_en": "Small Boston Cuir Triomphe in Triomphe Canvas Calfskin Tan",
+   "price_krw": 1799000,
+   "price_cny": 9014.43,
+   "discount_pct": 25,
+   "trades": 655,
+   "reviews": 126,
+   "watch": 11000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/145624",
+   "image_local": "images/145624.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1798000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1799000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1799000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1799000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1799000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1799000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1799000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1799000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1799000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1799000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "526427",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 틴 룰루 그레인드 카프스킨 블랙 24%",
+   "model_en": "Teen Lulu in Grained Calfskin Black",
+   "price_krw": 1994000,
+   "price_cny": 9991.54,
+   "discount_pct": 24,
+   "trades": 599,
+   "reviews": 97,
+   "watch": 7792,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/526427",
+   "image_local": "images/526427.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1997000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1999000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1999000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1999000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1999000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1995000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1994000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1994000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1994000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1994000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "46026",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 트리옹프 캔버스 & 카프스킨 미디움 버킷백 탄 22%",
+   "model_en": "Medium Bucket in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 1910000,
+   "price_cny": 9570.63,
+   "discount_pct": 22,
+   "trades": 387,
+   "reviews": 57,
+   "watch": 3151,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/46026",
+   "image_local": "images/46026.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1920000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1920000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1920000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1920000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1920000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1920000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1920000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1910000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1910000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1910000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1910000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1910000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 3,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "599558",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 트리옹프 캔버스 카프스킨 소프트 쇼퍼 백 탄 16%",
+   "model_en": "Triomphe Canvas Calfskin Soft Shopper Bag Tan",
+   "price_krw": 2224000,
+   "price_cny": 11144.02,
+   "discount_pct": 16,
+   "trades": 316,
+   "reviews": 58,
+   "watch": 6014,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/599558",
+   "image_local": "images/599558.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2139000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2236000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2236000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2236000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2234000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2225000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2225000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2224000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2224000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2224000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "246868",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 카프스킨 미디움 틸리 백 블랙 16%",
+   "model_en": "Medium Tilly Bag in Shiny Calfskin Black",
+   "price_krw": 2850000,
+   "price_cny": 14280.78,
+   "discount_pct": 16,
+   "trades": 287,
+   "reviews": 44,
+   "watch": 6471,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/246868",
+   "image_local": "images/246868.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2850000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2850000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 3,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "50525",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 트리옹프 캔버스 & 카프스킨 미니 아바 탄",
+   "model_en": "Mini Ava in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 1469000,
+   "price_cny": 7360.87,
+   "discount_pct": null,
+   "trades": 251,
+   "reviews": 17,
+   "watch": 8840,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/50525",
+   "image_local": "images/50525.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261225_095042",
+     "date": "20261225",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1539000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1469000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1469000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1469000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1469000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1469000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-25T09:52:31.620534+08:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261225_095042.json",
+    "trades": [
+     {
+      "date": null,
+      "price_krw": 1600000,
+      "option": "均码",
+      "raw": "均码1,600,000 韩元2016年9月26日"
+     },
+     {
+      "date": null,
+      "price_krw": 1642000,
+      "option": "均码",
+      "raw": "均码1,642,000 韩元2027年8月26日"
+     },
+     {
+      "date": null,
+      "price_krw": 1505000,
+      "option": "均码",
+      "raw": "均码1,505,000韩元2017年8月26日"
+     },
+     {
+      "date": null,
+      "price_krw": 1550000,
+      "option": "均码",
+      "raw": "均码1,550,000 韩元2008年8月26日"
+     },
+     {
+      "date": null,
+      "price_krw": 1500000,
+      "option": "均码",
+      "raw": "均码1,500,000 韩元2001年8月26日"
+     },
+     {
+      "date": null,
+      "price_krw": 1539000,
+      "option": "均码",
+      "raw": "均码1,539,000 韩元1"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": "FIELD_MISSING",
+    "bid_by_option": null,
+    "bid_note": "NO_BID_KEYWORD",
+    "ask_krw": null,
+    "ask_status": "NOT_IN_LIST_SECTION",
+    "last_sale_krw": 1600000,
+    "trade_count": null,
+    "used": [
+     {
+      "price_krw": null,
+      "condition": null,
+      "name": "Celine Triomphe 帆布和小牛皮迷你 Ava Tan"
+     }
+    ],
+    "used_lowest_krw": null,
+    "used_count": 1,
+    "retail_price_krw": null,
+    "data_tag": "REAL_PAGE_CDP_DOM"
+   },
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "46016",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 스몰 카바스 버티컬 트리옹프 캔버스 카프스킨 탄 51%",
+   "model_en": "Small Cabas Vertical in Triomphe Canvas Calfskin Tan",
+   "price_krw": 1162000,
+   "price_cny": 5822.55,
+   "discount_pct": 51,
+   "trades": 230,
+   "reviews": 64,
+   "watch": 1647,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/46016",
+   "image_local": "images/46016.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261225_095042",
+     "date": "20261225",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1181000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1163000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1163000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1163000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1163000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1160000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1160000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1162000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1162000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1162000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-25T09:52:31.620534+08:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261225_095042.json",
+    "trades": [
+     {
+      "date": null,
+      "price_krw": 1290000,
+      "option": "均码",
+      "raw": "均码1,290,000 韩元13小时前"
+     },
+     {
+      "date": null,
+      "price_krw": 1199000,
+      "option": "均码",
+      "raw": "均码1,199,000 韩元2023年12月26日"
+     },
+     {
+      "date": null,
+      "price_krw": 1280000,
+      "option": "均码",
+      "raw": "均码1,280,000 韩元2020年12月26日"
+     },
+     {
+      "date": null,
+      "price_krw": 1230000,
+      "option": "均码",
+      "raw": "均码1,230,000 韩元2019年12月26日"
+     },
+     {
+      "date": null,
+      "price_krw": 1229000,
+      "option": "均码",
+      "raw": "均码1,229,000 韩元2019年12月26日"
+     },
+     {
+      "date": null,
+      "price_krw": 1181000,
+      "option": "均码",
+      "raw": "均码1,181,000 韩元1"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": "FIELD_MISSING",
+    "bid_by_option": null,
+    "bid_note": "NO_BID_KEYWORD",
+    "ask_krw": 1340000,
+    "ask_status": "HAS_ASK",
+    "last_sale_krw": 1290000,
+    "trade_count": null,
+    "used": [
+     {
+      "price_krw": 1000000,
+      "condition": null,
+      "name": "Celine 小号 Cabas Vertical Triomphe 帆布小牛皮棕褐色"
+     },
+     {
+      "price_krw": null,
+      "condition": "轻盈的感觉",
+      "name": "Celine 小号 Cabas Vertical Triomphe 帆布小牛皮棕褐色"
+     },
+     {
+      "price_krw": null,
+      "condition": "轻盈的感觉",
+      "name": "Celine 小号 Cabas Vertical Triomphe 帆布小牛皮棕褐色"
+     }
+    ],
+    "used_lowest_krw": 1000000,
+    "used_count": 3,
+    "retail_price_krw": null,
+    "data_tag": "REAL_PAGE_CDP_DOM"
+   },
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "249182",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 미디움 틸리 백 트리옹프 캔버스 카프스킨 탄 29%",
+   "model_en": "Medium Tilly Bag in Triomphe Canvas Calfskin Tan",
+   "price_krw": 2200000,
+   "price_cny": 11023.76,
+   "discount_pct": 29,
+   "trades": 198,
+   "reviews": 48,
+   "watch": 3091,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/249182",
+   "image_local": "images/249182.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2200000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2200000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "190590",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 하프 문 케이스 트리옹프 캔버스 탄 10%",
+   "model_en": "Half Moon Case Triomphe Canvas Tan",
+   "price_krw": 2100000,
+   "price_cny": 10522.68,
+   "discount_pct": 10,
+   "trades": 175,
+   "reviews": 48,
+   "watch": 2965,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/190590",
+   "image_local": "images/190590.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261225_095042",
+     "date": "20261225",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2090000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2100000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "445293",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 틴 클라라 백 트리옹프 캔버스 앤 카프스킨 탄 25%",
+   "model_en": "Teen Clara Bag in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 1890000,
+   "price_cny": 9470.41,
+   "discount_pct": 25,
+   "trades": 162,
+   "reviews": 38,
+   "watch": 2493,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/445293",
+   "image_local": "images/445293.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1890000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1890000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "840516",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 리틀 하프문 소프트 트리옹프 서플 샤이니 램스킨 블랙 30%",
+   "model_en": "Little Halfmoon Soft Triomphe in Supple Shiny Lambskin Black",
+   "price_krw": 2580000,
+   "price_cny": 12927.86,
+   "discount_pct": 30,
+   "trades": 134,
+   "reviews": 18,
+   "watch": 2273,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/840516",
+   "image_local": "images/840516.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2630000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2580000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2580000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2580000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2580000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2580000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2580000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2580000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2580000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2580000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "145645",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 트리옹프 캔버스 미디움 메신저백 블랙",
+   "model_en": "Medium Messenger Bag in Triomphe Canvas Black",
+   "price_krw": 2042000,
+   "price_cny": 10232.05,
+   "discount_pct": null,
+   "trades": 114,
+   "reviews": 33,
+   "watch": 1082,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/145645",
+   "image_local": "images/145645.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2593000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2042000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2042000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2042000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2042000
+    }
+   ],
+   "history_dates": [
+    "20261229"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "160168",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 틴 셀린느 클래식 파니에 팜 리프 카프스킨 탄 38%",
+   "model_en": "Teen Classic Panier in Palm Leaves Calfskin Tan",
+   "price_krw": 590000,
+   "price_cny": 2956.37,
+   "discount_pct": 38,
+   "trades": 111,
+   "reviews": 19,
+   "watch": 1728,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/160168",
+   "image_local": "images/160168.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 629000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 629000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 629000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 590000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 590000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 590000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 590000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 590000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 590000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 590000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 590000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 590000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 3,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "146444",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 미디움 아바 트리옹프 백 스무스 카프스킨 탄 41%",
+   "model_en": "Medium Ava Triomphe Bag in Smooth Calfskin Tan",
+   "price_krw": 2170000,
+   "price_cny": 10873.44,
+   "discount_pct": 41,
+   "trades": 87,
+   "reviews": 20,
+   "watch": 1433,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/146444",
+   "image_local": "images/146444.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2170000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2170000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2170000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2170000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2170000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "526431",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 틴 오노린 백 트리옹프 캔버스 앤 카프스킨 탄",
+   "model_en": "Teen Honorine Bag in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 2399000,
+   "price_cny": 12020.91,
+   "discount_pct": null,
+   "trades": 70,
+   "reviews": 8,
+   "watch": 1696,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/526431",
+   "image_local": "images/526431.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2399000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2399000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2399000
+    },
+    {
+     "batch": "20261225_095042",
+     "date": "20261225",
+     "price_krw": 2399000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 2399000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2399000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2399000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2399000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2399000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2399000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261229"
+   ],
+   "history_days": 3,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "48587",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 그레인드 카프스킨 나노 벨트백 라이트 토프",
+   "model_en": "Nano Belt Bag in Grained Calfskin Light Taupe",
+   "price_krw": 3275000,
+   "price_cny": 16410.37,
+   "discount_pct": null,
+   "trades": 58,
+   "reviews": 14,
+   "watch": 2077,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/48587",
+   "image_local": "images/48587.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 3275000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 3275000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 3275000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 3275000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 3275000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 3275000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 3275000
+    }
+   ],
+   "history_dates": [
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "349988",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 틴 니노백 서플 카프스킨 블랙 23%",
+   "model_en": "Teen Nino Bag In Supple Calfskin Black",
+   "price_krw": 3499000,
+   "price_cny": 17532.79,
+   "discount_pct": 23,
+   "trades": 55,
+   "reviews": 12,
+   "watch": 1283,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/349988",
+   "image_local": "images/349988.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 3499000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 3499000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "423313",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 백팩 보니 트리옹프 캔버스 카프스킨 탄 24%",
+   "model_en": "Backpack Bonnie in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 2680000,
+   "price_cny": 13428.94,
+   "discount_pct": 24,
+   "trades": 50,
+   "reviews": 20,
+   "watch": 1275,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/423313",
+   "image_local": "images/423313.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2680000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2680000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 3,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "380866",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 스몰 루이즈 백 스무스 카프스킨 블랙 29%",
+   "model_en": "Small Louise Bag in Smooth Calfskin Black",
+   "price_krw": 2750000,
+   "price_cny": 13779.7,
+   "discount_pct": 29,
+   "trades": 35,
+   "reviews": 10,
+   "watch": 905,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/380866",
+   "image_local": "images/380866.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2700000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2997000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2997000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2997000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2997000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2750000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2750000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2750000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2750000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2750000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "627516",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 티나 숄더백 샤이니 카프스킨 블랙",
+   "model_en": "Tina Shoulder Bag in Shiny Calfskin Black",
+   "price_krw": 3481000,
+   "price_cny": 17442.59,
+   "discount_pct": null,
+   "trades": 22,
+   "reviews": 4,
+   "watch": 2514,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/627516",
+   "image_local": "images/627516.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 3481000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 3481000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 3481000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 3481000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 3481000
+    }
+   ],
+   "history_dates": [
+    "20261229"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "547550",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 캔버스 카프스킨 트리옹프 미니 오노린 백 탄 26%",
+   "model_en": "Mini Honorine Bag in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 1499000,
+   "price_cny": 7511.19,
+   "discount_pct": 26,
+   "trades": 21,
+   "reviews": 3,
+   "watch": 1445,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/547550",
+   "image_local": "images/547550.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1547000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1547000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1547000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1547000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1547000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1499000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1499000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1499000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1499000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1499000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1499000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1499000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1499000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1499000
+    }
+   ],
+   "history_dates": [
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 3,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "559447",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 틴 룰루 그레인드 카프스킨 수리 22%",
+   "model_en": "Teen Lulu in Grained Calfskin Souris",
+   "price_krw": 2049000,
+   "price_cny": 10267.13,
+   "discount_pct": 22,
+   "trades": 11,
+   "reviews": 2,
+   "watch": 506,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/559447",
+   "image_local": "images/559447.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 2046000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 2046000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2046000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 2046000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 2046000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2048000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2048000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2048000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2048000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2049000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2049000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2049000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2049000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2049000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 3,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "558190",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 해리 그레인드 카프스킨 크로스바디백 블랙 8%",
+   "model_en": "Crossbody Bag Harry in Grained Calfskin Black",
+   "price_krw": 2474000,
+   "price_cny": 12396.72,
+   "discount_pct": 8,
+   "trades": 8,
+   "reviews": null,
+   "watch": 233,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/558190",
+   "image_local": "images/558190.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2474000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2474000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2474000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2474000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2474000
+    }
+   ],
+   "history_dates": [
+    "20261229"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "460823",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 미니 보스턴 트리옹프 캔버스 카프스킨 탄",
+   "model_en": "Mini Boston in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 2100000,
+   "price_cny": 10522.68,
+   "discount_pct": null,
+   "trades": 3,
+   "reviews": 1,
+   "watch": 377,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/460823",
+   "image_local": "images/460823.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2100000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 3,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "954762",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 스트랩 파우치 트리옹프 캔버스 카프스킨 탄 35%",
+   "model_en": "Pouch With Strap in Triomphe Canvas and Calfskin Tan",
+   "price_krw": 738000,
+   "price_cny": 3697.97,
+   "discount_pct": 35,
+   "trades": 2,
+   "reviews": null,
+   "watch": 20,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/954762",
+   "image_local": "images/954762.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 738000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 738000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 738000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 738000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 738000
+    }
+   ],
+   "history_dates": [
+    "20261229"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "1193647",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 미니 카네트 트리옹프 캔버스 블랙 14%",
+   "model_en": "Mini Canette Triomphe Canvas Black",
+   "price_krw": 1450000,
+   "price_cny": 7265.66,
+   "discount_pct": 14,
+   "trades": 1,
+   "reviews": null,
+   "watch": 82,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/1193647",
+   "image_local": "images/1193647.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261225_095042",
+     "date": "20261225",
+     "price_krw": 1490000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1490000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1490000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1490000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1490000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1490000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1490000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1450000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1450000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1450000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1450000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1450000
+    }
+   ],
+   "history_dates": [
+    "20261225",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "690585",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 스몰 뉴 러기지 서플 샤이니 램스킨 블랙 41%",
+   "model_en": "Small New Luggage in Supple Shiny Lambskin Black",
+   "price_krw": 2832000,
+   "price_cny": 14190.59,
+   "discount_pct": 41,
+   "trades": 1,
+   "reviews": null,
+   "watch": 48,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/690585",
+   "image_local": "images/690585.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2832000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2832000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2832000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2832000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2832000
+    }
+   ],
+   "history_dates": [
+    "20261229"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "1001980",
+   "brand": "Celine",
+   "title_kr": "Celine Vintage 셀린느 189153ZVA 마이크로 벨트백 그레인드 카프스킨 페트롤 67%",
+   "model_en": "Micro Belt Bag in Petrol Grained Calfskin",
+   "price_krw": 1137800,
+   "price_cny": 5701.29,
+   "discount_pct": 67,
+   "trades": null,
+   "reviews": null,
+   "watch": 35,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/1001980",
+   "image_local": "images/1001980.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1137800
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1137800
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1137800
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1137800
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1137800
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1137800
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1137800
+    }
+   ],
+   "history_dates": [
+    "20261225",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "1077677",
+   "brand": "COS",
+   "title_kr": "코스 트룰로 오버사이즈 플랩백 레더 블랙",
+   "model_en": "COS Trullo Oversized Flap Bag Leather Black",
+   "price_krw": 512000,
+   "price_cny": 2565.53,
+   "discount_pct": null,
+   "trades": null,
+   "reviews": null,
+   "watch": 2010,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/1077677",
+   "image_local": "images/1077677.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 530000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 530000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 530000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 529000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 512000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 512000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 512000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 512000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 512000
+    }
+   ],
+   "history_dates": [
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "1118856",
+   "brand": "Celine",
+   "title_kr": "Celine Vintage 셀린느 트리옹프 버킷백 캔버스 브라운 20%",
+   "model_en": "Triomphe Bucket Bag Canvas Brown",
+   "price_krw": 1456000,
+   "price_cny": 7295.72,
+   "discount_pct": 20,
+   "trades": null,
+   "reviews": null,
+   "watch": 11,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/1118856",
+   "image_local": "images/1118856.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1456000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1456000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1456000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1456000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1456000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1456000
+    }
+   ],
+   "history_dates": [
+    "20261225",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "1123803",
+   "brand": "Celine",
+   "title_kr": "Celine 셀린느 스몰 플레어 샤이니 카프스킨 블랙 7%",
+   "model_en": "Small Flair in Shiny Calfskin Black",
+   "price_krw": 4790000,
+   "price_cny": 24001.73,
+   "discount_pct": 7,
+   "trades": null,
+   "reviews": null,
+   "watch": 223,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/1123803",
+   "image_local": "images/1123803.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 4790000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 4790000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 4790000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 4790000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 4790000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 4790000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 4790000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 4790000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 4790000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "1151133",
+   "brand": "Celine",
+   "title_kr": "Celine Vintage 셀린느 미니 클로드 샤이니 블랙",
+   "model_en": "Mini Claude Shiny Black",
+   "price_krw": 805000,
+   "price_cny": 4033.69,
+   "discount_pct": null,
+   "trades": null,
+   "reviews": null,
+   "watch": 41,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/1151133",
+   "image_local": "images/1151133.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 805000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 805000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 805000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 805000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 805000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 805000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 805000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 805000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 805000
+    }
+   ],
+   "history_dates": [
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "115809",
+   "brand": "COS",
+   "title_kr": "코스 퀼티드 미니백 크림",
+   "model_en": "COS Quilted Mini Bag Cream",
+   "price_krw": 75000,
+   "price_cny": 375.81,
+   "discount_pct": null,
+   "trades": null,
+   "reviews": null,
+   "watch": 15000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/115809",
+   "image_local": "images/115809.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 76000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 76000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 76000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 75000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 75000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 75000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 75000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 75000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 75000
+    }
+   ],
+   "history_dates": [
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "1164366",
+   "brand": "Celine",
+   "title_kr": "Celine Vintage 셀린느 미니 클로드 샤이니 카프스킨 블랙 20%",
+   "model_en": "Mini Clutch Shiny Calfskin Black",
+   "price_krw": 1040000,
+   "price_cny": 5211.23,
+   "discount_pct": 20,
+   "trades": null,
+   "reviews": null,
+   "watch": 11,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/1164366",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNjEwMzFfMjE1/MDAxNzkzNDUwODkxNDU0.rfvuutFGelYrj3uHVSzRMp9HdC2tzgISbckfksesN-Yg.kEk8ZQ51ZlSy77D8ZrvRCr28J1VUjPHIAOwdQQMTQWMg.PNG/p_5ea9a0a9bce046e784a4d3635a761070.png?cors=w_production_984444",
+   "history": [
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1040000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1040000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1040000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1040000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1040000
+    }
+   ],
+   "history_dates": [
+    "20261229"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "1187517",
+   "brand": "Celine",
+   "title_kr": "Celine Vintage 셀린느 아바백 트리옹프 캔버스 & 카프스킨 탄 20%",
+   "model_en": "Triomphe Canvas & Calfskin Ava Bag",
+   "price_krw": 1144000,
+   "price_cny": 5732.36,
+   "discount_pct": 20,
+   "trades": null,
+   "reviews": null,
+   "watch": 57,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/1187517",
+   "image_local": "images/1187517.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261225_095042",
+     "date": "20261225",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1144000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1144000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "1219004",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 니스 미니 메이크업 케이스 모노그램 20%",
+   "model_en": "Louis Vuitton Monogram Mini Makeup Case",
+   "price_krw": 1664000,
+   "price_cny": 8337.97,
+   "discount_pct": 20,
+   "trades": null,
+   "reviews": null,
+   "watch": 9,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/1219004",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNjEyMDZfNTcg/MDAxNzk2NTU4NjA0NzY0.c0xuMRhp8a_yJ_UaHOZOtQu8J2UhfX4JV4vpQgv-K-0g.TqQcu1KrKTcJjRNPJmWUcGtKV-lUY7YE7kmlS6WLiTAg.PNG/p_87924eba70cf4b8fb6a06e3c721494d0.png?cors=w_production_984444",
+   "history": [
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1664000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1664000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1664000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1664000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1664000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1664000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1664000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1664000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1664000
+    }
+   ],
+   "history_dates": [
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "126678",
+   "brand": "Longchamp",
+   "title_kr": "롱샴 르 플리아쥬 오리지널 토트백 M 블랙 26%",
+   "model_en": "Longchamp Le Pliage Original Tote Bag M Black",
+   "price_krw": 180000,
+   "price_cny": 901.94,
+   "discount_pct": 26,
+   "trades": null,
+   "reviews": null,
+   "watch": 17000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/126678",
+   "image_local": "images/126678.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 172000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 179000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 180000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 180000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 180000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 180000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "133656",
+   "brand": "카디널",
+   "title_kr": "카디널 레드 하우아백 블랙 11%",
+   "model_en": "Cardinal Red Hawoo-A Bag Black",
+   "price_krw": 290000,
+   "price_cny": 1453.13,
+   "discount_pct": 11,
+   "trades": null,
+   "reviews": null,
+   "watch": 12000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/133656",
+   "image_local": "images/133656.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 290000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 290000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 290000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 290000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 290000
+    }
+   ],
+   "history_dates": [
+    "20261229"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "177698",
+   "brand": "MM6",
+   "title_kr": "MM6 메종 마르지엘라 재패니즈 클래식 크로스바디백 블랙 33%",
+   "model_en": "Maison Margiela Japanese Classic Crossbody Bag Black",
+   "price_krw": 421000,
+   "price_cny": 2109.55,
+   "discount_pct": 33,
+   "trades": null,
+   "reviews": null,
+   "watch": 19000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/177698",
+   "image_local": "images/177698.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 421000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 421000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 421000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 421000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 421000
+    }
+   ],
+   "history_dates": [
+    "20261229"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "271093",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 알마 BB 모노그램 7%",
+   "model_en": "Louis Vuitton Alma BB Monogram",
+   "price_krw": 2670000,
+   "price_cny": 13378.84,
+   "discount_pct": 7,
+   "trades": null,
+   "reviews": null,
+   "watch": 6306,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/271093",
+   "image_local": "images/271093.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2770000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2699000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2699000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2699000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2699000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2699000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2690000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2690000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2690000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2670000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "295616",
+   "brand": "Prada",
+   "title_kr": "프라다 리에디션 2005 리나일론 앤 사피아노 미니백 블랙 21%",
+   "model_en": "Prada Re-Edition 2005 Re-Nylon and Saffiano Mini Bag Black",
+   "price_krw": 1400000,
+   "price_cny": 7015.12,
+   "discount_pct": 21,
+   "trades": null,
+   "reviews": null,
+   "watch": 16000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/295616",
+   "image_local": "images/295616.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1400000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "441210",
+   "brand": "Celine",
+   "title_kr": "셀린느 트리옹프 캔버스 카프스킨 스몰 메신저백 블랙 35%",
+   "model_en": "Celine Small Messenger Bag in Triomphe Canvas Calfskin Black",
+   "price_krw": 1349000,
+   "price_cny": 6759.57,
+   "discount_pct": 35,
+   "trades": null,
+   "reviews": null,
+   "watch": 294,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/441210",
+   "image_local": "images/441210.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1349000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1349000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "46639",
+   "brand": "Prada",
+   "title_kr": "프라다 듀엣 리나일론 숄더백 블랙 골드 38%",
+   "model_en": "Prada Duet Re-Nylon Shoulder Bag Black Gold",
+   "price_krw": 1750000,
+   "price_cny": 8768.9,
+   "discount_pct": 38,
+   "trades": null,
+   "reviews": null,
+   "watch": 6157,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/46639",
+   "image_local": "images/46639.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1723000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1723000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1723000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1723000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1723000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1750000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1750000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "47919",
+   "brand": "Celine",
+   "title_kr": "셀린느 클래식 트리옹프 백 샤이니 카프스킨 블랙 30%",
+   "model_en": "Celine Classique Triomphe Bag in Shiny Calfskin Black",
+   "price_krw": 3799000,
+   "price_cny": 19036.03,
+   "discount_pct": 30,
+   "trades": null,
+   "reviews": null,
+   "watch": 2992,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/47919",
+   "image_local": "images/47919.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 3800000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 3800000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 3800000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 3800000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 3800000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 3800000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 3800000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 3800000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 3799000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 3799000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "49130",
+   "brand": "Marni",
+   "title_kr": "마르니 사피아노 미디움 트렁크백 블랙 72%",
+   "model_en": "Marni Saffiano Medium Trunk Bag Black",
+   "price_krw": 750000,
+   "price_cny": 3758.1,
+   "discount_pct": 72,
+   "trades": null,
+   "reviews": null,
+   "watch": 1232,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/49130",
+   "image_local": "images/49130.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 750000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 750000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "57675",
+   "brand": "Prada",
+   "title_kr": "프라다 리에디션 2005 사피아노 레더 숄더백 블랙 37%",
+   "model_en": "Prada Re-Edition 2005 Saffiano Leather Shoulder Bag Black",
+   "price_krw": 2400000,
+   "price_cny": 12025.92,
+   "discount_pct": 37,
+   "trades": null,
+   "reviews": null,
+   "watch": 1508,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/57675",
+   "image_local": "images/57675.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2350000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2350000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2350000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2350000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2400000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2400000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2400000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2400000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2400000
+    }
+   ],
+   "history_dates": [
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "690589",
+   "brand": "Celine",
+   "title_kr": "셀린느 소프트 트리옹프 베사체 서플 샤이니 램스킨 블랙 37%",
+   "model_en": "Celine Soft Triomphe Besace in Supple Shiny Lambskin Black",
+   "price_krw": 2954000,
+   "price_cny": 14801.9,
+   "discount_pct": 37,
+   "trades": null,
+   "reviews": null,
+   "watch": 543,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/690589",
+   "image_local": "images/690589.webp",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 2938000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2938000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2938000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2938000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 2938000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 2938000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2949000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2954000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2954000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "74825",
+   "brand": "Miu Miu",
+   "title_kr": "미우 미우 완더 마테라쎄 나파 레더 스몰 호보백 블랙 21%",
+   "model_en": "Miu Miu Wander Matelasse Nappa Leather Small Hobo Bag Black",
+   "price_krw": 2598000,
+   "price_cny": 13018.06,
+   "discount_pct": 21,
+   "trades": null,
+   "reviews": null,
+   "watch": 8358,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/74825",
+   "image_local": "images/74825.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 2599000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 2599000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2599000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 2599000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 2599000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2599000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2599000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2599000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 2530000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 2530000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2530000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 2530000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2530000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 2598000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 2598000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 2598000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 2598000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2598000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2598000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2598000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2598000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2598000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "784898",
+   "brand": "MM6",
+   "title_kr": "MM6 메종 마르지엘라 재패니즈 크로스바디백 블랙 48%",
+   "model_en": "Maison Margiela Japanese Crossbody Bag Black",
+   "price_krw": 359000,
+   "price_cny": 1798.88,
+   "discount_pct": 48,
+   "trades": null,
+   "reviews": null,
+   "watch": 12000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/784898",
+   "image_local": "images/784898.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 361000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 360000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 360000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 360000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 360000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 359000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 359000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 359000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 359000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 359000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "885121",
+   "brand": "Celine",
+   "title_kr": "Celine Vintage 셀린느 룰루 틴 그레인 카프스킨 120723",
+   "model_en": "Loulou Tiny Grain Calfskin 120723",
+   "price_krw": 2100000,
+   "price_cny": 10522.68,
+   "discount_pct": null,
+   "trades": null,
+   "reviews": null,
+   "watch": 203,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/885121",
+   "image_local": "images/885121.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 2100000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 2100000
+    }
+   ],
+   "history_dates": [
+    "20261229"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "960430",
+   "brand": "Celine",
+   "title_kr": "셀린느 트리오 플랩 트리옹프 캔버스 앤 램스킨 미엘 28%",
+   "model_en": "Celine Trio Flap in Triomphe Canvas and Lambskin Miel",
+   "price_krw": 1389000,
+   "price_cny": 6960.0,
+   "discount_pct": 28,
+   "trades": null,
+   "reviews": null,
+   "watch": 155,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/960430",
+   "image_local": "images/960430.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261225_095042",
+     "date": "20261225",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1389000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1389000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229"
+   ],
+   "history_days": 4,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "994653",
+   "brand": "Celine",
+   "title_kr": "Celine Vintage 셀린느 미니 베사체 트리옹프 캔버스 & 카프스킨 탠 35%",
+   "model_en": "Mini Versace Triomphe Canvas Calfskin Tote",
+   "price_krw": 1010900,
+   "price_cny": 5065.42,
+   "discount_pct": 35,
+   "trades": null,
+   "reviews": null,
+   "watch": 16,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/994653",
+   "image_local": "images/994653.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261225_095654",
+     "date": "20261225",
+     "price_krw": 1010900
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1010900
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1010900
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1010900
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1010900
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1010900
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1010900
+    }
+   ],
+   "history_dates": [
+    "20261225",
+    "20261229"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261229_165843+20261230T080136Z"
   }
  ]
 }
