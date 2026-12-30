@@ -1,18 +1,19 @@
 {
  "meta": {
-  "source_file": "collector/probes_v2/output/kream_rank_raw_20261230T084503Z.json",
-  "source_count": 96,
-  "batch_count": 2,
+  "source_file": "collector/probes_v2/output/kream_rank_raw_20261230T085952Z.json",
+  "source_count": 115,
+  "batch_count": 3,
   "batches": {
    "20261229_165843+20261230T080136Z": 76,
-   "20261230T084503Z": 20
+   "20261230T084503Z": 20,
+   "20261230T085952Z": 20
   },
   "snapshot_run": "dec-20261229T023216Z",
   "snapshot_file": "procurement/out/snapshots/dec-20261229T023216Z.json",
-  "generated_at": "2026-12-30T16:57:24+08:00",
+  "generated_at": "2026-12-30T17:00:22+08:00",
   "fx_krw_to_cny": 0.0050108,
   "fx_source": "中国外汇交易中心 2026-12-25 9:15 中间价：1元=199.57韩元",
-  "quote_ready_count": 21,
+  "quote_ready_count": 29,
   "trend_ready_count": 0,
   "history_files": [
    "20261224",
@@ -21,7 +22,7 @@
    "20261229",
    "20261230"
   ],
-  "note": "累积模式：每次真实采集并入历史，不覆盖旧品牌与旧主图（每条保留所属批次标记）。无图条目显示占位，未补齐 Bid/Ask/Last 的条目标 DATA_INCOMPLETE，不做估值补齐。",
+  "note": "累积模式：每次真实采集并入历史，不覆盖旧品牌与旧主图（历史条目保留原批次标记）。无图条目显示占位，未补齐 Bid/Ask/Last 的条目标 DATA_INCOMPLETE，不做估值补齐。",
   "brands": [
    "Alo Yoga",
    "Arc'teryx",
@@ -46,10 +47,11 @@
   "covered_today": 0,
   "total_skus": 57,
   "covered_days": null,
-  "attempts_today": 293,
+  "attempts_today": 294,
   "consecutive_fail": null,
-  "last_batch_at": "2026-12-29 15:29:34",
-  "last_code": "000"
+  "last_batch_at": "2026-12-30 17:00:22",
+  "last_code": "OK",
+  "channel": "reefapi"
  },
  "quote_rule": {
   "trade_rows": 6,
@@ -1112,6 +1114,93 @@
    "batch": "20261229_165843+20261230T080136Z"
   },
   {
+   "product_id": "38598",
+   "brand": "Prada",
+   "title_kr": "프라다 사피아노 레더 지갑 블랙",
+   "model_en": "Prada Saffiano Leather Wallet Black",
+   "price_krw": 719000,
+   "price_cny": 3602.77,
+   "discount_pct": 33,
+   "trades": 9555,
+   "reviews": 152,
+   "watch": 5539,
+   "bid_krw": 681000,
+   "ask_krw": 719000,
+   "last_krw": 733000,
+   "trade_count_krw": 9555,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/38598",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNjA3MDZfMTg3/MDAxNzgzMzIzNjMzNjI3.BrMNv57cUFMVNn2NI0LdeIWa80mI2G-ea6qFYIpz6Xsg.BOotqrsy8VNytLv-WVa_slChvWn2hQm_KgkUGMtcnAcg.PNG/a_a2b81d45e9154d9a8de6e31e099bea62.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 719000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:59:52+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T085952Z.json",
+    "trades": [
+     {
+      "date": "2026-12-30T03:41:04Z",
+      "price_krw": 733000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 733000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-29T11:16:30Z",
+      "price_krw": 731000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 731000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-28T09:50:06Z",
+      "price_krw": 732000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 732000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-27T22:49:44Z",
+      "price_krw": 730000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 730000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-27T08:08:35Z",
+      "price_krw": 715000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 715000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 719000,
+    "ask_status": null,
+    "last_sale_krw": 733000,
+    "trade_count": 9555,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
    "product_id": "252714",
    "brand": "Salomon",
    "title_kr": "살로몬 트레일블레이저 30 블랙",
@@ -1408,6 +1497,375 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "51701",
+   "brand": "Prada",
+   "title_kr": "프라다 리나일론 드로우스트링 파우치 블랙",
+   "model_en": "Prada Re-Nylon Drawstring Pouch Black",
+   "price_krw": 679000,
+   "price_cny": 3402.33,
+   "discount_pct": 34,
+   "trades": 3715,
+   "reviews": 165,
+   "watch": 5879,
+   "bid_krw": 612000,
+   "ask_krw": 679000,
+   "last_krw": 684000,
+   "trade_count_krw": 3715,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/51701",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTUy/MDAxNzUzOTQwMTk3OTU0.El-6p33u8GJSSYrm8k3FP-1J8y2BcfoLa19PY6gfyvIg.Uj-Kz9N0A-XeC1uNKgCg2WBHha3MsjhM79fJBmAHlpsg.PNG/a_821e1ef43e204ea5a2d281babc890d02.png",
+   "history": [
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 665000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 665000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 665000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 665000
+    },
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 679000
+    }
+   ],
+   "history_dates": [
+    "20261228",
+    "20261230"
+   ],
+   "history_days": 2,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:59:52+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T085952Z.json",
+    "trades": [
+     {
+      "date": "2026-12-29T15:17:04Z",
+      "price_krw": 684000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 684000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-29T13:29:54Z",
+      "price_krw": 683000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 683000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-28T09:39:30Z",
+      "price_krw": 675000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 675000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-27T12:03:18Z",
+      "price_krw": 663000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 663000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-12-25T09:08:10Z",
+      "price_krw": 693000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 693000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 679000,
+    "ask_status": null,
+    "last_sale_krw": 684000,
+    "trade_count": 3715,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "36753",
+   "brand": "Prada",
+   "title_kr": "프라다 사피아노 레더 카드 홀더 블랙",
+   "model_en": "Prada Saffiano Leather Card Holder Black",
+   "price_krw": 419000,
+   "price_cny": 2099.53,
+   "discount_pct": 26,
+   "trades": 3532,
+   "reviews": 290,
+   "watch": 13000,
+   "bid_krw": 380000,
+   "ask_krw": 419000,
+   "last_krw": 420000,
+   "trade_count_krw": 3532,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/36753",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzBfMjY1/MDAxNzUzODY5MDAzOTc0.L9ha80H_T2s7u2TbMm0FfDEi9Xvtxtsu6HKVTEFRVDkg.UNey-0z3kW2G-Lg9RGSp6fzUu__n5f1_iei1ycYC6lEg.PNG/a_2c49c738899d48238588c28167179c53.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 419000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:59:52+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T085952Z.json",
+    "trades": [
+     {
+      "date": "2026-12-29T13:03:54Z",
+      "price_krw": 420000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 420000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-12-29T11:29:18Z",
+      "price_krw": 418000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 418000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-12-29T09:15:49Z",
+      "price_krw": 435000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 435000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-29T09:05:38Z",
+      "price_krw": 410000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 410000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-12-29T03:48:37Z",
+      "price_krw": 420000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 420000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 419000,
+    "ask_status": null,
+    "last_sale_krw": 420000,
+    "trade_count": 3532,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "58098",
+   "brand": "Prada",
+   "title_kr": "프라다 리나일론 미디움 백팩 블랙",
+   "model_en": "Prada Re-Nylon Medium Backpack Black",
+   "price_krw": 2389000,
+   "price_cny": 11970.8,
+   "discount_pct": 32,
+   "trades": 3395,
+   "reviews": 744,
+   "watch": 18000,
+   "bid_krw": 2400000,
+   "ask_krw": 2389000,
+   "last_krw": 2303000,
+   "trade_count_krw": 3395,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/58098",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA4MjZfMTc3/MDAxNzU2MTg3OTY2MzY1.Lnti0WAUXcI19i_F3SQywtqacuhKOdNqs_r2LFqWixog.YJd-UQh1yGWrII-Ey9y6IyXmib_1mCy_FOvsmV7YGJUg.PNG/a_7a2a291a82a1450093f4c2ab4fd888d6.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 2389000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:59:52+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T085952Z.json",
+    "trades": [
+     {
+      "date": "2026-12-30T07:01:09Z",
+      "price_krw": 2303000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2303000, \"size\": \"본품+더스트백\", \"fast_delivery\": false, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-12-29T19:54:19Z",
+      "price_krw": 2518000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2518000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-29T13:50:27Z",
+      "price_krw": 2518000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2518000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-29T11:35:38Z",
+      "price_krw": 2398000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2398000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-29T09:38:58Z",
+      "price_krw": 2519000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2519000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 2389000,
+    "ask_status": null,
+    "last_sale_krw": 2303000,
+    "trade_count": 3395,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "97785",
+   "brand": "Prada",
+   "title_kr": "프라다 리나일론 개버딘 타이 블랙",
+   "model_en": "Prada Re-Nylon Gabardine Tie Black",
+   "price_krw": 440000,
+   "price_cny": 2204.75,
+   "discount_pct": 15,
+   "trades": 3193,
+   "reviews": 191,
+   "watch": 9834,
+   "bid_krw": 499000,
+   "ask_krw": 440000,
+   "last_krw": 411000,
+   "trade_count_krw": 3193,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/97785",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTU3/MDAxNzUzODg5NjE0NzQy.eenAudQlop8hwIgSsuNwPi1u43YmlU81kXjrutf0Fp4g.QooguONSpoMq-RBzU_oA_ETFIApFky7jM4NoH-xMOSUg.PNG/a_2b66d9ef8d4b40a8b464bfd9de00f0be.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 440000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:59:52+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T085952Z.json",
+    "trades": [
+     {
+      "date": "2026-12-30T00:51:16Z",
+      "price_krw": 411000,
+      "option": "150",
+      "raw": "{\"price\": 411000, \"size\": \"150\", \"fast_delivery\": false, \"traded_at\": \"2026-12-3"
+     },
+     {
+      "date": "2026-12-29T02:56:56Z",
+      "price_krw": 454000,
+      "option": "150",
+      "raw": "{\"price\": 454000, \"size\": \"150\", \"fast_delivery\": true, \"traded_at\": \"2026-12-29"
+     },
+     {
+      "date": "2026-12-29T02:54:35Z",
+      "price_krw": 450000,
+      "option": "150",
+      "raw": "{\"price\": 450000, \"size\": \"150\", \"fast_delivery\": true, \"traded_at\": \"2026-12-29"
+     },
+     {
+      "date": "2026-12-28T12:17:41Z",
+      "price_krw": 454000,
+      "option": "150",
+      "raw": "{\"price\": 454000, \"size\": \"150\", \"fast_delivery\": true, \"traded_at\": \"2026-12-28"
+     },
+     {
+      "date": "2026-12-28T11:00:51Z",
+      "price_krw": 454000,
+      "option": "150",
+      "raw": "{\"price\": 454000, \"size\": \"150\", \"fast_delivery\": true, \"traded_at\": \"2026-12-28"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 440000,
+    "ask_status": null,
+    "last_sale_krw": 411000,
+    "trade_count": 3193,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
   },
   {
    "product_id": "46020",
@@ -2044,6 +2502,381 @@
    "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
+   "product_id": "295616",
+   "brand": "Prada",
+   "title_kr": "프라다 리에디션 2005 리나일론 앤 사피아노 미니백 블랙",
+   "model_en": "Prada Re-Edition 2005 Re-Nylon and Saffiano Mini Bag Black",
+   "price_krw": 1449000,
+   "price_cny": 7260.65,
+   "discount_pct": 19,
+   "trades": 2443,
+   "reviews": 499,
+   "watch": 16000,
+   "bid_krw": 1351000,
+   "ask_krw": 1449000,
+   "last_krw": 1400000,
+   "trade_count_krw": 2443,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/295616",
+   "image_local": "/images/295616.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261224_173129",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_173424",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261228_101344",
+     "date": "20261228",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261228_101420",
+     "date": "20261228",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261228_102942",
+     "date": "20261228",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261228_114433",
+     "date": "20261228",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_151247",
+     "date": "20261229",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_152934",
+     "date": "20261229",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_163028",
+     "date": "20261229",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_163055",
+     "date": "20261229",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261229_165843",
+     "date": "20261229",
+     "price_krw": 1400000
+    },
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 1449000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261228",
+    "20261229",
+    "20261230"
+   ],
+   "history_days": 5,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:59:52+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T085952Z.json",
+    "trades": [
+     {
+      "date": "2026-12-30T01:56:09Z",
+      "price_krw": 1400000,
+      "option": "본품",
+      "raw": "{\"price\": 1400000, \"size\": \"본품\", \"fast_delivery\": false, \"traded_at\": \"2026-12-3"
+     },
+     {
+      "date": "2026-12-29T05:04:05Z",
+      "price_krw": 1470000,
+      "option": "본품+박스+더스트백",
+      "raw": "{\"price\": 1470000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"20"
+     },
+     {
+      "date": "2026-12-29T00:31:52Z",
+      "price_krw": 1425000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 1425000, \"size\": \"본품+더스트백\", \"fast_delivery\": false, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-12-28T08:02:05Z",
+      "price_krw": 1450000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 1450000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-27T02:11:14Z",
+      "price_krw": 1469000,
+      "option": "본품+박스+더스트백",
+      "raw": "{\"price\": 1469000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"20"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 1449000,
+    "ask_status": null,
+    "last_sale_krw": 1400000,
+    "trade_count": 2443,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "48453",
+   "brand": "Prada",
+   "title_kr": "프라다 리에디션 2005 리나일론 숄더백 블랙",
+   "model_en": "Prada Re-Edition 2005 Re-Nylon Shoulder Bag Black",
+   "price_krw": 2200000,
+   "price_cny": 11023.76,
+   "discount_pct": 27,
+   "trades": 2234,
+   "reviews": 654,
+   "watch": 14000,
+   "bid_krw": 2206000,
+   "ask_krw": 2200000,
+   "last_krw": 2324000,
+   "trade_count_krw": 2234,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/48453",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNjAxMDVfODEg/MDAxNzY3NjA3MTIyNjEw.IfJBeH4T3roQz7lPo2ngSVXOytsPsnprrXHT-shL9GQg.5n_n_GZEVRuDER0A4R-0Y6EZQ3Hlp10SbfUGL7DgH2Ug.PNG/a_b97646b1ad394dc8a87909d6ca6c8630.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 2200000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:59:52+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T085952Z.json",
+    "trades": [
+     {
+      "date": "2026-12-24T16:17:26Z",
+      "price_krw": 2324000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2324000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-24T13:43:50Z",
+      "price_krw": 2315000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2315000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-22T10:43:30Z",
+      "price_krw": 2299000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2299000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-20T11:26:22Z",
+      "price_krw": 2290000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2290000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-16T11:52:46Z",
+      "price_krw": 2279000,
+      "option": "본품+더스트백",
+      "raw": "{\"price\": 2279000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 2200000,
+    "ask_status": null,
+    "last_sale_krw": 2324000,
+    "trade_count": 2234,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "135056",
+   "brand": "Prada",
+   "title_kr": "프라다 심볼 선글라스 슬레이트 그레이 렌즈 얼터너티브 핏",
+   "model_en": "Prada Symbole Sunglasses Slate Gray Lenses Alternative fit",
+   "price_krw": 429000,
+   "price_cny": 2149.63,
+   "discount_pct": 35,
+   "trades": 2131,
+   "reviews": 102,
+   "watch": 9932,
+   "bid_krw": 350000,
+   "ask_krw": 429000,
+   "last_krw": 408000,
+   "trade_count_krw": 2131,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/135056",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTY3/MDAxNzUzODk2Mjg0Mjc0.ulE5qvZQMR1BN-xjvfZiy_dhz_IRNtde80oZd5Bc7nsg.0_SVlh3yEb_0g4KeFduXEAA4RZjtRlNlBnbme-oCArog.PNG/a_744505bb1b07428ca4af8b1a299ead5b.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 429000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-30T08:59:52+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261230T085952Z.json",
+    "trades": [
+     {
+      "date": "2026-12-28T00:37:31Z",
+      "price_krw": 408000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 408000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-12-23T15:30:25Z",
+      "price_krw": 419000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 419000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-22T03:15:21Z",
+      "price_krw": 406000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 406000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-21T10:01:50Z",
+      "price_krw": 400000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 400000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
+     {
+      "date": "2026-12-20T13:02:59Z",
+      "price_krw": 411000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 411000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     }
+    ],
+    "bid_min_krw": null,
+    "bid_max_krw": null,
+    "bid_count": 0,
+    "bid_status": null,
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 429000,
+    "ask_status": null,
+    "last_sale_krw": 408000,
+    "trade_count": 2131,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
    "product_id": "141639",
    "brand": "Celine",
    "title_kr": "(W) 셀린느 브래스 로듐 피니쉬 크리스탈 트리옹프 라인스톤 목걸이 실버",
@@ -2541,6 +3374,88 @@
    "collected_at": "2026-12-30T16:57:24+08:00"
   },
   {
+   "product_id": "49486",
+   "brand": "Prada",
+   "title_kr": "프라다 리에디션 2000 리나일론 미니 숄더백 블랙",
+   "model_en": "Prada Re-Edition 2000 Re-Nylon Mini Shoulder Bag Black",
+   "price_krw": 1422000,
+   "price_cny": 7125.36,
+   "discount_pct": 13,
+   "trades": 1539,
+   "reviews": 247,
+   "watch": 15000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/49486",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfNDcg/MDAxNzUzOTAyNzYzMjU4.r9tEJwQObEWCwjky0aci0w5edk6wlTNa7oF6VvaUxuUg.2JoVPsPZAHf205to9z5XuLh26otyOuYJO_pMLr91v4cg.PNG/a_c7b6b7540ba448f2a3da696d1ac91dc2.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 1422000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "53946",
+   "brand": "Prada",
+   "title_kr": "프라다 초콜릿 브러쉬드 레더 로퍼 블랙",
+   "model_en": "Prada Chocolate Brushed Leather Loafers Black",
+   "price_krw": 1049000,
+   "price_cny": 5256.33,
+   "discount_pct": 36,
+   "trades": 1415,
+   "reviews": 296,
+   "watch": 5461,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/53946",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNjA2MTZfMjQ2/MDAxNzgxNTgwMzg0NTU3.pDZDlgF4E2JZcU-Gv85ntNNamKi7OGfHp-cVsLRTOtIg.pS7S7z-6Q7QIFYC1LS6JmC9XLYIZzn6BktpkrnMaxyEg.PNG/a_8bdea8998d6e479bb4bb8d75d87692f0.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 1049000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
    "product_id": "46025",
    "brand": "Celine",
    "title_kr": "Celine 셀린느 트리옹프 캔버스 & 카프스킨 미니 베사체 탄 16%",
@@ -2774,6 +3689,47 @@
     "data_tag": "REAL_PAGE_CDP_DOM"
    },
    "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "36754",
+   "brand": "Prada",
+   "title_kr": "프라다 사피아노 레더 카드 홀더 블랙",
+   "model_en": "Prada Saffiano Leather Card Holder Black",
+   "price_krw": 642000,
+   "price_cny": 3216.93,
+   "discount_pct": 26,
+   "trades": 1359,
+   "reviews": 128,
+   "watch": 4473,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/36754",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzBfODkg/MDAxNzUzODY4MDYyNzAy.-4T9L7VTeXJl4xK-cZMGWbRew_-p3ENtXjmIK_mYu5Ug.8WSU_Pix2lyWsTDNEuSqNroiYYcYf0hjX9WVJLOcOuQg.PNG/a_1dee669a3fe64066abc70a16620dbf23.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 642000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
   },
   {
    "product_id": "49848",
@@ -3020,6 +3976,47 @@
    },
    "batch": "20261230T084503Z",
    "collected_at": "2026-12-30T16:57:24+08:00"
+  },
+  {
+   "product_id": "68346",
+   "brand": "Prada",
+   "title_kr": "프라다 리나일론 스몰 백팩 블랙",
+   "model_en": "Prada Re-Nylon Small Backpack Black",
+   "price_krw": 2086000,
+   "price_cny": 10452.53,
+   "discount_pct": 37,
+   "trades": 1157,
+   "reviews": 312,
+   "watch": 11000,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/68346",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjQg/MDAxNzUzOTAxNTU4Nzg0.nozGAFMnsyLP_j6GGwmSZLotzb5ki85m74vx818I78Qg.9et_0vq-WwlLzh1J5fYXz37p9TpIaIAeZyElKD6AfKsg.PNG/a_8f1045912acf4c08ab200cc102d60a28.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 2086000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
   },
   {
    "product_id": "46027",
@@ -3727,6 +4724,145 @@
     "data_tag": "REAL_PAGE_CDP_DOM"
    },
    "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "383116",
+   "brand": "Prada",
+   "title_kr": "프라다 블러싱 케어 립밤 U001 아스트랄 핑크",
+   "model_en": "Prada Blushing Care Lip Balm U001 Astral Pink",
+   "price_krw": 47000,
+   "price_cny": 235.51,
+   "discount_pct": 29,
+   "trades": 934,
+   "reviews": 34,
+   "watch": 3004,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/383116",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzBfODkg/MDAxNzUzODY0MzY0NTMy.M7c-cbCsJ9FEuhTxceabSb8mquk9UuGMmjzvTDj86Okg.HH0BXESMgkhZAQKnItxfhh5gPnYi5IoiHFM33ipYy9og.PNG/a_44460fbfd0484fdb935662a5684ea3b1.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 47000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "53238",
+   "brand": "Prada",
+   "title_kr": "프라다 리나일론 앤 사피아노 레더 숄더백 블랙",
+   "model_en": "Prada Re-Nylon and Saffiano Leather Shoulder Bag Black",
+   "price_krw": 2116000,
+   "price_cny": 10602.85,
+   "discount_pct": 41,
+   "trades": 899,
+   "reviews": 370,
+   "watch": 3335,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/53238",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA4MjhfNDYg/MDAxNzU2Mzc0MTIxMjMz.dMoJFeg8zzj-I9l0sG8iuCfhAEBdbPLw63IgpACDKz0g.qQwdUw14ws4s1Pvyyv9LlPvvfQTw4RNOolJcGOslSKQg.PNG/a_33143a0c6a8c4c6f8cefe170486e083b.png",
+   "history": [
+    {
+     "batch": "20261224_175231",
+     "date": "20261224",
+     "price_krw": 2122000
+    },
+    {
+     "batch": "20261224_175325",
+     "date": "20261224",
+     "price_krw": 2122000
+    },
+    {
+     "batch": "20261224_175814",
+     "date": "20261224",
+     "price_krw": 2121000
+    },
+    {
+     "batch": "20261224_180512",
+     "date": "20261224",
+     "price_krw": 2120000
+    },
+    {
+     "batch": "20261224_182412",
+     "date": "20261224",
+     "price_krw": 2120000
+    },
+    {
+     "batch": "20261224_182619",
+     "date": "20261224",
+     "price_krw": 2120000
+    },
+    {
+     "batch": "20261225_100242",
+     "date": "20261225",
+     "price_krw": 2186000
+    },
+    {
+     "batch": "20261225_100758",
+     "date": "20261225",
+     "price_krw": 2185000
+    },
+    {
+     "batch": "20261225_100925",
+     "date": "20261225",
+     "price_krw": 2185000
+    },
+    {
+     "batch": "20261225_101628",
+     "date": "20261225",
+     "price_krw": 2185000
+    },
+    {
+     "batch": "20261225_102401",
+     "date": "20261225",
+     "price_krw": 2185000
+    },
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 2116000
+    }
+   ],
+   "history_dates": [
+    "20261224",
+    "20261225",
+    "20261230"
+   ],
+   "history_days": 3,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
   },
   {
    "product_id": "46018",
@@ -5187,6 +6323,170 @@
    "batch": "20261229_165843+20261230T080136Z"
   },
   {
+   "product_id": "46636",
+   "brand": "Prada",
+   "title_kr": "프라다 리나일론 베이스볼 캡 블랙",
+   "model_en": "Prada Re-Nylon Baseball Cap Black",
+   "price_krw": 599000,
+   "price_cny": 3001.47,
+   "discount_pct": 32,
+   "trades": 533,
+   "reviews": 59,
+   "watch": 867,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/46636",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNjA3MjFfMTM1/MDAxNzg0NjE4OTUyOTE3.tWWz7tNj8XnJuTHQxYJytLMwxLyG1EHqDIFpUhldBGsg.XImrGMd5AXBHhMroSE_dYOpG8zhyP9SMEB-X3s-Kivgg.PNG/a_97402c2d96734e81b386f45eac26adcd.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 599000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "62923",
+   "brand": "Prada",
+   "title_kr": "프라다 사피아노 레더 지갑 블랙",
+   "model_en": "Prada Saffiano Leather Wallet Black",
+   "price_krw": 625000,
+   "price_cny": 3131.75,
+   "discount_pct": 36,
+   "trades": 452,
+   "reviews": 53,
+   "watch": 2165,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/62923",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzBfMzcg/MDAxNzUzODY2ODY2MTk0.24BY175TsKAkvVWVPgtBMHz2cOpOaxIgTgbnehij058g.mm2ZIbKmMhaVu4OraKZTPTw6mB7nePB_puQaxUP9f5wg.PNG/a_18f7001c7b414587af0229c65e8a0b11.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 625000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "383115",
+   "brand": "Prada",
+   "title_kr": "프라다 립밤 U000 유니버셜",
+   "model_en": "Prada Lip Balm U000 Universal",
+   "price_krw": 50000,
+   "price_cny": 250.54,
+   "discount_pct": 24,
+   "trades": 447,
+   "reviews": 14,
+   "watch": 1154,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/383115",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzBfMjM0/MDAxNzUzODY0Mzc5Nzk0.eF4tgjKCTN--EBfcu0rzfH3UH9ktveHr8wGEuU2jwo4g.QBl-A-DtksQUFI2m8ATTDfZvKA_8zXYSEdke7KXAYKAg.PNG/a_92022ba510344f169f2f73a57b0bc00b.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 50000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "346540",
+   "brand": "Prada",
+   "title_kr": "프라다 리나일론 파우치 블랙",
+   "model_en": "Prada Re-Nylon Pouch Black",
+   "price_krw": 1085000,
+   "price_cny": 5436.72,
+   "discount_pct": 35,
+   "trades": 433,
+   "reviews": 19,
+   "watch": 782,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/346540",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjE4/MDAxNzUzOTA2MzM5NDY2.68FZmD4hIgxfsSncui22IKIpD4E9pP0b4JSMdEu2NKYg.6B7gj5sNsYohkPvhv1g3DzxXW3EDeCcDWIDRCHYghXwg.PNG/a_d0441ed4d8004fbf9a35618fe395e656.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 1085000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
    "product_id": "46026",
    "brand": "Celine",
    "title_kr": "Celine 셀린느 트리옹프 캔버스 & 카프스킨 미디움 버킷백 탄 22%",
@@ -5281,6 +6581,88 @@
    "trend_ready": false,
    "quote": null,
    "batch": "20261229_165843+20261230T080136Z"
+  },
+  {
+   "product_id": "62987",
+   "brand": "Prada",
+   "title_kr": "프라다 사피아노 레더 트라이앵글 로고 키체인 블랙",
+   "model_en": "Prada Saffiano Leather Triangle Logo Keychain Black",
+   "price_krw": 539000,
+   "price_cny": 2700.82,
+   "discount_pct": 18,
+   "trades": 361,
+   "reviews": 25,
+   "watch": 1581,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/62987",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjgw/MDAxNzUzODk3NTc4MzQz.TjkasWeF8tKGKXQr9BZ-NP5IFjauOB9RiyfqIhk7hHcg.OSlq47Fd6imMpII9XXwwpHwGMjFYn73C38YKD2ciR8cg.PNG/a_3cfd5a15db8841568625c3fcc49a8b55.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 539000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
+  },
+  {
+   "product_id": "112194",
+   "brand": "Prada",
+   "title_kr": "프라다 패러독스 오 드 퍼퓸 50ml",
+   "model_en": "Prada Paradoxe Eau De Parfum 50ml",
+   "price_krw": 115000,
+   "price_cny": 576.24,
+   "discount_pct": 45,
+   "trades": 331,
+   "reviews": 9,
+   "watch": 2577,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/112194",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNjExMjNfMTE5/MDAxNzk1NDAyNTE0MzUy.PJu40DTZJRdnWToSngnIfbPauIkMOznhfP069TIZKWMg.k6mV5Dl3ylnpvivtveFpWzZ_Rvrweblx25ARi8RR_Zkg.PNG/a_a5be3e9ae5c740fe845f9daa7044f97b.png",
+   "history": [
+    {
+     "batch": "20261230T085952Z",
+     "date": "20261230",
+     "price_krw": 115000
+    }
+   ],
+   "history_dates": [
+    "20261230"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261230T085952Z",
+   "collected_at": "2026-12-30T17:00:22+08:00"
   },
   {
    "product_id": "599558",
@@ -9103,153 +10485,6 @@
      "batch": "20261229_165843",
      "date": "20261229",
      "price_krw": 2670000
-    }
-   ],
-   "history_dates": [
-    "20261224",
-    "20261225",
-    "20261228",
-    "20261229"
-   ],
-   "history_days": 4,
-   "trend_ready": false,
-   "quote": null,
-   "batch": "20261229_165843+20261230T080136Z"
-  },
-  {
-   "product_id": "295616",
-   "brand": "Prada",
-   "title_kr": "프라다 리에디션 2005 리나일론 앤 사피아노 미니백 블랙 21%",
-   "model_en": "Prada Re-Edition 2005 Re-Nylon and Saffiano Mini Bag Black",
-   "price_krw": 1400000,
-   "price_cny": 7015.12,
-   "discount_pct": 21,
-   "trades": null,
-   "reviews": null,
-   "watch": 16000,
-   "bid_krw": null,
-   "ask_krw": null,
-   "last_krw": null,
-   "trade_count_krw": null,
-   "quote_status": "NO_SNAPSHOT",
-   "missing_fields": [
-    "bid_krw",
-    "ask_krw",
-    "last_krw"
-   ],
-   "source_url": "https://kream.co.kr/products/295616",
-   "image_local": "images/295616.png",
-   "image_remote": null,
-   "history": [
-    {
-     "batch": "20261224_173129",
-     "date": "20261224",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261224_173424",
-     "date": "20261224",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261224_175231",
-     "date": "20261224",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261224_175325",
-     "date": "20261224",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261224_175814",
-     "date": "20261224",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261224_180512",
-     "date": "20261224",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261224_182412",
-     "date": "20261224",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261224_182619",
-     "date": "20261224",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261225_100242",
-     "date": "20261225",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261225_100758",
-     "date": "20261225",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261225_100925",
-     "date": "20261225",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261225_101628",
-     "date": "20261225",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261225_102401",
-     "date": "20261225",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261228_101344",
-     "date": "20261228",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261228_101420",
-     "date": "20261228",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261228_102942",
-     "date": "20261228",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261228_114433",
-     "date": "20261228",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261229_151247",
-     "date": "20261229",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261229_152934",
-     "date": "20261229",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261229_163028",
-     "date": "20261229",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261229_163055",
-     "date": "20261229",
-     "price_krw": 1400000
-    },
-    {
-     "batch": "20261229_165843",
-     "date": "20261229",
-     "price_krw": 1400000
     }
    ],
    "history_dates": [
