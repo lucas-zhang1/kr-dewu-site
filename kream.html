@@ -210,8 +210,10 @@ function renderMeta(){
 function gateChannel(){
   /* 原生站不可达 ≠ 采集不可用：采集走 ReefAPI 公开只读接口，最近批次真实成功。
      两条口径分开写，避免用户把“源站被阻断”误读成“系统不能用”。 */
-  var cp=(DATA&&DATA.collect_progress)||{};
-  if(!window.KR_STATIC || cp.channel!=='reefapi' || cp.last_code!=='OK' || !$('mGate')) return;
+  if(!window.KR_STATIC || !$('mGate')) return;
+  if(!DATA){ setTimeout(gateChannel, 600); return; }
+  var cp=DATA.collect_progress||{};
+  if(cp.channel!=='reefapi' || cp.last_code!=='OK') return;
   $('mGate').textContent='原生站不可达 · 采集通道正常';
   $('mGate').className='v warn';
   $('mNote').textContent='原生站 kream.co.kr 在本机与云端出口均不可达；当前采集走 ReefAPI 公开只读接口，最近批次'
@@ -242,6 +244,7 @@ function loadGate(){
     if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
   }).then(function(d){
     var t=$('mGate');t.textContent=d.label||d.status||'—';t.className='v '+((d.blocked)?'bad':'ok');
+    setTimeout(gateChannel, 300);
   }).catch(gateStatic);
 }
 
