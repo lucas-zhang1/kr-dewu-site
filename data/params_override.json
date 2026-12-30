@@ -1,1 +1,11 @@
-404: Not Found
+{
+  "params": {
+    "domestic_logistics_cny": {
+      "value": 8.0,
+      "state": "estimated",
+      "source": "接入自检"
+    }
+  },
+  "updated_at": "2026-12-30T15:28:24+08:00",
+  "reviewer": "GitHub writeback issue #2"
+}
