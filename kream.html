@@ -777,7 +777,7 @@ fetch('data/kream_board.json',{cache:'no-store'}).then(function(r){
     var n=document.getElementById('kcStatus');
     if(n){
       n.className='note alert';
-      n.innerHTML='采集动作只在本机生产台执行（要使用本机 Chrome 已登录的 KREAM 会话）。线上只能浏览最近一次真实采集的图墙与口径：当前批次 '+'(见下方口径卡)'+，数据源恢复后会由本机看门狗自动采集并重新发布。';
+      n.innerHTML='采集动作只在本机生产台执行（需本机 Chrome 的 KREAM 登录态）。线上为发布快照，只展示最近一次真实采集批次、闸门状态与图墙。';
     }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
