@@ -1,6 +1,6 @@
 {
  "meta": {
-  "source_file": "合并 20261229_165843（67 条，图全本地）+ 20261230T080136Z（20 条，补最新报价）",
+  "source_file": "collector/probes_v2/output/kream_rank_raw_merge_20261230T080136Z.json",
   "source_count": 86,
   "snapshot_run": "dec-20261229T023216Z",
   "snapshot_file": "procurement/out/snapshots/dec-20261229T023216Z.json",
@@ -15,7 +15,7 @@
    "20261228",
    "20261229"
   ],
-  "note": "榜单为两次真实采集合并：旧批次提供完整主图，新批次提供最新报价与新增款；无本地图的条目保留远程图地址，源站/CDN 恢复后可回补。",
+  "note": "两次真实采集合并：20261229_165843 提供完整主图，20261230T080136Z 提供最新报价与新增款；无本地图条目保留远程地址，CDN 恢复后回补。",
   "brands": [
    "COS",
    "Celine",
