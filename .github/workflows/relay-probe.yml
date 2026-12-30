@@ -1,0 +1,29 @@
+name: kream-source-health
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "5,35 * * * *"   # 每 30 分钟一次（UTC）
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe KREAM from cloud egress
+        run: python3 tools/probe.py
+      - name: Commit status
+        run: |
+          git config user.name "kr-dewu-bot"
+          git config user.email "bot@kr-dewu.local"
+          if [ -f data/source_status.json ]; then
+            git add data/source_status.json
+            git diff --cached --quiet || git commit -m "chore(status): KREAM 源站健康 $(date -u +%FT%TZ)"
+            git push
+          fi

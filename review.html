@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script src="static_api.js"></script>
+
+<meta charset="utf-8">
+<title>逐条核验与同款绑定 · KR-DEWU</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e6e9ef;--dim:#94a0b4;--ok:#2ecc71;--warn:#f1c40f;--bad:#e74c3c;--blue:#4aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 -apple-system,"PingFang SC",Helvetica,Arial,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+.env{font-size:12px;padding:2px 8px;border-radius:10px;background:#3a2d00;color:#ffcf5c;border:1px solid #6b5300}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;margin-left:14px}
+nav a:hover{color:var(--blue)}
+main{padding:20px 24px;max-width:1500px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px;color:#cfd6e4}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;border:1px solid var(--line);margin:0 8px 8px 0;font-size:13px}
+.pill b{color:#fff}
+.muted{color:var(--dim);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:500;background:#12151b}
+tr.sel{background:#1d2430}
+tbody tr:hover{background:#1a1f28;cursor:pointer}
+.tag{font-size:12px;padding:1px 7px;border-radius:8px;border:1px solid var(--line)}
+.t-ok{color:var(--ok);border-color:#1d5c3a}.t-warn{color:var(--warn);border-color:#5c4f1d}
+.t-bad{color:var(--bad);border-color:#5c2626}.t-dim{color:var(--dim)}
+label{display:block;color:var(--dim);font-size:12.5px;margin:10px 0 4px}
+input,select,textarea{width:100%;background:#0f1218;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 9px;font:inherit}
+textarea{min-height:60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}
+.btn{display:inline-block;background:#22303f;border:1px solid #35506b;color:#dbe8f7;border-radius:7px;padding:8px 14px;cursor:pointer;font:inherit;margin:10px 8px 0 0}
+.btn:hover{background:#2a3d51}
+.btn.pri{background:#1f4d33;border-color:#2f7a4d}
+.btn.danger{background:#4a2020;border-color:#7a3131}
+.msg{margin-top:10px;padding:9px 12px;border-radius:7px;font-size:13px;display:none}
+.msg.ok{display:block;background:#12271b;border:1px solid #2b6b45;color:#a8e6bf}
+.msg.err{display:block;background:#2a1414;border:1px solid #6d2c2c;color:#f3b3b3}
+.ev{max-width:360px;max-height:240px;border:1px solid var(--line);border-radius:8px;object-fit:contain;background:#000}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.g{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#12151b}
+.g b{display:block;font-size:13px;margin-bottom:4px}
+.tl{font-size:12.5px;max-height:260px;overflow:auto}
+.tl div{padding:5px 0;border-bottom:1px dashed var(--line)}
+.hide{display:none}
+</style><link rel="stylesheet" href="ui.css">
+<script src="common.js"></script>
+<script src="r29_auth.js"></script>
+</head>
+<body>
+<header>
+  <h1>核验台 · 逐条核验 / 同款绑定</h1>
+  <span class="env" id="env">—</span>
+  <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
+</header>
+<main>
+  <div class="card">
+    <h2>当前进度</h2>
+    <div id="summary" class="muted">加载中…</div>
+    <div class="muted" style="margin-top:8px">规则：看过 ≠ 通过；没有「商品本身截图」不能通过；页面/操作截图不算商品证据；标签相似不等于同款；拒绝/解绑必须写理由；一切改动留痕可追溯。</div>
+  </div>
+
+  <div class="card">
+    <h2>待办队列 <span class="muted" id="qcount"></span></h2>
+    <div style="margin-bottom:10px">
+      <label style="display:inline-block;margin:0 10px 0 0">渠道
+        <select id="fPlatform" style="width:auto;margin-left:6px"><option value="">全部</option><option>XIANYU</option><option>DEWU</option><option>SHE_DANG_JIA</option><option>ZHUAN_ZHUAN</option></select>
+      </label>
+      <label style="display:inline-block;margin:0">状态
+        <select id="fStatus" style="width:auto;margin-left:6px"><option value="">全部</option><option>DISCOVERED</option><option>REVIEWING</option><option>VERIFIED</option><option>MATCHED</option><option>REJECTED</option></select>
+      </label>
+      <button class="btn" id="btnRefresh">刷新</button>
+    </div>
+    <table>
+      <thead><tr><th style="width:110px">渠道</th><th>标题</th><th style="width:100px">价格</th><th style="width:118px">证据</th><th style="width:96px">状态</th><th>还缺什么</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="6" class="muted">加载中…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card hide" id="detail">
+    <h2>核验详情 <span class="muted" id="dKey"></span></h2>
+    <div class="grid" id="dMeta"></div>
+    <div style="margin-top:12px" id="dEvidence"></div>
+    <div id="dEvLife" class="muted" style="margin-top:6px"></div>
+    <div class="grid" style="margin-top:8px">
+      <div><label>补证／换证据（本地图片绝对路径）</label><input id="fFixRef" placeholder="Users/a1/.../xxx.png"></div>
+      <div><label>证据来源</label><input id="fFixSrc" placeholder="平台商品页截图 / 手机导出 / 卖家实拍"></div>
+    </div>
+    <button class="btn" id="btnFix">补证（文件真实校验通过才写库）</button>
+    <div class="msg" id="msgEv"></div>
+    <div id="dMissing" class="muted" style="margin-top:10px"></div>
+
+    <h2 style="margin-top:20px">一、逐条核验</h2>
+    <div class="grid">
+      <div><label>品牌</label><input id="fBrand" placeholder="如 CELINE"></div>
+      <div><label>型号/系列</label><input id="fModel" placeholder="如 Triomphe"></div>
+      <div><label>尺寸</label><input id="fSize"></div>
+      <div><label>颜色</label><input id="fColor"></div>
+      <div><label>材质</label><input id="fMaterial"></div>
+      <div><label>成色结论</label><select id="fCond"><option value="">请选择</option></select></div>
+      <div><label>真假判断</label><select id="fAuth"><option>未知</option><option>倾向正品</option><option>存疑</option><option>假货</option></select></div>
+      <div><label>核验人</label><input id="fReviewer" placeholder="你的名字"></div>
+    </div>
+    <label>瑕疵/差异</label><textarea id="fFlaws" placeholder="四角磨损、五金划痕等"></textarea>
+    <label>证据类型（必须是「商品本身截图」才能通过）</label>
+    <select id="fKind">
+      <option value="PRODUCT_SHOT">商品本身截图（平台商品页/实拍）</option>
+      <option value="PAGE_SCREENSHOT">页面/操作截图（不能作为通过依据）</option>
+      <option value="NONE">没有截图</option>
+    </select>
+    <label>证据文件（本地图片绝对路径）</label><input id="fEvRef" placeholder="Users/a1/WorkBuddy/Claw/kr-dewu-selection/xianyu/xxx.png">
+    <label>核验备注</label><textarea id="fNote"></textarea>
+    <button class="btn pri" id="btnVerify">核验通过</button>
+    <button class="btn" id="btnStart">开始核验（仅标记看过）</button>
+    <button class="btn danger" id="btnReject">拒绝</button>
+    <button class="btn" id="btnReopen">撤销拒绝并重开</button>
+    <div class="msg" id="msg1"></div>
+
+    <h2 style="margin-top:22px">二、KREAM 同款绑定 <span class="muted">候选只是候选，不等于同款</span></h2>
+    <div class="grid">
+      <div><label>搜索词（默认用标题里的品牌词）</label><input id="fQ" placeholder="CELINE / Triomphe …"></div>
+      <div><label>绑定依据（必填）</label><input id="fBasis" placeholder="品牌+型号+尺寸+颜色四项逐项对上"></div>
+      <div><label>绑定证据（必填，本地图片路径）</label><input id="fBEv"></div>
+    </div>
+    <button class="btn" id="btnCand">找 KREAM 候选</button>
+    <button class="btn pri" id="btnBind">确认绑定</button>
+    <button class="btn danger" id="btnUnbind">解除绑定</button>
+    <div class="msg" id="msg2"></div>
+    <table style="margin-top:12px"><thead><tr><th style="width:130px">KREAM 编号</th><th>标题</th><th style="width:110px">Ask</th><th style="width:90px">命中</th><th style="width:80px"></th></tr></thead><tbody id="cands"></tbody></table>
+
+    <h2 style="margin-top:22px">三、决策闸（只读，不放宽任何规则）</h2>
+    <div class="gate" id="gate"></div>
+    <div class="muted" id="gateSteps" style="margin-top:10px"></div>
+
+    <h2 style="margin-top:22px">四、操作留痕</h2>
+    <div class="tl" id="tl"></div>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const api = async (u, o) => (await fetch(u, o)).json();
+const post = (u, body) => api(u, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+let CUR = null;
+
+const COND = ["全新", "近全新", "95新", "9成新", "8成新及以下", "瑕疵明显", "无法判断"];
+const tagMap = {DISCOVERED: "t-dim", REVIEWING: "t-warn", VERIFIED: "t-ok", MATCHED: "t-ok", REJECTED: "t-bad"};
+const paint = (v, txt) => `<span class="tag ${v}">${txt}</span>`;
+
+function showMsg(id, r) {
+  const el = $(id);
+  const ok = r && r.ok;
+  el.className = "msg " + (ok ? "ok" : "err");
+  el.textContent = (ok ? "✓ " : "✗ ") + ((r && (r.msg || r.code)) || "操作失败") + (r && r.code && ok === false ? `  [${r.code}]` : "");
+}
+
+async function loadSummary() {
+  const s = await api("api/review_summary");
+  $("#summary").innerHTML =
+    `<span class="pill">总货源 <b>${s.total}</b></span>` +
+    `<span class="pill">待核验 <b>${s.by_status.DISCOVERED || 0}</b></span>` +
+    `<span class="pill">核验中 <b>${s.reviewing || 0}</b></span>` +
+    `<span class="pill">已核验未绑 <b>${s.verified_unbound || 0}</b></span>` +
+    `<span class="pill">已绑同款 <b>${s.bound || 0}</b></span>` +
+    `<span class="pill">已拒 <b>${s.rejected || 0}</b></span>`;
+}
+
+async function loadQueue() {
+  const p = $("#fPlatform").value, st = $("#fStatus").value;
+  const q = new URLSearchParams(); if (p) q.set("platform", p); if (st) q.set("status", st);
+  const d = await api("api/review_queue?" + q);
+  $("#qcount").textContent = `（${d.total} 条）`;
+  $("#rows").innerHTML = d.items.length ? d.items.map(i => `
+    <tr data-key="${i.record_key}" class="${CUR === i.record_key ? "sel" : ""}">
+      <td>${i.platform}</td><td>${i.title || "（无标题）"}<div class="muted">${i.record_key}</div></td>
+      <td>${i.price_text || "—"}</td>
+      <td>${i.evidence_kind ? paint(i.evidence_kind === "PRODUCT_SHOT" && i.image_check === "OK" ? "t-ok" : "t-warn", i.evidence_kind) : paint("t-dim", "无证据")}<div class="muted">${i.image_check || ""}</div></td>
+      <td>${paint(tagMap[i.status] || "t-dim", i.status)}</td>
+      <td class="muted">${(i.missing || []).join("；") || "—"}</td></tr>`).join("")
+    : `<tr><td colspan="6" class="muted">没有符合筛选的货源</td></tr>`;
+  document.querySelectorAll("#rows tr[data-key]").forEach(tr => tr.onclick = () => openItem(tr.dataset.key));
+}
+
+async function openItem(key) {
+  CUR = key;
+  const d = await api("api/review_item?key=" + encodeURIComponent(key));
+  $("#detail").classList.remove("hide");
+  $("#dKey").textContent = key + " · " + (d.title || "");
+  const st = d.state || {};
+  $("#dMeta").innerHTML = `
+    <div><label>渠道</label>${d.platform}</div>
+    <div><label>价格</label>${d.price_text || "—"}</div>
+    <div><label>状态</label>${paint(tagMap[d.status] || "t-dim", d.status)}</div>
+    <div><label>核验人 / 时间</label>${st.reviewer || "—"} · ${(st.reviewed_at || "—").slice(0, 16)}</div>
+    <div><label>身份字段</label>${key2txt(st.identity_fields)}</div>
+    <div><label>已绑 KREAM</label>${st.kr_product_key || "—"}</div>
+    <div><label>绑定依据</div>${st.match_basis || "—"}</div>
+    <div><label>拒绝理由</label>${st.reject_reason || "—"}</div>`;
+  $("#fBrand").value = (jd(st.identity_fields) || {}).brand || "";
+  $("#fModel").value = (jd(st.identity_fields) || {}).model || "";
+  $("#fSize").value = (jd(st.identity_fields) || {}).size || "";
+  $("#fColor").value = (jd(st.identity_fields) || {}).color || "";
+  $("#fMaterial").value = (jd(st.identity_fields) || {}).material || "";
+  $("#fCond").innerHTML = `<option value="">请选择</option>` + COND.map(c => `<option ${st.review_conclusion && st.review_conclusion.includes(c) ? "selected" : ""}>${c}</option>`).join("");
+  $("#fKind").value = st.evidence_kind || "PRODUCT_SHOT";
+  $("#fEvRef").value = d.image_evidence || "";
+  $("#fNote").value = st.review_note || "";
+  $("#fReviewer").value = st.reviewer || $("#fReviewer").value;
+  const ev = d.image_evidence || "";
+  $("#dEvidence").innerHTML = ev
+    ? `<label>证据截图</label><img class="ev" src="api/evidence?ref=${encodeURIComponent(ev)}" onerror="this.style.display='none'"><div class="muted">${ev}</div>`
+    : `<label>证据截图</label><div class="muted">没有截图文件（无法核验通过）</div>`;
+  $("#dMissing").textContent = (d.missing || []).length ? "还缺：" + d.missing.join("；") : "必要条件齐了（仍以决策闸为准）";
+  loadEvLife(CUR);
+  $("#msg1").className = "msg"; $("#msg2").className = "msg";
+  $("#cands").innerHTML = "";
+  renderGate(d.gate);
+  renderTimeline(d.timeline || []);
+  loadSummary(); loadQueue();
+}
+
+async function loadEvLife(key) {
+  const e = await api("api/evidence_state?key=" + encodeURIComponent(key));
+  const box = $("#dEvLife");
+  if (!e || e.exists === false) { box.textContent = "证据状态：库里没有这条货源状态记录"; return; }
+  const st = e.live_status || "NO_PATH";
+  const cls = st === "OK" ? "t-ok" : "t-bad";
+  const reg = e.registered_status ? `登记 ${e.registered_status}` : "未登记";
+  box.innerHTML = `证据生命周期：<span class="tag ${cls}">${st}</span> ${e.live_detail || ""} · ${reg}` +
+    (e.stale_registration ? ` <span class="tag t-bad">登记为 OK 但现在已失效</span>` : "") +
+    (e.sha256 ? `<div class="muted">SHA256 ${e.sha256.slice(0, 24)}… · ${e.mime || ""} · ${e.size || 0} B</div>` : "") +
+    `<div class="muted">提示：数据库里有路径不等于有效，每次打开都会重新校验磁盘。</div>`;
+  if (e.ref) $("#fFixRef").value = e.ref;
+}
+
+$("#btnFix").onclick = async () => {
+  const r = await post("api/evidence_attach", {record_key: CUR, ref: $("#fFixRef").value.trim(),
+    source: $("#fFixSrc").value.trim(), reviewer: $("#fReviewer").value || "未署名"});
+  showMsg("#msgEv", r);
+  if (r.ok) loadEvLife(CUR);
+};
+
+const jd = v => { try { return typeof v === "string" ? JSON.parse(v) : v; } catch (e) { return {}; } };
+const key2txt = v => { const o = jd(v) || {}; const t = Object.entries(o).filter(([k, x]) => x).map(([k, x]) => `${k}=${x}`).join(" "); return t || "—"; };
+
+function renderGate(g) {
+  if (!g) { $("#gate").innerHTML = ""; return; }
+  const box = (n, o) => `<div class="g"><b>${n} ${o.ok ? "✓ 通过" : "✗ 未通过"}</b><div class="muted">${o.code}${o.detail ? " · " + o.detail : ""}</div></div>`;
+  $("#gate").innerHTML = box("① 货源核验", g.source_gate) + box("② 行情", g.market_gate) +
+    `<div class="g"><b>③ 成本参数 ${g.params_gate.ok ? "✓" : "✗"}</b><div class="muted">${g.params_gate.ok ? "已齐" : "缺 " + g.params_gate.missing.length + " 项：" + g.params_gate.missing.map(m => (typeof m === "string" ? m : (m.label || m.cn || m.key))).join("、")}</div></div>`;
+  $("#gateSteps").innerHTML = `<b>可下决策：</b>${g.can_decide ? "是" : "否"}　下一步：` + (g.next_steps || []).map(s => `<span class="pill">${s}</span>`).join("");
+}
+
+function renderTimeline(tl) {
+  $("#tl").innerHTML = tl.length ? tl.map(e => {
+    const when = (e.ts || e.at || e.created_at || "").slice(0, 19).replace("T", " ");
+    const who = e.actor || e.reviewer || e.matched_by || "—";
+    const what = e.note || e.reason || e.basis || (e.kr_product_key ? "↔ " + e.kr_product_key : "");
+    return `<div><span class="muted">${when || "—"}</span> · <b>${e.action}</b> · ${who}${what ? " · " + what : ""}</div>`;
+  }).join("") : `<div class="muted">暂无操作记录</div>`;
+}
+
+$("#btnRefresh").onclick = () => loadQueue();
+$("#fPlatform").onchange = () => loadQueue();
+$("#fStatus").onchange = () => loadQueue();
+
+$("#btnStart").onclick = async () => { if (!CUR) return; showMsg("#msg1", await post("api/review_start", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名"})); openItem(CUR); };
+$("#btnVerify").onclick = async () => {
+  if (!CUR) return;
+  showMsg("#msg1", await post("api/review_verify", {
+    record_key: CUR, reviewer: $("#fReviewer").value || "未署名",
+    brand: $("#fBrand").value, model: $("#fModel").value, size: $("#fSize").value,
+    color: $("#fColor").value, material: $("#fMaterial").value,
+    condition_conclusion: $("#fCond").value, flaws: $("#fFlaws").value,
+    authenticity: $("#fAuth").value, evidence_kind: $("#fKind").value,
+    evidence_ref: $("#fEvRef").value, note: $("#fNote").value}));
+  openItem(CUR);
+};
+$("#btnReject").onclick = async () => { if (!CUR) return; showMsg("#msg1", await post("api/review_reject", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名", reason: $("#fNote").value || $("#fFlaws").value})); openItem(CUR); };
+$("#btnReopen").onclick = async () => { if (!CUR) return; showMsg("#msg1", await post("api/review_reopen", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名", reason: $("#fNote").value})); openItem(CUR); };
+
+$("#btnCand").onclick = async () => {
+  if (!CUR) return;
+  const d = await api(`/api/kream_candidates?key=${encodeURIComponent(CUR)}&q=${encodeURIComponent($("#fQ").value)}`);
+  $("#cands").innerHTML = (d.candidates || []).map(c => `
+    <tr><td>${c.kr_product_key}<div class="muted">${c.status}</div></td><td>${c.title || "—"}</td>
+    <td>${c.ask_krw ? (c.ask_krw / 10000).toFixed(1) + " 万₩" : "—"}</td><td>${c.score ?? "—"}</td>
+    <td><a href="#" data-k="${c.kr_product_key}" class="pick" style="color:#4aa8ff">选它</a></td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">${(d.msg || "没有候选")}</td></tr>`;
+  document.querySelectorAll(".pick").forEach(a => a.onclick = e => { e.preventDefault(); $("#fBasis").placeholder = "已选 " + a.dataset.k + "，请写清品牌/型号/尺寸/颜色哪几项对上"; $("#fBasis").dataset.k = a.dataset.k; $("#fBasis").focus(); });
+};
+$("#btnBind").onclick = async () => {
+  if (!CUR) return;
+  const k = $("#fBasis").dataset.k || $("#fBasis").value.match(/KREAM:\d+/)?.[0] || "";
+  showMsg("#msg2", await post("api/review_bind", {record_key: CUR, kr_product_key: k, reviewer: $("#fReviewer").value || "未署名", basis: $("#fBasis").value, evidence: $("#fBEv").value}));
+  openItem(CUR);
+};
+$("#btnUnbind").onclick = async () => {
+  if (!CUR) return;
+  showMsg("#msg2", await post("api/review_unbind", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名", reason: $("#fNote").value}));
+  openItem(CUR);
+};
+
+(async () => {
+  const h = await api("api/health").catch(() => null);
+  const iso = h && (h.isolation || h);
+  $("#env").textContent = iso && iso.test_env ? "隔离测试环境（不影响生产）" : "生产环境";
+  loadSummary(); loadQueue();
+})();
+</script>
+</body>
+</html>

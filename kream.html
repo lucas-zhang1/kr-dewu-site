@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="static_api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KREAM 行情 · KR-DEWU</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ec;--ink:#1b1f24;--muted:#7a828c;--accent:#2f6bff;--bad:#d8332a;--ok:#1f9d55;--warn:#c47f00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:26px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brand{font-size:20px;font-weight:700}.brand small{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+h2{font-size:15px;margin:0 0 12px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.tag.bad{color:var(--bad);border-color:#f3c9c5;background:#fdf2f1}
+.tag.ok{color:var(--ok);border-color:#c6e7d4;background:#f0faf4}
+.tag.warn{color:var(--warn);border-color:#f0dfae;background:#fdf7e7}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.k{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k .t{color:var(--muted);font-size:12px}.k .v{font-size:17px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;font-size:13px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:13px;color:var(--ink)}
+.chip.on{background:#eef3ff;border-color:#c7d8ff;color:var(--accent);font-weight:600}
+.chip .n{color:var(--muted);font-size:11.5px;margin-left:5px}
+input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.16s;display:flex;flex-direction:column}
+.p:hover{border-color:rgba(0,0,0,.18);box-shadow:0 10px 26px rgba(0,0,0,.07);transform:translateY(-1px)}
+.ph{position:relative;aspect-ratio:1/1;background:#f2f3f5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;background:#fff}
+.ph .noimg{color:#9ca3af;font-size:12px;padding:0 12px;text-align:center}
+.ph .disc{position:absolute;left:10px;top:10px;background:rgba(200,16,46,.92);color:#fff;font-size:11.5px;padding:2px 8px;border-radius:8px}
+.ph .q{position:absolute;right:10px;top:10px;font-size:11px;padding:2px 7px;border-radius:8px;background:rgba(0,0,0,.62);color:#fff}
+.pb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px}
+.pb .br{font-size:12px;color:var(--muted);letter-spacing:.02em;text-transform:uppercase}
+.pb .nm{font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.pb .pr{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.pb .cny{font-size:12px;color:var(--muted)}
+.pb .mt{font-size:11.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.note{color:var(--muted);font-size:12.5px}
+.qb{margin-top:16px}
+.qb h4{font-size:13px;margin:0 0 8px;display:flex;gap:8px;align-items:baseline}
+.qb h4 .sm{font-size:11.5px;color:var(--muted);font-weight:400}
+.qtab{width:100%;border-collapse:collapse;font-size:12.5px}
+.qtab th,.qtab td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}
+.qtab th{color:var(--muted);font-weight:500;font-size:11.5px}
+.qtab td.n{font-variant-numeric:tabular-nums}
+.err{color:var(--bad);font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
+.modal.on{display:flex}
+.mpanel{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.mpanel h3{margin:0 0 8px;font-size:15px}
+.mform{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.mform input,.mform select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
+.mform input[type=text]{min-width:150px}
+.mrowx{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.mrowx .st{font-size:11.5px;padding:2px 7px;border-radius:999px;background:#f1f3f6;color:#5b6270;white-space:nowrap}
+.mrowx .st.ok{background:#e8f6ee;color:#137a45}
+.mrowx .st.warn{background:#fff4e5;color:#8a5a11}
+.mrowx .st.bad{background:#fdecec;color:#8d211a}
+.mprice{font-variant-numeric:tabular-nums;font-weight:600}
+.mbox{background:#fff;border-radius:18px;max-width:1000px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.mbody{display:grid;grid-template-columns:300px 1fr;gap:20px}
+.mbody img{width:100%;border-radius:12px;background:#f6f7f9;object-fit:contain}
+.mrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.mrow b{font-weight:600}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mbody{grid-template-columns:1fr}.pb .nm{font-size:12.5px}}
+</style>
+<link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
+</head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">KREAM 韩国站行情 <small>真实公开榜单 · 看图 → 按品牌筛 → 同款货源优先级</small></div>
+    <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
+  </div>
+
+
+  <div class="card" id="kcCard">
+    <h2>采集 KREAM 榜单<span style="font-size:12px;color:var(--muted);font-weight:400;margin-left:8px">选品类 / 品牌 / 款数 → 一键抓 → 结果直接进下面图墙</span></h2>
+    <div class="bar" style="flex-wrap:wrap;gap:8px">
+      <select id="kcCat" title="品类">
+        <option value="">品类：全部</option>
+        <option value="包袋" selected>包袋</option>
+        <option value="鞋履">鞋履</option>
+        <option value="服饰">服饰</option>
+        <option value="腕表">腕表</option>
+        <option value="配饰">配饰</option>
+        <option value="数码">数码</option>
+      </select>
+      <select id="kcBrand" title="品牌"><option value="">品牌：全部</option></select>
+      <select id="kcRank" title="款数">
+        <option value="10">销量前 10 款</option>
+        <option value="20">销量前 20 款</option>
+        <option value="30" selected>销量前 30 款</option>
+        <option value="50">销量前 50 款</option>
+      </select>
+      <select id="kcDepth" title="详情深度">
+        <option value="10" selected>前 10 款补详情</option>
+        <option value="20">前 20 款补详情</option>
+        <option value="30">前 30 款补详情</option>
+        <option value="">不补详情（只出榜单）</option>
+      </select>
+      <button id="kcGo" onclick="kcStart()">开始采集</button>
+      <button class="ghost" onclick="kcReloadBoard(true)">刷新图墙</button>
+    </div>
+    <div class="note" id="kcStatus" style="margin-top:8px">选好品类、品牌、款数，点「开始采集」。走本机 Chrome 已登录的 KREAM 会话，单次跑完即退出；采不到会写明原因，不伪装成功。</div>
+  </div>
+
+  <div class="card">
+    <h2>这一版行情是什么口径</h2>
+    <div class="kv">
+      <div class="k"><div class="t">采集批次</div><div class="v" id="mBatch">读取中…</div></div>
+      <div class="k"><div class="t">榜单条数</div><div class="v" id="mCount">—</div></div>
+      <div class="k"><div class="t">有主图</div><div class="v" id="mImg">—</div></div>
+      <div class="k"><div class="t">Bid/Ask/Last 已报价</div><div class="v" id="mQuote">—</div></div>
+      <div class="k"><div class="t">行情闸门</div><div class="v" id="mGate">—</div></div>
+      <div class="k"><div class="t">趋势达标（单件≥7 天）</div><div class="v" id="mReady">—</div></div>
+      <div class="k"><div class="t">今日采集（目标/已覆盖）</div><div class="v" id="mToday">—</div></div>
+      <div class="k"><div class="t">今日探测/失败码</div><div class="v" id="mTry">—</div></div>
+      <div class="k"><div class="t">有成交/求购/报价详情</div><div class="v" id="mQuoteReady">—</div></div>
+    </div>
+    <div class="note" id="mNote" style="margin-top:12px">读取出处与时间…</div>
+  </div>
+
+  <div class="card">
+    <div class="bar" style="justify-content:space-between">
+      <div class="bar">
+        <input type="search" id="q" placeholder="搜品牌 / 型号，如 Celine、Triomphe" style="min-width:260px">
+        <select id="sort">
+          <option value="trades">按交易量</option>
+          <option value="price_desc">价格从高到低</option>
+          <option value="price_asc">价格从低到高</option>
+          <option value="disc">按折扣力度</option>
+        </select>
+        <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="onlyImg">只看有图</label>
+      </div>
+      <div class="bar">
+        <a class="btn" href="collector.html">去采集台补采</a>
+        <a class="btn" href="decision.html">看采购结论</a>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="note" id="listMeta" style="margin-bottom:10px">—</div>
+    <div class="grid" id="list"></div>
+    <div id="listEmpty" class="note" style="display:none">没有符合条件的结果，换个品牌或清空搜索。</div>
+  </div>
+
+  <div class="card">
+    <div class="note" id="mRule" style="margin-bottom:6px">—</div>
+    <div class="note" style="margin-bottom:10px">
+      口径说明：价格是 KREAM 公开榜单卡片上的韩元标价，人民币为参考换算，汇率取中国外汇交易中心 2026-12-25 中间价（1 元 = 199.57 韩元），换算值仅作心算参考，不参与采购判断。
+      <span id="mRule2">—</span><br>
+      标 <b>未补齐报价</b> 的条目只抓到卡片价，Bid/Ask/Last 缺失，系统不会用估值补齐。
+      这里的图是采集时缓存下来的商品主图，无图的条目显示占位，不用别的商品图顶替。
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="mbox">
+  <div class="bar" style="justify-content:space-between;margin-bottom:14px"><b id="mTitle">详情</b><button class="btn" onclick="closeM()">关闭</button></div>
+  <div class="mbody"><div id="mImgBox"></div><div id="mRows"></div></div>
+</div></div>
+
+<script>
+var DATA=null, BRAND='', CUR='', SORT='trades', ONLYIMG=false;
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+
+function fmt(n){if(n==null)return '—';return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+
+function renderMeta(){
+  var m=DATA.meta, items=DATA.items;
+  $('mBatch').textContent=(m.source_file||'').split('/').pop().replace('kream_rank_raw_','').replace('.json','')||'—';
+  $('mCount').textContent=items.length+' 条';
+  var lo=items.filter(function(x){return x.image_local;}).length;
+  var re=items.filter(function(x){return !x.image_local&&x.image_remote;}).length;
+  $('mImg').textContent=lo+' 本地 / '+re+' 远程';
+  $('mQuote').textContent=items.filter(function(x){return x.quote_status==='QUOTED';}).length+' / '+items.length+' 条';
+  var ready=items.filter(function(x){return x.trend_ready;}).length;
+  $('mReady').textContent=ready+' / '+items.length+' 款';
+  var cp=DATA.collect_progress||{};
+  $('mToday').textContent=(cp.covered_today==null?'—':cp.covered_today)+' / '+(cp.target_per_day==null?'—':cp.target_per_day)+' 款';
+  $('mTry').textContent=(cp.attempts_today==null?'—':cp.attempts_today)+' 次'+(cp.last_code?('／code='+cp.last_code):'');
+  $('mQuoteReady').textContent=items.filter(function(x){return !!x.quote;}).length+' / '+items.length+' 款';
+  $('mRule').textContent=(DATA.trend_rule&&DATA.trend_rule.text)||'';
+  $('mRule2').textContent=(DATA.trend_rule&&DATA.trend_rule.note)||'';
+  $('mNote').textContent='数据文件：'+m.source_file+'（原始抓取 '+m.source_count+' 条）｜行情快照批次：'+(m.snapshot_run||'无')+'｜生成时间：'+m.generated_at+'｜'+m.note;
+}
+
+function gateStatic(e){
+  // 静态发布站没有本机 API，退回云端出口健康探测结果（GitHub Actions 每 30 分钟写入）
+  fetch('data/source_status.json',{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+  }).then(function(d){
+    var t=$('mGate');
+    var map={'UP':['源站正常','ok'],'DOWN':['源站故障 500','bad'],'NETERR':['出口不可达','bad']};
+    var m=map[d.state]||['状态未知','bad'];
+    t.textContent=m[0];t.className='v '+m[1];
+    $('mNote').textContent='数据源监测（云端出口 '+d.probe_origin+'）：'+d.reason
+      +'｜检测时间 '+d.generated_at
+      +'｜上方榜单是最近一次成功采集的真实结果（快照），不等于当前可采；源站恢复后监测状态会自动变为“源站正常”。';
+  }).catch(function(e2){
+    var t=$('mGate');t.textContent=(e.message==='HTTP 401'?'缺授权令牌':'读取失败');t.className='v bad';
+    $('mNote').textContent='行情闸门状态读取失败：'+e.message+(e.message==='HTTP 401'?'（本页没带授权令牌，用桌面「KR-DEWU 生产台」入口打开即可；上方榜单仍是最近一次真实采集的结果，不等于当前可采）':'（上方榜单仍是最近一次真实采集的结果，不等于当前可采）');
+  });
+}
+
+function loadGate(){
+  fetch('api/kream_status',{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+  }).then(function(d){
+    var t=$('mGate');t.textContent=d.label||d.status||'—';t.className='v '+((d.blocked)?'bad':'ok');
+  }).catch(gateStatic);
+}
+
+function brands(){
+  var cnt={};
+  DATA.items.forEach(function(x){if(x.brand)cnt[x.brand]=(cnt[x.brand]||0)+1;});
+  return Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).map(function(k){return [k,cnt[k]];});
+}
+
+function renderChips(){
+  var box=$('chips');box.textContent='';
+  var all=el('button','chip'+(BRAND===''?' on':''),'全部 '+DATA.items.length);
+  all.onclick=function(){BRAND='';CUR='';renderChips();renderList();};
+  box.appendChild(all);
+  brands().forEach(function(b){
+    var c=el('button','chip'+(BRAND===b[0]?' on':''),b[0]);
+    c.appendChild(el('span','n',String(b[1])));
+    c.onclick=function(){BRAND=(BRAND===b[0]?'':b[0]);CUR='';renderChips();renderList();};
+    box.appendChild(c);
+  });
+}
+
+function match(x){
+  if(BRAND && x.brand!==BRAND)return false;
+  if(ONLYIMG && !(x.image_local||x.image_remote))return false;
+  if(!CUR)return true;
+  var hay=[x.brand,x.title_kr,x.model_en,x.product_id].join(' ').toLowerCase();
+  return hay.indexOf(CUR)>=0;
+}
+
+function renderList(){
+  var box=$('list');box.textContent='';
+  var arr=DATA.items.filter(match).slice();
+  if(SORT==='trades')arr.sort(function(a,b){return (b.trades||0)-(a.trades||0);});
+  else if(SORT==='price_desc')arr.sort(function(a,b){return (b.price_krw||0)-(a.price_krw||0);});
+  else if(SORT==='price_asc')arr.sort(function(a,b){return (a.price_krw||0)-(b.price_krw||0);});
+  else arr.sort(function(a,b){return (b.discount_pct||0)-(a.discount_pct||0);});
+  $('listMeta').textContent='共 '+arr.length+' 条'+(BRAND?('｜品牌 '+BRAND):'')+(CUR?('｜搜索「'+CUR+'」'):'');
+  $('listEmpty').style.display=arr.length?'none':'block';
+  arr.forEach(function(x){
+    var card=el('div','p');
+    var ph=el('div','ph');
+    if(x.image_local||x.image_remote){
+      var img=document.createElement('img');
+      img.loading='lazy';img.alt=(x.brand||'')+' '+(x.model_en||x.product_id);
+      img.src=x.image_local||x.image_remote;
+      img.onerror=function(){img.remove();ph.appendChild(el('div','noimg','图片加载失败（缓存与远程都不可用）'));};
+      ph.appendChild(img);
+    }else{ph.appendChild(el('div','noimg','无主图'));}
+    if(x.discount_pct!=null)ph.appendChild(el('div','disc','-'+x.discount_pct+'%'));
+    var qs=x.quote_status==='QUOTED'?'已报价':(x.quote_status==='DATA_INCOMPLETE'?'未补齐报价':'无快照');
+    ph.appendChild(el('div','q',qs));
+    card.appendChild(ph);
+    var pb=el('div','pb');
+    pb.appendChild(el('div','br',x.brand||'品牌未识别'));
+    pb.appendChild(el('div','nm',x.model_en||x.title_kr||('KREAM '+x.product_id)));
+    pb.appendChild(el('div','pr',fmt(x.price_krw)+' 원'));
+    pb.appendChild(el('div','cny','≈ ¥'+fmt(x.price_cny)+'（参考汇率）'));
+    var mt=el('div','mt');
+    mt.appendChild(el('span',null,'交易 '+fmt(x.trades)));
+    mt.appendChild(el('span',null,'关注 '+fmt(x.watch)));
+    if(histDaily(x).length>=2){
+      var d=histDaily(x), delta=d[d.length-1]-d[0];
+      if(delta!==0){
+        mt.appendChild(el('span',delta>0?'bad':'ok',(delta>0?'↑ +':'↓ ')+fmt(Math.abs(delta))+' 원／'+d.length+' 个日期'));
+      }else{mt.appendChild(el('span',null,'价格未变／'+d.length+' 个日期'));}
+    }
+    mt.appendChild(el('span',(x.trend_ready?'ok':null),'覆盖 '+(x.history_days||histLabels(x).length||0)+'/7 天'));
+    mt.appendChild(el('span',null,'#'+x.product_id));
+    pb.appendChild(mt);
+    if(x.quote){
+      var q=x.quote;
+      var bline=(q.bid_min_krw!=null)?('求购最低 '+fmt(q.bid_min_krw)+' 원'):'求购 未获取';
+      var sline=(q.used_lowest_krw!=null)?('在售最低 '+fmt(q.used_lowest_krw)+' 원'):((q.ask_krw!=null)?('最低卖价 '+fmt(q.ask_krw)+' 원'):'在售 未获取');
+      pb.appendChild(el('div','cny',bline+'｜'+sline));
+    }
+    card.appendChild(pb);
+    card.onclick=function(){openM(x);};
+    box.appendChild(card);
+  });
+}
+
+function histDaily(x){
+  var hs=(x.history||[]), last={};
+  hs.forEach(function(h){last[h.date]=h.price_krw;});
+  return Object.keys(last).sort().map(function(k){return last[k];});
+}
+function histLabels(x){
+  var hs=(x.history||[]), last={};
+  hs.forEach(function(h){last[h.date]=h.price_krw;});
+  return Object.keys(last).sort();
+}
+function trendBox(x){
+  var box=el('div',null);
+  var dates=histLabels(x), vals=histDaily(x);
+  if(dates.length<2){
+    box.appendChild(el('div','note',(dates.length===1?'只有 1 个采集日（'+dates[0]+'），算不出趋势。':'没有历史时点，算不出趋势。')));
+    return box;
+  }
+  box.appendChild(el('div',null,'价格时点（真实标价，按日取当日最后一次）'));
+  var W=560,H=110,pad=22,padR=68;
+  var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+  if(mn===mx){mn=mn*0.98;mx=mx*1.02;}
+  var SVG='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(SVG,'svg');
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width','100%');svg.setAttribute('height','120');
+  svg.style.background='#fafbfc';svg.style.borderRadius='10px';svg.style.border='1px solid var(--line)';
+  var pts=vals.map(function(v,i){
+    var x=pad+(W-pad-padR)*(dates.length===1?0.5:i/(dates.length-1));
+    var y=H-pad-(H-2*pad)*((v-mn)/(mx-mn));
+    return [x,y];
+  });
+  var poly=document.createElementNS(SVG,'polyline');
+  poly.setAttribute('points',pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' '));
+  poly.setAttribute('fill','none');poly.setAttribute('stroke','#0071e3');poly.setAttribute('stroke-width','2');
+  svg.appendChild(poly);
+  pts.forEach(function(pt,i){
+    var c=document.createElementNS(SVG,'circle');
+    c.setAttribute('cx',pt[0].toFixed(1));c.setAttribute('cy',pt[1].toFixed(1));c.setAttribute('r','4');
+    c.setAttribute('fill','#fff');c.setAttribute('stroke','#0071e3');c.setAttribute('stroke-width','2');
+    svg.appendChild(c);
+    var t=document.createElementNS(SVG,'text');
+    t.setAttribute('x',pt[0].toFixed(1));t.setAttribute('y',(H-6));
+    t.setAttribute('font-size','11');t.setAttribute('fill','#86868b');t.setAttribute('text-anchor','middle');
+    t.textContent=dates[i].slice(4,6)+'-'+dates[i].slice(6,8);
+    svg.appendChild(t);
+    var v=document.createElementNS(SVG,'text');
+    v.setAttribute('x',pt[0].toFixed(1));v.setAttribute('y',Math.max(11,pt[1]-9));
+    v.setAttribute('font-size','11');v.setAttribute('fill','#1d1d1f');v.setAttribute('text-anchor','middle');
+    v.textContent=fmt(vals[i]);
+    svg.appendChild(v);
+  });
+  box.appendChild(svg);
+  var delta=vals[vals.length-1]-vals[0];
+  box.appendChild(el('div','note','单件已覆盖 '+dates.length+' 个有效采集日：'+(delta===0?'价格未变':(delta>0?'上涨 ':'下跌 ')+fmt(Math.abs(delta))+' 원（'+fmt(vals[0])+' → '+fmt(vals[vals.length-1])+'）')
+    +'。'+(dates.length>=7?'已达 7 天数据门槛，可分析历史标价变化；但行情仍受阻时不代表真实成交趋势。':'未达 7 天数据门槛，只展示真实时点，不作涨跌趋势结论，也不外推，更不做价格预测。')));
+  return box;
+}
+function qblock(title,sub,cols,rows,emptyTxt){
+  var b=el('div','qb');
+  var h=el('h4',null,title);if(sub)h.appendChild(el('span','sm',sub));b.appendChild(h);
+  if(!rows.length){b.appendChild(el('div','note',emptyTxt));return b;}
+  var t=el('table','qtab');
+  var th=el('tr');cols.forEach(function(c){th.appendChild(el('th',null,c));});t.appendChild(th);
+  rows.forEach(function(r){
+    var tr=el('tr');r.forEach(function(c,ci){tr.appendChild(el('td',ci?'n':null,(c==null||c==='')?'—':String(c)));});t.appendChild(tr);
+  });
+  b.appendChild(t);
+  return b;
+}
+
+function quoteBlocks(x){
+  var box=el('div',null);
+  var q=x.quote;
+  if(!q){
+    box.appendChild(el('div','note','这件没有抓到成交/求购/报价详情（采集时只补了部分单品详情），不做估算补齐。'));
+    return box;
+  }
+  var lim=(DATA.quote_rule||{});
+  var trades=(q.trades||[]).slice(0,lim.trade_rows||6).map(function(t){
+    return [t.date||'日期未标注', t.option||'—', fmt(t.price_krw)+' 원'];
+  });
+  box.appendChild(qblock('近期成交','KREAM 商品页可见成交行，样本口径（每款最多 6 行）'+(q.as_of?('｜采集于 '+q.as_of.replace('T',' ').slice(0,16)):''),
+    ['成交日','规格','成交价'], trades,'没有抓到可见成交行。'));
+
+  var bids=[];
+  var bo=q.bid_by_option||{};
+  Object.keys(bo).slice(0,lim.bid_rows||5).forEach(function(k){
+    var v=bo[k]||{};
+    bids.push([k, fmt(v.min_krw)+' 원', fmt(v.max_krw)+' 원', (v.count||0)+' 档']);
+  });
+  if(!bids.length && q.bid_min_krw!=null){
+    bids.push(['全规格', fmt(q.bid_min_krw)+' 원', fmt(q.bid_max_krw)+' 원', (q.bid_count||0)+' 档']);
+  }
+  box.appendChild(qblock('求购（买家挂价）','구매 입찰；最低=최저 구매가，不是成交价'+(q.bid_status&&q.bid_status!=='OK'?('｜状态 '+q.bid_status):''),
+    ['规格','最低求购','最高求购','档数'], bids,'没有抓到求购挂价。'));
+
+  var asks=[];
+  if(q.ask_krw!=null)asks.push(['판매 입찰 最低卖价','—',fmt(q.ask_krw)+' 원','']);
+  (q.used||[]).slice(0,lim.ask_rows||3).forEach(function(u){
+    asks.push(['在售二手 '+(u.condition||'成色未标注'),'—',fmt(u.price_krw)+' 원','']);
+  });
+  box.appendChild(qblock('正在报价（卖家挂价/在售）','판매 입찰 与在售二手前 '+(lim.ask_rows||3)+' 条'+(q.used_lowest_krw!=null?('｜在售最低 '+fmt(q.used_lowest_krw)+' 원'):''),
+    ['来源','成色','价格',''], asks,'没有抓到正在报价。'));
+  box.appendChild(el('div','note','日期未标注的成交行只作为样本展示，不参与按日期的价格趋势、涨跌幅或时间排序。')); 
+  box.appendChild(el('div','note','口径：成交是 KREAM 页面可见样本行，不是全量成交；求购是买家挂价、报价是卖家挂价，两者都不是成交价。'));
+  return box;
+}
+
+function openM(x){
+  $('mTitle').textContent=(x.brand||'')+' '+(x.model_en||x.product_id);
+  var ib=$('mImgBox');ib.textContent='';
+  if(x.image_local||x.image_remote){
+    var img=document.createElement('img');img.src=x.image_local||x.image_remote;img.alt='商品主图';ib.appendChild(img);
+  }else{ib.appendChild(el('div','note','这件没有缓存到主图，不做其他图顶替。'));}
+  var rows=$('mRows');rows.textContent='';
+  function row(k,v){
+    var r=el('div','mrow');r.appendChild(el('span',null,k));r.appendChild(el('b',null,(v==null||v==='')?'—':String(v)));rows.appendChild(r);
+  }
+  row('KREAM 编号',x.product_id);
+  row('品牌',x.brand||'未识别');
+  row('型号（英文名）',x.model_en);
+  row('韩文标题',x.title_kr);
+  row('标价',fmt(x.price_krw)+' 원');
+  row('参考人民币','≈ ¥'+fmt(x.price_cny));
+  row('折扣',x.discount_pct!=null?('-'+x.discount_pct+'%'):null);
+  row('交易量',fmt(x.trades));
+  row('关注',fmt(x.watch));
+  row('评论数',fmt(x.reviews));
+  row('Bid（买一）',x.bid_krw==null?'缺':fmt(x.bid_krw)+' 원');
+  row('Ask（卖一）',x.ask_krw==null?'缺':fmt(x.ask_krw)+' 원');
+  row('最近成交',x.last_krw==null?'缺':fmt(x.last_krw)+' 원');
+  row('有效采集日覆盖',(x.history_days||0)+' / 7 天'+(x.trend_ready?'（达到趋势数据门槛）':'（仅展示真实时点，不判趋势）'));
+  row('报价状态',x.quote_status+(x.missing_fields&&x.missing_fields.length?('（缺 '+x.missing_fields.join('/')+'）'):''));
+  if(x.source_url){
+    var lk=el('div','mrow');
+    var a=document.createElement('a');a.href=x.source_url;a.target='_blank';a.rel='noopener';a.textContent='打开 KREAM 原页';
+    lk.appendChild(el('span',null,'原页'));lk.appendChild(a);rows.appendChild(lk);
+  }
+  var tr=trendBox(x);
+  tr.style.marginTop='14px';
+  rows.appendChild(tr);
+  if(x.quote){
+    var q=x.quote;
+    var nt=(q.trades||[]).filter(function(t){return !t.date;}).length;
+    var done=(q.trades||[]).length;
+    var mix='成交 '+(done?done+' 条':'未获取')+(done?('（其中日期未标注 '+nt+' 条）'):'')
+      +'｜求购 '+(q.bid_min_krw!=null?'有（最低 '+fmt(q.bid_min_krw)+' 원）':'未获取')
+      +'｜Ask '+(q.ask_krw!=null?'有（'+fmt(q.ask_krw)+' 원）':'未获取')
+      +'｜在售 '+(((q.used||[]).length)?((q.used||[]).length+' 条'):'未获取');
+    var mrow=el('div','mrow');mrow.appendChild(el('span',null,'数据完整度'));mrow.appendChild(el('b',null,mix));rows.appendChild(mrow);
+  }
+  var qb=quoteBlocks(x);
+  qb.style.marginTop='16px';
+  rows.appendChild(qb);
+  var mp=el('div','mpanel');
+  mp.id='mpanel';
+  // 同款面板横跨整个弹窗（不塞进右侧表格列），否则筛选/录入挤成一条
+  document.querySelector('.mbox').appendChild(mp);
+  loadMatch(x);
+  var mb=document.querySelector('.mbody');
+  if(mb){
+    var hasImg=!!(x.image_local||x.image_remote);
+    mb.style.gridTemplateColumns=hasImg?'300px 1fr':'1fr';
+    var ib=$('mImgBox'); if(ib) ib.style.display=hasImg?'':'none';
+  }
+  $('modal').className='modal on';
+}
+function mstat(t){return {CANDIDATE:'候选（未确认同款）',PENDING_EVIDENCE:'待补证',CONFIRMED:'已确认同款',EXCLUDED:'已排除'}[t]||t;}
+function mcls(t){return {CANDIDATE:'',PENDING_EVIDENCE:'warn',CONFIRMED:'ok',EXCLUDED:'bad'}[t]||'';}
+
+function renderMatchRow(box, m, x, d){
+      var r=el('div','mrowx');
+      var left=el('div');left.style.flex='1';left.style.minWidth='0';
+      var head=el('div');
+      head.appendChild(el('b',null,(m.platform||'')+' '+(m.title||'（无标题）')));
+      left.appendChild(head);
+      var meta=el('div','note');
+      meta.textContent='¥'+fmt(m.price_cny)+' ｜ 成色 '+(m.cond||'缺')+' ｜ 尺码 '+(m.size||'缺')
+        +' ｜ 来源 '+(m.source==='probe'?'转转探针（列表页）':'手工录入')+' ｜ 抓取 '+(m.captured_at||'缺')
+        +(m.url?(' ｜ 原链接 ✓'):' ｜ 原链接 缺')+(m.evidence?(' ｜ 证据图 ✓'):' ｜ 证据图 缺')
+        +(m.missing&&m.missing.length?(' ｜ 缺：'+m.missing.join('/')):'');
+      left.appendChild(meta);
+      if(m.comparable){
+        var dd=el('div','mprice','毛价差 ¥'+fmt(m.diff_cny)+'（KREAM − 国内，未扣成本、未含汇率与运费）');
+        left.appendChild(dd);
+      } else if(m.why_not&&m.why_not.length){
+        var w=el('div','note','不出价差：'+m.why_not.join('；'));
+        left.appendChild(w);
+      }
+      if(m.note){left.appendChild(el('div','note',m.note));}
+      var right=el('div');right.style.display='flex';right.style.gap='6px';right.style.flexWrap='wrap';
+      if(!m.url){
+        var ui=document.createElement('input');ui.type='text';ui.placeholder='补原链接（http…）';ui.style.minWidth='150px';
+        var ub=el('button','btn','存链接');
+        ub.onclick=function(){
+          if(!ui.value.trim())return;
+          fetch('api/match_url',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({id:m.id,url:ui.value.trim(),actor:'页面操作'})})
+            .then(function(r){return r.json()}).then(function(res){if(!res.ok)alert(res.msg||res.code);loadMatch(x);});
+        };
+        right.appendChild(ui);right.appendChild(ub);
+      }
+      var st=el('span','st '+mcls(m.state),mstat(m.state));right.appendChild(st);
+      if(m.state!=='CONFIRMED'){
+        var ok=el('button','btn','确认同款');
+        ok.onclick=function(){
+          var model=prompt('核对：型号/货号（KREAM 侧 '+(x.model_en||x.title_kr||'')+'）');if(model==null)return;
+          var cond=prompt('国内成色（未使用新品才可比）', m.cond||'未使用');if(cond==null)return;
+          var size=prompt('尺码（须与 KREAM 成交尺码一致）', m.size||(d.kream_trade?d.kream_trade.size:''));if(size==null)return;
+          fetch('api/match_confirm',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({id:m.id,model:model,cond:cond,size:size,by:'页面操作'})})
+            .then(function(r){return r.json()}).then(function(res){if(!res.ok)alert(res.msg||res.code);loadMatch(x);});
+        };
+        right.appendChild(ok);
+      }
+      var pe=el('button','btn','标待补证');
+      pe.onclick=function(){fetch('api/match_state',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({id:m.id,state:'PENDING_EVIDENCE'})}).then(function(){loadMatch(x);});};
+      var ex=el('button','btn','排除');
+      ex.onclick=function(){fetch('api/match_state',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({id:m.id,state:'EXCLUDED'})}).then(function(){loadMatch(x);});};
+      right.appendChild(pe);right.appendChild(ex);
+      r.appendChild(left);r.appendChild(right);
+      box.appendChild(r);
+}
+
+/* 数据源：本机生产台走 /api；静态发布（云端站点）自动回落 data/matches.json，保证面板不空 */
+var MATCHES_CACHE=null;
+function MF(pid){
+  return fetch('api/matches?product_id='+pid,{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .catch(function(){
+      if(MATCHES_CACHE) return MATCHES_CACHE[pid]||{};
+      return fetch('data/matches.json',{cache:'no-store'}).then(function(r){return r.json()})
+        .then(function(m){ MATCHES_CACHE=m||{}; return MATCHES_CACHE[pid]||{}; });
+    });
+}
+function loadMatch(x){
+  var box=$('mpanel');
+  box.textContent='';
+  box.appendChild(el('h3',null,'国内同款（基准：未使用新品）'));
+  var note=el('div','note','同款必须人工确认。价差只跟「KREAM 同尺码成交价」比，且要求：已确认同款 + 国内同为未使用新品 + 双方尺码一致 + 国内有原链接与证据图 + 国内价 24h 内。任一项不满足只并列双价，不出价差。候选≠同款。');
+  box.appendChild(note);
+  var kw=(x.brand||'')+' '+(x.model_en||x.title_kr||'');
+  var bar=el('div','mform');
+  var q=document.createElement('input');q.type='text';q.value=kw;q.id='mkq';q.style.minWidth='260px';
+  bar.appendChild(q);
+  var cp=el('button','btn','复制关键词');cp.onclick=function(){q.select();document.execCommand('copy');};
+  var xy=el('a','btn','去闲鱼搜（网页，人工看）');
+  xy.target='_blank';xy.rel='noopener';xy.href='https://www.goofish.com/search?q='+encodeURIComponent(kw);
+  xy.onclick=function(){xy.href='https://www.goofish.com/search?q='+encodeURIComponent(q.value);};
+  var pz=el('div','note','');
+  var zz=el('button','btn','搜索转转（探针）');
+  zz.onclick=function(){
+    zz.disabled=true;
+    fetch('api/match_probe',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({product_id:x.product_id,keyword:q.value})}).then(function(r){return r.json()}).then(function(d){
+      zz.disabled=false;
+      var kind=d.result_kind||'';
+      var line={FOUND:'转转探针：取到 '+d.total+' 条，已按候选入库 '+d.added+' 条（需人工确认）',
+                EMPTY:'转转探针：平台显示无结果（识别到空结果提示，未造数据）',
+                RISK:'转转探针：风控中止（检测到验证/受限提示，已停止本批次，不绕行）',
+                PARSE_FAIL:'转转探针：解析失败（页面没解析出商品卡，可能改版或未进结果页，不等于平台上没有）',
+                DEVICE_UNAVAILABLE:'转转探针：设备不可用（手机/模拟器未连接或无法截屏）',
+                ERROR:'转转探针：异常'} [kind] || ('转转探针未成功：'+(d.code||''));
+      pz.textContent=line+' '+(d.msg||'');
+      loadMatch(x);
+    });
+  };
+  bar.appendChild(cp);bar.appendChild(xy);bar.appendChild(zz);
+  box.appendChild(bar);box.appendChild(pz);
+
+  MF(encodeURIComponent(x.product_id)).then(function(d){
+    var kk=el('div','note');
+    kk.textContent='KREAM 标价：'+(d.kream_list_price_cny!=null?('¥'+fmt(d.kream_list_price_cny)+'（'+fmt(d.kream_list_price_krw)+' 원，按 1 元≈'+(d.kream_fx?(1/d.kream_fx).toFixed(2):'—')+' 韩元，'+d.kream_fx_date+' 中间价换算）'):'价格缺失')
+      +' ｜ 价格类型：'+(d.kream_price_type||'')+' ｜ 采集时点 '+(d.kream_generated_at||'—')+' ｜ 基准时效来源 '+(d.kream_base_source||'—')+' ｜ '
+      +(d.kream_fresh?('基准可用（自动采集 '+(d.kream_age_h!=null?d.kream_age_h+'h 前':'—')+'，人工查看 '+(d.kream_viewed_at||'无')+'）'+(d.kream_status&&d.kream_status!=='FRESH'?('，但最近一次采集失败：'+d.kream_status):'')):('基准已过期（自动采集 '+(d.kream_age_h!=null?d.kream_age_h+'h 前':'—')+'，人工查看 '+(d.kream_viewed_at||'无')+'，状态 '+(d.kream_status||'')+'），不能算价差'))
+      +'。标价不进价差。';
+    box.appendChild(kk);
+    var tr0=d.kream_trade;
+    var tt=el('div','note',tr0?('KREAM 同尺码成交价：¥'+fmt(tr0.price_cny)
+        +(tr0.price_krw?('（'+fmt(tr0.price_krw)+' 원，按 1 元≈'+(tr0.fx?(1/tr0.fx).toFixed(2):'—')+' 韩元，'+(tr0.fx_date||'—')+' 中间价换算）'):'')
+        +' ｜ 成色 '+(tr0.cond||'未知')+' ｜ 尺码 '+tr0.size+' ｜ 成交时点 '+tr0.trade_at
+        +' ｜ 人工查看 '+(tr0.viewed_at||'无（只能靠自动采集时效）')+' ｜ 证据 '+(tr0.evidence?'✓':'缺')+'（价差只跟它比，且只认新品）')
+      :'KREAM 同尺码成交价：未录入。没有它就只能并列双价、不能算价差。');
+    box.appendChild(tt);
+    var ks=el('div','mform');
+    var ksz=document.createElement('input');ksz.type='text';ksz.placeholder='成交尺码';ksz.style.width='90px';ksz.value=tr0?tr0.size:'';
+    var kcd=document.createElement('select');['未知','新品','二手'].forEach(function(o){var op=document.createElement('option');op.value=o;op.textContent='成色:'+o;kcd.appendChild(op);});
+    if(tr0&&tr0.cond)kcd.value=tr0.cond;
+    var krw=document.createElement('input');krw.type='text';krw.placeholder='韩元原价(必填)';krw.style.width='130px';krw.value=tr0&&tr0.price_krw?tr0.price_krw:'';
+    var krwHint=el('div','note','人民币由这一行汇率换算，不手填');
+    krwHint.style.alignSelf='center';
+    var kat=document.createElement('input');kat.type='text';kat.placeholder='成交时点 如 2026-12-20';kat.style.width='170px';kat.value=tr0?tr0.trade_at:'';
+    var kvw=document.createElement('input');kvw.type='text';kvw.placeholder='人工查看时间(必填 2026-12-29T14:00)';kvw.style.width='170px';kvw.value=tr0?(tr0.viewed_at||''):'';
+    var kev=document.createElement('input');kev.type='text';kev.placeholder='成交截图/原页（必填）';kev.style.minWidth='160px';kev.value=tr0?(tr0.evidence||''):'';
+    var kb=el('button','btn','保存同尺码成交价');
+    kb.onclick=function(){fetch('api/kream_trade',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({product_id:x.product_id,size:ksz.value.trim(),cond:kcd.value,
+        price_krw:krw.value.trim(),fx:d.kream_fx,fx_date:d.kream_fx_date,
+        trade_at:kat.value.trim(),evidence:kev.value.trim(),viewed_at:kvw.value.trim(),actor:'页面操作'})})
+      .then(function(r){return r.json()}).then(function(res){if(!res.ok)alert(res.msg||res.code);loadMatch(x);});};
+    [ksz,kcd,krw,krwHint,kat,kvw,kev,kb].forEach(function(n){ks.appendChild(n)});box.appendChild(ks);
+
+    // 手工录入（探针不可用时也能干活）
+    var f=el('div','mform');
+    var sel=document.createElement('select');['闲鱼','转转','得物','其他'].forEach(function(o){var op=document.createElement('option');op.textContent=o;sel.appendChild(op);});
+    var t=document.createElement('input');t.type='text';t.placeholder='国内标题';t.style.minWidth='220px';
+    var pr=document.createElement('input');pr.type='text';pr.placeholder='价格(元)';pr.style.width='100px';
+    var cd=document.createElement('select');['','全新','未使用','95新','90新','未知'].forEach(function(o){var op=document.createElement('option');op.textContent=o||'成色';op.value=o;cd.appendChild(op);});
+    var sz=document.createElement('input');sz.type='text';sz.placeholder='尺码';sz.style.width='90px';
+    var u=document.createElement('input');u.type='text';u.placeholder='原链接';u.style.minWidth='240px';
+    var ev=document.createElement('input');ev.type='text';ev.placeholder='证据图/截图（路径或链接）';ev.style.minWidth='200px';
+    var add=el('button','btn primary','录为候选');
+    add.onclick=function(){
+      if(!t.value.trim()||!pr.value.trim()){alert('标题与价格必填');return;}
+      fetch('api/match_add',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({product_id:x.product_id,platform:sel.value,title:t.value.trim(),price_cny:pr.value.trim(),
+          cond:cd.value,size:sz.value.trim(),url:u.value.trim(),evidence:ev.value.trim(),source:'manual',actor:'页面操作'})})
+        .then(function(){loadMatch(x);});
+    };
+    [sel,t,pr,cd,sz,u,ev,add].forEach(function(n){f.appendChild(n)});
+    box.appendChild(f);
+
+    // 筛选：只作用于已取回的本地结果，不操控平台控件
+    var fr=el('div','mform');
+    var fp=document.createElement('select');['全部平台','闲鱼','转转','得物','其他'].forEach(function(o){var op=document.createElement('option');op.textContent=o;fp.appendChild(op);});
+    var fs=document.createElement('select');[['','全部状态'],['CANDIDATE','候选'],['PENDING_EVIDENCE','待补证'],['CONFIRMED','已确认同款']].forEach(function(p){var op=document.createElement('option');op.value=p[0];op.textContent=p[1];fs.appendChild(op);});
+    var fc=document.createElement('select');[['','全部成色'],['new','未使用新品'],['used','非新品'],['unknown','成色未知']].forEach(function(p){var op=document.createElement('option');op.value=p[0];op.textContent=p[1];fc.appendChild(op);});
+    var fmin=document.createElement('input');fmin.type='text';fmin.placeholder='价格下限';fmin.style.width='100px';
+    var fmax=document.createElement('input');fmax.type='text';fmax.placeholder='价格上限';fmax.style.width='100px';
+    var cnt=el('div','note','');
+    [fp,fs,fc,fmin,fmax,cnt].forEach(function(n){fr.appendChild(n)});
+    box.appendChild(fr);
+    var listBox=el('div');box.appendChild(listBox);
+    var draw=function(){
+      listBox.textContent='';
+      var rows=d.matches.filter(function(m){
+        if(fp.value!=='全部平台'&&(m.platform||'')!==fp.value)return false;
+        if(fs.value&&m.state!==fs.value)return false;
+        if(fc.value==='new'&&!m.dom_new)return false;
+        if(fc.value==='used'&&m.dom_new)return false;
+        if(fc.value==='unknown'&&(m.cond||''))return false;
+        if(fmin.value.trim()&&(m.price_cny==null||m.price_cny<parseFloat(fmin.value)))return false;
+        if(fmax.value.trim()&&(m.price_cny==null||m.price_cny>parseFloat(fmax.value)))return false;
+        return true;
+      }).sort(function(a,b){return (a.price_cny==null?1e9:a.price_cny)-(b.price_cny==null?1e9:b.price_cny);});
+      cnt.textContent='筛后 '+rows.length+' / 共 '+d.matches.length+' 条（按价格从低到高）';
+      if(!rows.length){listBox.appendChild(el('div','note',d.matches.length?'当前筛选条件下没有记录，清空条件看全部。':'还没有国内同款记录：用上面「去闲鱼搜」人工找，找到后录进表单；有模拟器时可点「搜索转转（探针）」。'));return;}
+      rows.forEach(function(m){ renderMatchRow(listBox, m, x, d); });
+    };
+    [fp,fs,fc,fmin,fmax].forEach(function(n){n.onchange=draw;n.oninput=draw;});
+    draw();
+    if(d.excluded&&d.excluded.length){
+      box.appendChild(el('div','note','已排除 '+d.excluded.length+' 条（默认不再参与比价；重新搜到会重新作为候选出现）。'));
+    }
+  });
+}
+
+
+/* ===== KREAM 采集台（选品类/品牌/款数 → 采集 → 图墙） ===== */
+var KCB=['CELINE','LOUIS VUITTON','CHANEL','DIOR','HERMES','GUCCI','PRADA','BOTTEGA VENETA','SAINT LAURENT','NIKE','JORDAN','NEW BALANCE','ADIDAS','SALOMON','ASICS',"ARC'TERYX",'MONCLER','APPLE'];
+var KCJOB=null, KCT0=0, KCTIMER=null;
+
+function kcFillBrands(){
+  var sel=$('kcBrand'); if(!sel||sel.dataset.filled)return;
+  var have={}; (DATA&&DATA.items||[]).forEach(function(x){if(x.brand)have[String(x.brand).toUpperCase()]=1;});
+  var list=KCB.slice();
+  Object.keys(have).forEach(function(b){ if(list.indexOf(b)<0) list.push(b); });
+  sel.innerHTML='<option value="">品牌：全部</option>'+list.map(function(b){
+    return '<option value="'+b+'"'+(b==='CELINE'?' selected':'')+'>'+b+'</option>';
+  }).join('');
+  sel.dataset.filled='1';
+}
+
+function kcNote(html,kind){
+  var n=$('kcStatus'); if(!n)return;
+  n.innerHTML=html; n.style.color=(kind==='bad')?'var(--bad,#c0392b)':(kind==='ok'?'#12805c':'');
+}
+
+function kcStart(){
+  var btn=$('kcGo'); if(btn.disabled)return;
+  var body=JSON.stringify({
+    brand:$('kcBrand').value,
+    category:$('kcCat').value,
+    rank_top:$('kcRank').value,
+    detail_limit:$('kcDepth').value
+  });
+  btn.disabled=true; btn.textContent='采集中…';
+  kcNote('已提交：品牌 '+(($('kcBrand').value)||'全部')+' · 品类 '+(($('kcCat').value)||'全部')+' · '+$('kcRank').options[$('kcRank').selectedIndex].text+'。正在抓取，页面会自动跟进状态。');
+  fetch('api/kream_capture',{method:'POST',headers:{'Content-Type':'application/json'},body:body,cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      if(!d.ok) throw new Error(d.msg||d.error||'提交失败');
+      KCJOB=d.job_id; KCT0=Date.now(); kcPoll();
+    })
+    .catch(function(e){
+      btn.disabled=false; btn.textContent='开始采集';
+      if(e.message==='HTTP 401'){
+        kcNote('已连上本机生产台，但本页<b>没有授权令牌</b>（HTTP 401）：采集与状态接口是严格鉴权，裸地址不带令牌就调不通。请从桌面「KR-DEWU 生产台」入口打开（自带授权），或在地址后加 <code>?token=你的令牌</code>。','bad');
+      }else if(e.message==='HTTP 404'||e.message==='HTTP 405'){
+        kcNote('这是<b>线上只读发布快照</b>：采集与实时状态只在本机生产台提供，线上只能看图墙、面板与已发布数据。要在本机采集，用桌面「KR-DEWU 生产台」入口打开。','bad');
+      }else if(e.message.indexOf('HTTP 4')===0||e.message.indexOf('HTTP 5')===0){
+        kcNote('本机生产台没有响应（'+e.message+'）：确认 8770 服务在跑，或用桌面「KR-DEWU 生产台」入口打开。','bad');
+      }else{
+        kcNote('提交失败：'+e.message+'（未采集，不显示成功）','bad');
+      }
+    });
+}
+
+function kcPoll(){
+  if(!KCJOB)return;
+  fetch('api/job?id='+encodeURIComponent(KCJOB),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var sec=Math.round((Date.now()-KCT0)/1000);
+    if(d.state==='running'||d.state==='queued'){
+      kcNote('采集中（已 '+(sec<60?sec+' 秒':Math.floor(sec/60)+' 分 '+(sec%60)+' 秒')+'）：'+(d.stage||d.line||'抓榜单与详情…')+'　不影响你继续浏览下面的图墙。');
+      setTimeout(kcPoll,3000); return;
+    }
+    $('kcGo').disabled=false; $('kcGo').textContent='开始采集';
+    if(d.state==='done'){
+      var extra=(d.brand||d.category)?('（'+[(d.brand||'全部品牌'),(d.category||'全部品类')].join(' · ')+'）'):'';
+      kcNote('采集完成'+extra+'：状态 '+(d.status||'—')+(d.count?('，本批 '+d.count+' 款'):'')+'。图墙已刷新，可直接看下图挑款。','ok');
+      kcReloadBoard(false);
+    }else{
+      kcNote('本次采集没有成功：'+(d.reason||d.attempt_line||d.state||'未知原因')+'。失败原因已留痕，页面不会显示成功。','bad');
+      kcReloadBoard(false);
+    }
+  }).catch(function(e){
+    kcNote('状态查询失败：'+e.message+'（采集可能仍在后台跑，可点「刷新图墙」查看结果）','bad');
+    $('kcGo').disabled=false; $('kcGo').textContent='开始采集';
+  });
+}
+
+function kcReloadBoard(manual){
+  fetch('data/kream_board.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status); return r.json();
+  }).then(function(d){
+    DATA=d; renderMeta(); renderChips(); renderList(); kcFillBrands();
+    if(manual) kcNote('图墙已刷新：显示最新批次 '+(d.items||[]).length+' 款。','ok');
+  }).catch(function(e){ if(manual) kcNote('图墙刷新失败：'+e.message,'bad'); });
+}
+
+function closeM(){$('modal').className='modal';}
+
+$('q').addEventListener('input',function(){CUR=this.value.trim();renderList();});
+$('sort').addEventListener('change',function(){SORT=this.value;renderList();});
+$('onlyImg').addEventListener('change',function(){ONLYIMG=this.checked;renderList();});
+$('modal').addEventListener('click',function(e){if(e.target===this)closeM();});
+
+fetch('data/kream_board.json',{cache:'no-store'}).then(function(r){
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.json();
+}).then(function(d){
+  DATA=d;renderMeta();renderChips();renderList();loadGate();kcFillBrands();
+  // 深链：从待核验积压队列点商品编号进来，直接开那一款的详情
+  var dp=(new URLSearchParams(location.search).get('pid')||'').trim();
+  if(dp){var it=(d.items||[]).filter(function(x){return String(x.product_id)===dp})[0]; if(it)openM(it);}
+}).catch(function(e){
+  $('listMeta').textContent='看板数据读取失败：'+e.message;
+  $('listEmpty').style.display='block';
+  $('listEmpty').textContent='看板数据读取失败，先在采集台跑一次真实采集再刷新（不使用模拟数据填充）。';
+  $('mGate').textContent='—';
+});
+</script>
+</body></html>

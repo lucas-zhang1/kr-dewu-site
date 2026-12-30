@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="static_api.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>带我跑一遍 · KR-DEWU</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ec;--ink:#1b1f24;--muted:#7a828c;--accent:#2f6bff;--bad:#d8332a;--ok:#1f9d55;--warn:#c47f00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:26px 20px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.note{color:var(--muted);font-size:12.5px}
+.now{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0 22px}
+.now .k{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.now .v{font-size:22px;font-weight:600;margin:4px 0 4px;letter-spacing:-.01em}
+.blk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start}
+.step.cur{border-color:var(--accent);box-shadow:0 1px 0 rgba(47,107,255,.06)}
+.no{flex:0 0 32px;height:32px;border-radius:999px;background:#f0f2f5;color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:14px}
+.step.cur .no{background:var(--accent);color:#fff}
+.body{flex:1;min-width:0}
+.t{font-size:15px;font-weight:600;margin:0 0 3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.d{color:var(--muted);font-size:12.8px;margin:0}
+.meta{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:7px 14px;border-radius:10px;font-size:13px;font-weight:500}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--ok);border-color:#c6e7d4;background:#f0faf4}
+.tag.bad{color:var(--bad);border-color:#f3c9c5;background:#fdf2f1}
+.tag.warn{color:var(--warn);border-color:#f0dfae;background:#fdf7e7}
+.gates{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.gate{flex:1 1 240px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfbfc}
+.gk{font-size:11.5px;color:var(--muted)}
+.gv{font-size:13.5px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+h2{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.foot{color:var(--muted);font-size:12.5px;margin-top:18px}
+#krnavlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+#krnavlinks a{color:var(--muted);text-decoration:none}
+#krnavlinks a:hover{color:var(--accent)}
+#krnavlinks .navspacer{display:none}
+@media (max-width:640px){.step{padding:14px}.wrap{padding:20px 14px 60px}#krnavlinks{font-size:12px;gap:10px}}
+</style></head>
+<body><div class="wrap">
+
+<div class="top">
+  <h1>带我跑一遍</h1>
+  <div id="krnavlinks"><a href="desk.html">工作台</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
+</div>
+<div class="note">按顺序点 8 步，不用记系统结构；每一步都写着「做什么」和「什么算完成」。</div>
+
+<div class="now" id="nowCard">
+  <div class="k">现在该做哪一步</div>
+  <div class="v" id="nowV">读取中…</div>
+  <div class="note" id="nowWhy">—</div>
+</div>
+
+<div class="blk">
+  <h2>三个卡点（决定整条链能不能走完）</h2>
+  <div class="gates" id="gates"><div class="gate"><div class="gk">读取中</div><div class="gv">—</div></div></div>
+</div>
+
+<div id="steps"></div>
+
+<div class="foot">全程真实数据：采不到就标失败原因，没有原链接/证据记录不出价差；价差只标「毛价差，未扣成本」。</div>
+</div>
+<script>
+const P=[];
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+async function j(u){try{const r=await fetch(u,{cache:'no-store'});return await r.json()}catch(e){return null}}
+function tg(stateTxt,cls){return `<span class="tag ${cls}">${stateTxt}</span>`}
+
+const STEPS=[
+ {n:1,h:'看今天结论',d:'先看系统替你判了什么：今天到底能不能买，以及为什么不能。',
+  done:'看到一句话结论 + 原因，不看数据也能判断今天要不要动手。',href:'/desk.html',btn:'打开工作台'},
+ {n:2,h:'采 KREAM 行情',d:'点「按选项采集」，选品牌/品类/销量前 N/前几进详情。这是唯一会出门抓数据的按钮。',
+  done:'状态回到可用，并看到「最近成功」是今天的时间；失败了页面会直接写原因，不会假装成功。',href:'/collector.html',btn:'打开采集台'},
+ {n:3,h:'看图墙挑一款',d:'在 KREAM 行情图墙按品牌筛，点卡片看成交/求购/在售最低，挑一款准备比价。',
+  done:'选中 1 款，记住商品编号（#46027 这种）。',href:'/kream.html',btn:'打开行情图墙'},
+ {n:4,h:'在这款详情里搜国内同款',d:'进详情后滚到「国内同款（基准：未使用新品）」面板：复制关键词去闲鱼看，或用手机探针搜。',
+  done:'至少录 1 条国内货源：平台、标题、价格、成色、尺码、原链接、证据图。',href:'/kream.html?pid=46027',btn:'打开一个示例款'},
+ {n:5,h:'加筛选条件',d:'平台/状态/成色/价格上下限，结果会显示「筛后 N / 共 M 条」。',
+  done:'列表缩到你能逐条看的量。',href:'/kream.html?pid=46027',btn:'去筛选'},
+ {n:6,h:'确认同款 / 看为什么不出价差',d:'每条记录下面都写着「不出价差：原因」。够条件才点「确认同款」，出毛价差；不够就「标待补证」或「排除」。',
+  done:'要么有毛价差，要么知道还缺哪一项证据。',href:'/kream.html?pid=46020',btn:'看带价差条件的款'},
+ {n:7,h:'处理待补证积压',d:'跨商品的积压队列：谁缺图、缺链接、缺成交价，一眼看完，点编号回详情补。',
+  done:'队列清空或每条都写清缺什么。',href:'/verify.html',btn:'打开待核验'},
+ {n:8,h:'回到采购结论',d:'四闸：数据源、成本参数、待核验、行情时效。全过才可能「可采购」。',
+  done:'有一句明确结论：今天买不买、缺哪项。',href:'/decision.html',btn:'打开采购结论'}
+];
+
+let S={};
+async function load(){
+  const [biz,ks,bl,pm,ph]=await Promise.all([j('api/biz_status'),j('api/kream_status'),j('api/match_backlog'),j('api/params'),j('api/phone')]);
+  S={biz,ks,bl,pm,ph};
+
+  // 卡点
+  const g=[];
+  const blocked=ks&&ks.blocked;
+  g.push({k:'KREAM 数据源',v: blocked? (ks.label+'（连续失败，code=000）'):'可用',cls: blocked?'bad':'ok'});
+  const miss=(pm&&pm.entries||[]).filter(e=>e.state==='missing').length;
+  g.push({k:'成本参数（利润要靠它）',v: miss? (miss+' / '+(pm.entries.length)+' 项缺失，只能算毛价差'):'已齐全',cls: miss?'warn':'ok'});
+  const phone=ph||{};
+  g.push({k:'手机（国内搜同款用）',v: phone.connected? (phone.screen_locked? '已连接，屏幕锁定中':'已连接，可截屏'):'未连接',cls: phone.connected?(phone.screen_locked?'warn':'ok'):'bad'});
+  document.getElementById('gates').innerHTML=g.map(x=>`<div class="gate"><div class="gk">${x.k}</div><div class="gv">${tg(x.v,x.cls)}</div></div>`).join('');
+
+  // 现在第几步
+  let cur=1,why='先看今天结论，再决定要不要采。';
+  if(blocked){cur=2;why='行情被阻断：先修采集，否则后面全是旧快照。'}
+  else if(!(ks&&ks.age_h<2)){cur=2;why='行情不是 2 小时内：先采一次再选款。'}
+  else {cur=3;why='行情新鲜：可以直接进图墙选款。'}
+  // 积压队列不抢主线：主线仍是「选款→搜同款→比价」，积压只在提示里提醒
+
+  document.getElementById('nowV').textContent='第 '+cur+' 步 · '+STEPS[cur-1].h;
+  document.getElementById('nowWhy').innerHTML=why+(bl?`　待补证 <b>${bl.total}</b> 条`:'')+(ks?`　行情款数 <b>${ks.products}</b>`:'');
+
+  // 步骤
+  const wrap=document.getElementById('steps');
+  wrap.innerHTML=STEPS.map(s=>{
+    const cls=s.n===cur?'step cur':'step';
+    const br=s.n===2?(blocked?tg('当前阻断','bad'):tg('可用','ok')):'';
+    return `<div class="${cls}"><div class="no">${s.n}</div><div class="body">
+      <div class="t">${s.h}${br?br:''}</div>
+      <div class="d">${s.d}</div>
+      <div class="meta"><span>完成标准：${s.done}</span></div>
+      <div class="meta"><a class="btn${s.n===cur?'':' ghost'}" href="${s.href}">${s.btn}</a></div>
+    </div></div>`}).join('');
+}
+load();
+</script>
+</body></html>

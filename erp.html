@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="static_api.js"></script>
+<meta charset="utf-8">
+<title>ERP 导出 · KR-DEWU</title>
+<style>
+table{table-layout:fixed!important;width:100%!important}
+th,td{white-space:normal!important;word-break:break-word;overflow-wrap:anywhere}
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ec;--ink:#1b1f24;--muted:#7a828c;--accent:#2f6bff;--bad:#d8332a;--ok:#1f9d55;--warn:#c47f00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.brand{font-size:20px;font-weight:700}.brand small{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:15px;margin:0 0 10px}
+.kv{display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.kv b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.tag.bad{color:var(--bad);border-color:#f3c9c5;background:#fdf2f1}
+.tag.ok{color:var(--ok);border-color:#c6e7d4;background:#f0faf4}
+.tag.warn{color:var(--warn);border-color:#f0dfae;background:#fdf7e7}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px}
+tr:hover td{background:#fafbfc}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:13.5px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{color:var(--muted);font-size:12.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{border:1px dashed var(--line);border-radius:12px;padding:12px}
+.step b{display:block;margin-bottom:4px}
+.box{border:1px solid #f3c9c5;background:#fdf2f1;border-radius:12px;padding:14px;margin-top:14px}
+.box.ok{border-color:#c6e7d4;background:#f0faf4}
+.box.warn{border-color:#f0dfae;background:#fdf7e7}
+.a{color:var(--accent)}
+#result table td:not(:last-child){white-space:nowrap}
+</style><link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
+</head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">采购 → ERP 导出 <small>决策结论 → 二奢进销存「商品档案批量导入」文件</small></div>
+    <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
+  </div>
+
+  <div class="card">
+    <h2>这一页只做「把结论变成一张能导入的表」，ERP 里的动作仍然由人在 ERP 里做</h2>
+    <div class="steps">
+      <div class="step"><b>① 本页勾选 + 生成</b><span class="note">勾选要买的货源 → 预览 → 确认生成 xlsx（自动分配单件码）</span></div>
+      <div class="step"><b>② 在 ERP 点「批量导入」</b><span class="note">ERP → 商品档案 → 导入模板 / 批量导入 → 选刚下载的 xlsx</span></div>
+      <div class="step"><b>③ 在 ERP 建采购入库单</b><span class="note">导入后商品状态是「待鉴定」，按 ERP 流程建入库单；单件码在备注里</span></div>
+    </div>
+    <div class="note" style="margin-top:12px">口径分工：买之前的预估利润、最高买入价以 KR-DEWU 为准；买之后的实际成本、费用分摊、自营/寄售核算以 ERP 为准。两边都不改对方的历史记录。</div>
+  </div>
+
+  <div class="card">
+    <h2>当前状态（读当前决策）</h2>
+    <div id="stat" class="kv">加载中…</div>
+    <div id="runline" class="note" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>勾选要导出的货源</h2>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn" id="selAll">全选可导出</button>
+      <button class="btn" id="selNone">清空</button>
+      <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="force"> 联调导出「不可决策」条目（<b>只在隔离测试环境生效</b>，生产库会被拒；备注写 TEST=FORCE-DEBUG-NOT-REAL-PURCHASE）</label>
+      <span class="tag bad" id="testBadge" style="display:none">TEST 环境</span>
+      <span class="note" id="selCount">已选 0 条</span>
+    </div>
+    <table id="tbl"><thead><tr>
+      <th style="width:28px"></th><th>货源标题</th><th>平台</th><th>价格(¥)</th><th>决策</th><th>品牌</th><th>KREAM 同款</th><th>状态</th><th>已导出</th>
+    </tr></thead><tbody></tbody></table>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn" id="preview">预览（不写文件）</button>
+      <button class="btn primary" id="confirm">确认生成并下载</button>
+    </div>
+    <div id="warn" class="box warn" style="display:none"></div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none">
+    <h2>结果</h2>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>历史导出（单件码台账）</h2>
+    <div id="history" class="note">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>导出页自检（R14-C）</h2>
+    <div class="note">不需要登录 ERP 就能证明导出结构与业务约束正确：<span class="mono">python3 procurement/erp_selfcheck.py</span>，共 12 项（11 列完整 / 金额人民币元纯数字 / 单件码唯一 / 重复导出拦截 / 生产 P4 不可导出且联调被拒 / 文件可打开 / 表头读回 / 备注 KV / 追溯到 run_id / 台账只到 EXPORTED / 生产库零污染）。</div>
+    <div class="note" style="margin-top:8px">最近一次：12/12 PASS（2026-12-26）。它只证明「文件对了」，<b>不代表 ERP 里真的导进去了</b>。</div>
+  </div>
+
+  <div class="card">
+    <h2>字段映射（诚信说明）</h2>
+    <table><thead><tr><th>ERP 导入列</th><th>我们填什么</th><th>说明</th></tr></thead><tbody>
+      <tr><td>品类</td><td>包包</td><td>业务只做包，固定值；ERP 里品类字典若不同名，导入前要改</td></tr>
+      <tr><td>品牌</td><td>货源标题/字段识别</td><td>识别不出就不放行：ERP 会静默丢弃没有品牌的行</td></tr>
+      <tr><td>款号</td><td>货源 model_code</td><td>为空就留空，标题写在备注，等人工核对</td></tr>
+      <tr><td>成色等级</td><td>货源成色，缺省「待鉴定」</td><td>导入后 ERP 统一置为「待鉴定」，实际成色仍要人工鉴定</td></tr>
+      <tr><td>颜色 / 尺寸 / 瑕疵描述</td><td>货源字段</td><td>OCR 里没有就留空，不编造</td></tr>
+      <tr><td>库存类型</td><td>自营</td><td>寄售/自营是两套核算，默认自营，寄售需人工在 ERP 里改</td></tr>
+      <tr><td>所在仓库</td><td>国内仓-上海</td><td>必须和 ERP 里的仓库名一致，不一致时以 ERP 为准改默认值</td></tr>
+      <tr><td>国内采购底价</td><td>货源现价（元）</td><td>ERP 按数字解析，单位是人民币元</td></tr>
+      <tr><td>备注</td><td>一行一个 KEY=VALUE：<span class="mono">KRDL=KRDL-年月-流水 / INTEGRATION=批次 / RUN=决策run_id / SOURCE=平台:货源 / KREAM=同款键或UNBOUND / STATUS=决策状态</span>（可选 CITY / EVIDENCE / TEST）</td><td>备注里放的是跨系统关联编号，<b>不是 ERP 唯一主键</b>；ERP 真实导入后必须核对它有没有被截断或改写，读不回来就暂停状态回写，不许改用商品名/价格模糊匹配</td></tr>
+    </tbody></table>
+  </div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+let DATA = null, SEL = new Set();
+const J = (u, o) => fetch(u, o).then((r) => r.json());
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function renderStat(c, info) {
+  const k = c.counts || {};
+  const st = (info.stats || {});
+  $('#stat').innerHTML = `
+    <span>候选货源 <b>${k.total ?? 0}</b></span>
+    <span>品牌可识别 <b>${k.brand_ok ?? 0}</b></span>
+    <span>已绑 KREAM <b>${k.matched ?? 0}</b></span>
+    <span>已导出 <b>${k.exported ?? 0}</b></span>
+    <span>单件码累计 <b>${st.item_codes ?? 0}</b>（批次 ${st.batches ?? 0}）</span>`;
+  const isTest = !!(st.test_env);
+  const badge = $('#testBadge');
+  if (badge) badge.style.display = isTest ? 'inline-block' : 'none';
+  const sc = st.import_status_counts || {};
+  $('#runline').innerHTML = `当前决策 run_id：${esc(c.run_id || '—')} · 生成于 ${esc(c.generated_at || '—')} · 数据契约 ${esc(c.schema_version)}` +
+    ` · 环境：<b>${isTest ? '隔离测试（可联调）' : '生产（P4 不可导出、联调被拒）'}</b>` +
+    ` · 台账状态 EXPORTED <b>${sc.EXPORTED ?? 0}</b> / IMPORTED <b>${sc.IMPORTED ?? 0}</b> / INBOUND_CREATED <b>${sc.INBOUND_CREATED ?? 0}</b>`;
+}
+
+function renderTable(c) {
+  const tb = $('#tbl tbody');
+  tb.innerHTML = (c.items || []).map((it) => {
+    const g = it.grade === 'P1' || it.grade === 'P2' ? 'ok' : (it.grade === 'P3' ? 'warn' : 'bad');
+    return `<tr>
+      <td><input type="checkbox" data-k="${esc(it.record_key)}" ${SEL.has(it.record_key) ? 'checked' : ''} ${it.exported ? 'disabled' : ''}></td>
+      <td>${esc(it.title)}</td>
+      <td>${esc(it.platform)}</td>
+      <td class="mono">${it.price_cny ?? '—'}</td>
+      <td><span class="tag ${g}">${esc(it.grade)} ${esc(it.grade_label || '')}</span></td>
+      <td>${it.brand ? esc(it.brand) : '<span class="tag bad">识别不出</span>'}</td>
+      <td>${it.kr_product_key ? '<span class="tag ok">已绑</span>' : '<span class="tag warn">未绑</span>'}</td>
+      <td>${esc(it.state)}</td>
+      <td>${it.exported ? '<span class="tag">已导出</span>' : ''}</td>
+    </tr>`;
+  }).join('');
+  tb.querySelectorAll('input[data-k]').forEach((el) => el.onchange = (e) => {
+    const k = e.target.dataset.k;
+    e.target.checked ? SEL.add(k) : SEL.delete(k);
+    $('#selCount').textContent = `已选 ${SEL.size} 条`;
+  });
+  $('#selCount').textContent = `已选 ${SEL.size} 条`;
+}
+
+function renderHistory(info) {
+  const rows = info.recent || [];
+  if (!rows.length) { $('#history').textContent = '还没有导出过。'; return; }
+  $('#history').innerHTML = `<table><thead><tr><th>单件码</th><th>决策状态</th><th>价格</th><th>导入状态</th><th>ERP 单据号</th><th>批次</th><th>文件</th><th>时间</th></tr></thead><tbody>` +
+    rows.map((r) => `<tr><td class="mono">${esc(r.item_code)}</td><td>${esc(r.decision_status)}</td><td class="mono">${r.purchase_price_cny ?? ''}</td><td><span class="tag ${r.import_status === 'EXPORTED' ? 'warn' : 'ok'}">${esc(r.import_status || 'EXPORTED')}</span></td><td class="mono">${esc(r.erp_doc_no || '—')}</td><td class="mono">${esc(r.integration_id)}</td><td><a class="a" href="api/erp_file?name=${encodeURIComponent((r.file || '').split('/').pop())}">下载</a></td><td class="mono">${esc(r.created_at)}</td></tr>`).join('') +
+    '</tbody></table><div class="note" style="margin-top:8px">导入状态五态 NOT_EXPORTED / EXPORTED / IMPORTED / IMPORT_FAILED / INBOUND_CREATED：只有拿到 ERP 的真实导入结果或单据号才能往前推进，下载文件不等于已导入。</div>';
+}
+
+function renderResult(p, confirmed) {
+  const rows = p.rows || [];
+  const head = p.columns || [];
+  let html = '';
+  if (!p.ok && !confirmed) {
+    // 预览被整体拒绝（例如生产环境勾了联调开关）：明确报错，不给「0 行」这种含糊结果
+    html += `<div class="box bad"><b>预览被拒绝${p.code ? '（' + esc(p.code) + '）' : ''}：</b>${esc(p.msg || '原因未给出')}</div>`;
+  } else if (!p.ok && confirmed) {
+    html += `<div class="box bad"><b>没有生成文件${p.code ? '（' + esc(p.code) + '）' : ''}：</b>${esc(p.msg || '没有可导出的条目')}</div>`;
+  }
+  if (confirmed && p.ok) {
+    html += `<div class="box ok"><b>已生成</b> 批次 <span class="mono">${esc(p.integration_id)}</span> · ${p.rows.length} 行<br>
+      <a class="a" href="api/erp_file?name=${encodeURIComponent((p.xlsx || '').split('/').pop())}">下载 xlsx（给 ERP 批量导入）</a>
+      &nbsp;·&nbsp;<a class="a" href="api/erp_file?name=${encodeURIComponent((p.csv || '').split('/').pop())}">下载 CSV（人工核对）</a><br>
+      <span class="note">单件码：${(p.item_codes || []).map(esc).join('、')}</span></div>`;
+  }
+
+  if (rows.length) {
+    html += `<div style="margin-top:14px"><b>将要导入 ERP 的表（${rows.length} 行）</b><div style="overflow-x:auto"><table style="min-width:1180px"><thead><tr>` +
+      head.map((h) => `<th style="white-space:nowrap">${esc(h)}</th>`).join('') + '</tr></thead><tbody>' +
+      rows.map((r) => '<tr>' + head.map((h) => `<td style="white-space:pre-line">${esc(r.row[h])}</td>`).join('') + '</tr>').join('') +
+      '</tbody></table></div></div>';
+  }
+  const blocked = p.blocked || [];
+  if (blocked.length) {
+    html += `<div class="box"><b>被拦下的 ${blocked.length} 条（不会进文件）</b><table><thead><tr><th>货源</th><th>原因</th></tr></thead><tbody>` +
+      blocked.map((b) => `<tr><td class="mono">${esc(b.record_key)}</td><td>${(b.reasons || []).map((r) => esc(r.code) + '：' + esc(r.detail)).join('<br>')}</td></tr>`).join('') +
+      '</tbody></table></div>';
+  }
+  const warn = p.warnings || [];
+  if (warn.length) {
+    $('#warn').style.display = 'block';
+    $('#warn').innerHTML = `<b>提醒（不影响生成）</b><br>` + warn.slice(0, 8).map((w) => esc(w.record_key) + '：' + esc(w.detail)).join('<br>');
+  } else { $('#warn').style.display = 'none'; }
+  $('#result').innerHTML = html;
+  $('#resultCard').style.display = 'block';
+}
+
+async function refresh() {
+  const [c, i] = await Promise.all([J('api/erp_candidates'), J('api/erp_info')]);
+  DATA = c; renderStat(c, i); renderTable(c); renderHistory(i);
+}
+
+$('#selAll').onclick = () => {
+  (DATA.items || []).filter((x) => !x.exported && (x.grade !== 'P4' || $('#force').checked)).forEach((x) => SEL.add(x.record_key));
+  renderTable(DATA);
+};
+$('#selNone').onclick = () => { SEL.clear(); renderTable(DATA); };
+
+$('#preview').onclick = async () => {
+  if (!SEL.size) { alert('先勾选要导出的货源'); return; }
+  const p = await J('api/erp_export_preview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keys: [...SEL], force: $('#force').checked }) });
+  renderResult(p, false);
+};
+
+$('#confirm').onclick = async () => {
+  if (!SEL.size) { alert('先勾选要导出的货源'); return; }
+  const p = await J('api/erp_export_confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keys: [...SEL], force: $('#force').checked }) });
+  renderResult(p, true);
+  await refresh();
+};
+
+refresh();
+</script>
+</body></html>

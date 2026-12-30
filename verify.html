@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="static_api.js"></script>
+<meta charset="utf-8">
+<title>待核验 · KR-DEWU</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ec;--ink:#1b1f24;--muted:#7a828c;--accent:#2f6bff;--bad:#d8332a;--ok:#1f9d55;--warn:#c47f00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{font-size:20px;margin:0}.top a{color:var(--accent);text-decoration:none;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px}
+tbody tr:hover{background:#fafbfc}
+input,select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;width:100%}
+.tiny{font-size:12px}
+button{border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button.bad{background:#fff;color:var(--bad);border:1px solid #f3c9c5}
+.note{color:var(--muted);font-size:12.5px}
+.kv{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.kv b{color:var(--ink)}
+.msg{margin-top:10px;font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.form{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer;color:var(--ink)}
+.hidden{display:none!important}
+.evlay{position:fixed;inset:0;background:rgba(16,20,26,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.evbox{background:#fff;border-radius:14px;max-width:880px;max-height:82vh;overflow:auto;padding:18px 20px;width:92%}
+.evitem{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:10px 0}
+.evitem img{width:180px;height:180px;object-fit:contain;background:#f6f7f9;border:1px solid var(--line);border-radius:8px}
+</style><link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
+</head><body>
+<div class="wrap">
+  <div class="top"><h1>一键核验 · 待核验货源</h1>
+    <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div></div>
+
+  <div class="card">
+    <h2>决策与审计</h2>
+    <div class="kv" id="dec">读取中…</div>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="rerun()">一键重跑决策</button>
+      <button class="ghost" onclick="audit()">检查审计复现</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>待核验清单 <span class="note" id="cnt"></span></h2>
+    <div id="evmsg" class="note" style="margin-bottom:6px"></div>
+    <div class="note" style="margin-bottom:8px">核验要真人核对：品牌/型号/尺寸/颜色/成色/报价是否与 KREAM 那件同一款。不确定就保留待核验，不要硬确认。</div>
+    <table>
+      <thead><tr><th style="width:34%">货源（OCR 原文）</th><th>要价</th><th>成色</th><th>地区</th><th>缺证据</th><th>原图证据</th><th style="width:34%">核验操作</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>KREAM 国内同款积压队列 <span class="note" id="mcnt"></span></h2>
+    <div class="note" style="margin-bottom:8px">只读队列：这里只排队，不做判断。要比价请点商品编号进 KREAM 详情，在「国内同款」面板里确认/补证/排除。</div>
+    <table>
+      <thead><tr><th>KREAM 商品</th><th>平台</th><th>标题</th><th>要价</th><th>状态</th><th>缺项/不出价差原因</th><th>最近探针</th></tr></thead>
+      <tbody id="mrow"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>最近操作留痕（同一库 ops 表）</h2>
+    <table><thead><tr><th>时间</th><th>操作</th><th>对象</th><th>状态变化</th><th>动作人</th><th>run</th></tr></thead><tbody id="ops"></tbody></table>
+  </div>
+</div>
+<div id="evlayer" class="evlay hidden"><div class="evbox">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <b id="evtitle">原图证据</b><button class="mini" id="evclose">关闭</button></div>
+  <div id="evbody"></div>
+</div></div>
+<script>
+let PEND=[];
+function TK(){const p=new URLSearchParams(location.search).get('token');
+  if(p){sessionStorage.setItem('kr_token',p);history.replaceState(null,'',location.pathname);}
+  return sessionStorage.getItem('kr_token')||''}
+async function j(u,o){o=o||{};const t=TK();
+  o.headers=Object.assign(t?{'X-KR-Token':t}:{},o.headers||{});
+  const r=await fetch(u,o);return r.json()}
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+async function loadBacklog(){
+  const d=await j('api/match_backlog'); const tb=document.getElementById('mrow'); tb.innerHTML='';
+  document.getElementById('mcnt').textContent=d.total?('积压 '+d.total+' 条'):'当前无积压';
+  const last={}; (d.probes||[]).forEach(p=>{if(!last[p.product_id])last[p.product_id]=p;});
+  (d.matches||[]).forEach(m=>{
+    const pr=last[m.product_id]; const tr=document.createElement('tr');
+    const miss=m.state==='PENDING'?'待补证':'候选（未确认同款）';
+    tr.innerHTML='<td><a href="kream.html?pid='+encodeURIComponent(m.product_id)+'">'+esc(m.product_id)+'</a></td>'
+      +'<td>'+esc(m.platform)+'</td><td>'+esc(m.title)+'</td><td>'+(m.price_cny!=null?('¥'+m.price_cny):'缺价')+'</td>'
+      +'<td>'+miss+'</td><td>'+esc((m.note||'')||('缺：'+((m.size?'':'尺码 ')+(m.url?'':'原链接 ')+(m.evidence?'':'证据图')||'—')))+'</td>'
+      +'<td>'+(pr?esc(pr.kind+((pr.msg)?(' · '+pr.msg.slice(0,40)):'')):'—')+'</td>';
+    tb.appendChild(tr);
+  });
+  if(!(d.matches||[]).length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="7" class="note">没有积压的国内同款</td>';tb.appendChild(tr);}
+}
+async function loadDec(){
+  const last=await j('api/last_decision');
+  if(last&&last.id){
+    const c=JSON.parse(last.counts||'{}'),sm=JSON.parse(last.summary||'{}');
+    document.getElementById('dec').innerHTML=`<span>run_id：<b>${last.id}</b></span>
+      <span>P1 <b>${c.P1||0}</b> / P2 <b>${c.P2||0}</b> / P3 <b>${c.P3||0}</b> / P4 <b>${c.P4||0}</b></span>
+      <span>参数齐全：<b>${sm.params_ok?'是':'否（缺 '+((sm.missing_params||[]).length)+' 项）'}</b></span>
+      <span>行情年龄：<b>${sm.market_age_h??'—'}h</b></span>
+      <span>归因：<b>${JSON.stringify(sm.block_counts||{})}</b></span>`;
+  }else document.getElementById('dec').textContent='还没有决策记录';
+}
+async function loadPend(){
+  const d=await j('api/pending');PEND=d.items||[];
+  document.getElementById('cnt').textContent=`共 ${d.pending} 条待核验（按缺证据数量升序）`;
+  document.getElementById('rows').innerHTML=PEND.slice(0,60).map((r,i)=>`<tr>
+    <td>${esc(r.title)}<div class="tiny note">${r.record_key}</div></td>
+    <td>${r.price??'—'}</td><td>${esc(r.condition)}</td><td>${esc(r.city)}</td><td>${r.missing}</td>
+    <td class="evcell" data-key="${esc(r.record_key)}"><span class="note">读取中…</span></td>
+    <td>
+      <div class="form">
+        <input placeholder="品牌" id="b${i}"><input placeholder="型号" id="m${i}"><input placeholder="尺寸" id="s${i}">
+        <input placeholder="颜色" id="c${i}"><input placeholder="材质" id="ma${i}"><input placeholder="KREAM 商品键" id="k${i}">
+      </div>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <button onclick="approve('${r.record_key}',${i})">确认同款</button>
+        <button class="bad" onclick="reject('${r.record_key}')">标记失效</button>
+        <button class="ghost" onclick="sold('${r.record_key}')">已售</button>
+      </div>
+    </td></tr>`).join('');
+  await fillEvidence();
+}
+let EVM={};
+async function fillEvidence(){
+  try{const s=await j('api/evidence_stats');EVM=(s&&s.counts)||{};}catch(e){EVM={};}
+  document.querySelectorAll('.evcell').forEach(td=>{
+    const k=td.dataset.key,n=EVM[k]||0;
+    td.innerHTML=(n?`<span class="tag ok">已存 ${n} 张</span>`:`<span class="tag warn">未上传</span>`)+
+      ` <button class="mini" data-act="up" data-key="${k}">上传</button>`+
+      (n?` <button class="mini" data-act="view" data-key="${k}">查看</button>`:'');
+  });
+}
+const EV_INPUT=document.createElement('input');
+EV_INPUT.type='file';EV_INPUT.accept='image/png,image/jpeg,image/webp';EV_INPUT.multiple=true;EV_INPUT.style.display='none';
+document.body.appendChild(EV_INPUT);
+let evKey=null;
+EV_INPUT.onchange=async()=>{
+  const files=[...EV_INPUT.files];if(!files.length||!evKey)return;
+  let okN=0,fail=[];
+  for(const f of files){
+    if(f.size>12*1024*1024){fail.push(f.name+'：超过 12MB');continue;}
+    const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(f);});
+    const r=await j('api/evidence_upload',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({record_key:evKey,b64,orig_name:f.name,source:'PC_UPLOAD',reviewer:'老板'})});
+    if(r.ok)okN++;else fail.push(f.name+'：'+(r.code||'')+' '+(r.msg||''));
+  }
+  document.getElementById('evmsg').innerHTML=`<span class="${fail.length?'bad':'ok'}">上传完成：成功 ${okN} 张${fail.length?'，失败 '+fail.length+' 张（'+fail.join('；')+'）':''}</span>`;
+  await fillEvidence();EV_INPUT.value='';
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  if(b.dataset.act==='up'){evKey=b.dataset.key;EV_INPUT.value='';EV_INPUT.click();}
+  if(b.dataset.act==='view'){openEv(b.dataset.key);}
+});
+async function openEv(k){
+  const d=await j('api/evidence_list?key='+encodeURIComponent(k));
+  const lay=document.getElementById('evlayer');lay.classList.remove('hidden');
+  document.getElementById('evtitle').textContent='原图证据 · '+k+'（'+(d.count||0)+' 张）';
+  const items=d.items||[];
+  if(!items.length){document.getElementById('evbody').innerHTML='<div class="note">这条货源还没有原图证据。</div>';return;}
+  document.getElementById('evbody').innerHTML=items.map((it,i)=>`<div class="evitem">
+    <img id="evimg${i}" alt="证据${i+1}">
+    <div class="note">SHA256 <span class="mono">${esc(it.sha256).slice(0,16)}…</span><br>
+      来源 ${esc(it.source)}｜操作人 ${esc(it.uploaded_by)}<br>上传时间 <span class="mono">${esc(it.uploaded_at)}</span><br>
+      ${it.file_missing?'<span class="tag bad">文件缺失（登记有但磁盘没有）</span>':(it.sha256_match?'<span class="tag ok">SHA 复算一致</span>':'<span class="tag bad">SHA 不一致</span>')}</div>
+  </div>`).join('');
+  for(let i=0;i<items.length;i++){
+    const t=TK();
+    const resp=await fetch('api/evidence_file?key='+encodeURIComponent(k)+'&sha='+items[i].sha256,{headers:t?{'X-KR-Token':t}:{}});
+    if(resp.ok){const blob=await resp.blob();document.getElementById('evimg'+i).src=URL.createObjectURL(blob);}
+  }
+}
+document.getElementById('evclose').onclick=()=>document.getElementById('evlayer').classList.add('hidden');
+
+async function act(body){
+  const r=await j('api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  document.getElementById('msg').innerHTML=`<span class="${r.ok?'ok':'bad'}">${r.ok?'[成功] ':'[失败] '}${esc(r.msg)}</span>`;
+  if(r.ok){await loadPend();await loadOps();await rerun(true)}
+}
+function approve(key,i){
+  act({action:'approve',record_key:key,kr:document.getElementById('k'+i).value,
+       brand:document.getElementById('b'+i).value,model:document.getElementById('m'+i).value,
+       size:document.getElementById('s'+i).value,color:document.getElementById('c'+i).value,
+       material:document.getElementById('ma'+i).value,reviewer:'老板'});
+}
+function reject(key){const why=prompt('失效原因（可留空）','标题与实物不符');if(why===null)return;act({action:'reject',record_key:key,reason:why,reviewer:'老板'});}
+function sold(key){act({action:'sold',record_key:key,reviewer:'老板'});}
+async function rerun(silent){
+  const r=await j('api/decision',{method:'POST'});
+  if(!silent) document.getElementById('msg').innerHTML=`<span class="${r.ok?'ok':'bad'}">${r.ok?'已重跑决策：'+r.run_id:'重跑失败：'+(r.error||'')}</span>`;
+  await loadDec();loadBacklog();await loadOps();
+}
+async function audit(){
+  document.getElementById('msg').textContent='检查中…';
+  const d=await j('api/audit');
+  document.getElementById('msg').innerHTML=`<span class="${d.ok?'ok':'bad'}">${d.ok?'审计通过：':'审计有问题：'} 校验 ${d.checked??0} 次，失败 ${d.failed??'?'}，legacy ${d.legacy??0}</span>`;
+}
+async function loadOps(){
+  const d=await j('api/ops');
+  document.getElementById('ops').innerHTML=(d.ops||[]).map(o=>`<tr><td>${o.ts}</td><td>${o.action}</td><td class="tiny">${esc(o.target)}</td>
+    <td class="tiny">${esc(o.from_state)} → ${esc(o.to_state)}</td><td>${esc(o.actor)}</td><td class="tiny">${esc(o.run_id)}</td></tr>`).join('');
+}
+loadDec();loadPend();loadOps();loadBacklog();
+</script>
+</body></html>

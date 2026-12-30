@@ -1,0 +1,199 @@
+/* KR-DEWU 统一视觉层 v1（纯样式，不改任何逻辑、接口与文案）
+   目标：把工作台/货源/核验/选品/采购/ERP/采集/核验台/健康九页收敛到一套视觉语言。
+   原则：单一强调色、发丝线分隔、留白优先、数字等宽、状态用点不用色块。
+   本文件在每页 <style> 之后加载，只覆盖既有 class，不新增 DOM。 */
+
+:root{
+  --kr-bg:#fbfbfd;
+  --kr-surface:#ffffff;
+  --kr-surface-2:#f5f5f7;
+  --kr-line:rgba(0,0,0,.10);
+  --kr-line-strong:rgba(0,0,0,.16);
+  --kr-ink:#1d1d1f;
+  --kr-ink-2:#6e6e73;
+  --kr-ink-3:#86868b;
+  --kr-accent:#0071e3;
+  --kr-accent-weak:rgba(0,113,227,.10);
+  --kr-ok:#1a7f45;
+  --kr-warn:#a86200;
+  --kr-bad:#c8102e;
+
+  /* 同名变量覆盖，让旧样式引用自动跟随 */
+  --bg:var(--kr-bg); --card:var(--kr-surface); --line:var(--kr-line);
+  --ink:var(--kr-ink); --fg:var(--kr-ink); --txt:var(--kr-ink);
+  --muted:var(--kr-ink-2); --dim:var(--kr-ink-2);
+  --accent:var(--kr-accent); --blue:var(--kr-accent);
+  --ok:#1a7f45; --warn:#a86200; --bad:#c8102e; --danger:#c8102e;
+  --soft:var(--kr-surface-2); --warnbg:#fff8ec; --warnbg2:#fff8ec;
+  --radius:16px;
+}
+
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  background:var(--kr-bg)!important; color:var(--kr-ink)!important;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif!important;
+  letter-spacing:-.005em;
+}
+.wrap,main{max-width:1320px!important;margin:0 auto!important;padding:34px 32px 72px!important}
+@media(min-width:1600px){.wrap,main{max-width:1400px!important}}
+@media(max-width:640px){.wrap,main{padding-left:16px!important;padding-right:16px!important}}
+section{background:var(--kr-surface)!important;border:1px solid var(--kr-line)!important;border-radius:var(--radius)!important;
+  padding:22px 24px!important;margin-bottom:18px!important;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+
+/* 页头：吸顶、半透明、毛玻璃（iOS/macOS 观感） */
+header,body>.top{
+  position:sticky;top:0;z-index:20;
+  background:rgba(251,251,253,.82)!important;
+  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  border-bottom:1px solid var(--kr-line)!important;border-top:0!important;border-left:0!important;border-right:0!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+header{padding:14px 24px!important}
+header,body>.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:17px!important;font-weight:600!important;letter-spacing:-.015em}
+.brand small{font-size:12.5px!important;color:var(--kr-ink-3)!important;font-weight:400;margin-left:10px}
+h1{font-size:21px!important;font-weight:600!important;letter-spacing:-.02em;margin:0}
+h2{font-size:16px!important;font-weight:600!important;letter-spacing:-.012em;color:var(--kr-ink)!important;margin:0 0 14px!important}
+h3{font-size:14px!important;font-weight:600!important;letter-spacing:-.01em;margin:18px 0 10px!important}
+.card{background:var(--kr-surface)!important;border:1px solid var(--kr-line)!important;border-radius:var(--radius)!important;
+  padding:22px 24px!important;margin-bottom:18px!important;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h2{color:var(--kr-ink)!important}
+
+/* 导航 */
+#krnavlinks,nav{font-size:13px!important;display:flex!important;align-items:center;flex-wrap:wrap;gap:2px 0}
+.navspacer{flex:1 1 auto;min-width:10px}
+#krnavlinks details{position:relative;margin-left:6px}
+#krnavlinks details summary{list-style:none;cursor:pointer;color:var(--kr-ink-2);padding:5px 10px;border-radius:9px}
+#krnavlinks details summary:hover{background:var(--kr-surface-2);color:var(--kr-ink)}
+#krnavlinks details[open]{z-index:30}
+#krnavlinks details a{display:block;background:var(--kr-surface);white-space:nowrap;margin-top:2px}
+.crumb{font-size:12px!important;color:var(--kr-ink-3)!important;margin:0 0 14px!important;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.crumb a{color:var(--kr-ink-3)!important;text-decoration:none}
+.crumb a:hover{color:var(--kr-accent)!important}
+/* 小屏：页头两行、导航横向滚动单行，不堆成多行吃掉首屏 */
+@media(max-width:720px){
+  header,.top{flex-direction:column!important;align-items:flex-start!important;gap:6px!important;flex-wrap:nowrap!important}
+  .top .brand{flex:1 1 auto;max-width:100%}
+  .brand{font-size:15px!important}
+  #krnavlinks{flex-wrap:nowrap!important;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  #krnavlinks a{white-space:nowrap}
+  .navspacer{flex:0 0 0;min-width:0}
+  .big{grid-template-columns:1fr!important}
+  .big>*{min-width:0!important}
+}
+.crumb b{color:var(--kr-ink)!important;font-weight:600}
+#krnavlinks a,nav a{color:var(--kr-ink-2)!important;text-decoration:none;padding:5px 10px;border-radius:9px;margin:0 1px;
+  transition:background .18s ease,color .18s ease}
+#krnavlinks a:hover,nav a:hover{color:var(--kr-ink)!important;background:var(--kr-surface-2)}
+#krnavlinks a[aria-current="page"]{color:var(--kr-accent)!important;background:var(--kr-accent-weak)}
+
+/* 数字：等宽、收紧字距，作为唯一"大声"的元素 */
+.num,.big,.kpi{
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+  font-weight:600!important;letter-spacing:-.03em!important;
+}
+.num{font-size:34px!important;line-height:1.05;color:var(--kr-ink)}
+.big{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
+.entry{background:var(--kr-surface)!important;border:1px solid var(--kr-line)!important;border-radius:18px!important;
+  padding:24px!important;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:box-shadow .2s ease,transform .2s ease}
+.entry:hover{border-color:var(--kr-line-strong)!important;box-shadow:0 12px 32px rgba(0,0,0,.08);transform:translateY(-1px)}
+.entry h3{font-size:16px!important;margin:0 0 8px!important}
+.entry p{color:var(--kr-ink-2)!important;font-size:13.5px!important}
+.big{font-size:30px!important}
+.kpi{font-size:24px!important}
+
+/* 状态：不用彩色药丸，改为「圆点 + 彩色小字」，长文案也不会撑成胶囊 */
+.tag,.pill,.t-ok,.t-warn,.t-bad,.t-blue{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+  font-size:12.5px!important;font-weight:500!important;line-height:1.5;color:var(--kr-ink-2)!important;
+  vertical-align:baseline;word-break:keep-all;
+}
+.tag::before,.pill::before,.t-ok::before,.t-warn::before,.t-bad::before,.t-blue::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85;flex:none;
+}
+.tag.ok,.t-ok,.ok.tag{color:var(--kr-ok)!important;background:rgba(26,127,69,.07)!important;border-color:rgba(26,127,69,.20)!important}
+.tag.warn,.t-warn,.warn.tag{color:var(--kr-warn)!important;background:rgba(168,98,0,.08)!important;border-color:rgba(168,98,0,.22)!important}
+.tag.bad,.t-bad,.bad.tag{color:var(--kr-bad)!important;background:rgba(200,16,46,.07)!important;border-color:rgba(200,16,46,.20)!important}
+
+/* 键值行 */
+.kv,.k{font-size:13.5px!important;color:var(--kr-ink-2)!important}
+.kv b,.k .v{color:var(--kr-ink)!important;font-weight:600!important}
+.k{background:var(--kr-surface-2)!important;border:1px solid var(--kr-line)!important;border-radius:12px!important;padding:14px 16px!important}
+.k .t{font-size:11.5px!important;letter-spacing:.02em;text-transform:none;color:var(--kr-ink-3)!important}
+.k .v{font-size:17px!important;margin-top:6px;font-variant-numeric:tabular-nums}
+
+/* 表格：只有横线，表头小而淡，行高更大 */
+table{font-size:13.5px!important}
+th,td{border-bottom:1px solid var(--kr-line)!important;border-top:0!important;border-left:0!important;border-right:0!important;
+  padding:11px 12px!important;vertical-align:middle}
+th{font-size:11.5px!important;font-weight:500!important;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--kr-ink-3)!important;background:transparent!important}
+tbody tr:hover td,tr:hover td{background:var(--kr-surface-2)!important}
+tr.sel td{background:var(--kr-accent-weak)!important}
+.tablewrap{overflow:auto;border-radius:12px}
+.empty{color:var(--kr-ink-3)!important;font-size:13.5px}
+
+/* 按钮：药丸形，主按钮单色，次按钮灰底 */
+.btn,button{
+  border:0!important;border-radius:980px!important;padding:8px 16px!important;
+  font:600 13px/1.35 -apple-system,"PingFang SC",sans-serif!important;letter-spacing:-.005em;
+  cursor:pointer;transition:transform .16s ease,background .16s ease,opacity .16s ease;
+  background:var(--kr-surface-2)!important;color:var(--kr-ink)!important;
+}
+.btn.primary,button.primary{background:var(--kr-accent)!important;color:#fff!important}
+button.bad,.btn.bad{background:rgba(200,16,46,.08)!important;color:var(--kr-bad)!important}
+button.ghost,.btn.ghost{background:transparent!important;border:1px solid var(--kr-line-strong)!important;color:var(--kr-ink)!important}
+.btn:hover,button:hover{transform:translateY(-1px)}
+.btn:active,button:active{transform:none;opacity:.86}
+.btn:disabled,button:disabled{opacity:.45;cursor:default;transform:none}
+
+input,select,textarea{
+  border:1px solid var(--kr-line-strong)!important;border-radius:10px!important;
+  padding:8px 10px!important;font:inherit!important;background:var(--kr-surface)!important;color:var(--kr-ink)!important;
+}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(--kr-accent)!important;box-shadow:0 0 0 3px var(--kr-accent-weak)}
+
+/* 提示带 */
+.banner{background:#fff8ec!important;border:1px solid rgba(168,98,0,.20)!important;border-radius:12px!important}
+.banner strong{color:var(--kr-warn)!important}
+.note,.muted,.small,.tiny,.sub,.hint{color:var(--kr-ink-2)!important;font-size:12.5px!important}
+.msg{font-size:13px}
+
+/* 成本参数表：控件收窄，避免把「保存」挤出卡片 */
+#ptab{table-layout:auto!important;width:100%!important;min-width:0!important}
+#ptab th:nth-child(1){width:30%!important}
+#ptab th:nth-child(6){width:380px!important}
+#ptab select{width:88px!important}
+#ptab input{width:96px!important;min-width:0!important}
+#ptab button,#ptab .btn{padding:7px 10px!important}
+
+/* 旧深色页残留硬编码色收敛 */
+.kv div{background:var(--kr-surface-2)!important;border:1px solid var(--kr-line)!important;color:var(--kr-ink)!important;border-radius:12px!important;padding:12px 14px!important}
+.explain,.log,.box{background:var(--kr-surface-2)!important;border:1px solid var(--kr-line)!important;color:var(--kr-ink)!important;border-radius:12px!important}
+.msg.ok{background:rgba(26,127,69,.06)!important;border:1px solid rgba(26,127,69,.20)!important;color:var(--kr-ok)!important;border-radius:12px}
+.msg.err{background:rgba(200,16,46,.06)!important;border:1px solid rgba(200,16,46,.20)!important;color:var(--kr-bad)!important;border-radius:12px}
+tbody tr.sel,.tr.sel{background:var(--kr-accent-weak)!important}
+.pf label,.k,.evitem{background:var(--kr-surface-2)!important;border:1px solid var(--kr-line)!important;border-radius:12px!important}
+th{white-space:nowrap}
+th{white-space:nowrap}
+td{white-space:nowrap;word-break:keep-all}
+td:first-child,td:last-child{white-space:normal;word-break:normal;max-width:300px}
+table{width:100%!important;table-layout:auto!important}
+.tablewrap table{width:max-content!important;min-width:100%!important}
+td{padding:11px 10px!important}
+.btn,button{white-space:nowrap}
+table input,table select{min-width:84px}
+
+.env{background:var(--kr-surface-2)!important;color:var(--kr-ink-2)!important;border:1px solid var(--kr-line)!important}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace!important;font-size:12.5px!important;color:var(--kr-ink-2)!important}
+
+@media (prefers-reduced-motion:reduce){.btn,button{transition:none}}
+@media (max-width:720px){
+  .wrap,main{padding:20px 14px 56px!important}
+  h1{font-size:19px!important}
+  .num{font-size:28px!important}
+}
+
+/* v2: 长状态串允许断行，避免把表格挤出卡片 */
+.brk{white-space:normal!important;word-break:break-all!important;max-width:160px}

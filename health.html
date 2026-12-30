@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="static_api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设置与数据健康 · KR-DEWU</title>
+<script src="common.js"></script>
+<script src="r29_auth.js"></script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ec;--ink:#1b1f24;--muted:#7a828c;--accent:#2f6bff;--bad:#d8332a;--ok:#1f9d55;--warn:#c47f00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.brand{font-size:20px;font-weight:700}.brand small{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;background:#fafbfc}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.tag.bad{color:var(--bad);border-color:#f3c9c5;background:#fdf2f1}
+.tag.ok{color:var(--ok);border-color:#c6e7d4;background:#f0faf4}
+.tag.warn{color:var(--warn);border-color:#f0dfae;background:#fdf7e7}
+.tag.miss{color:#6b4bb5;border-color:#d8cdef;background:#f5f1fd}
+</style><link rel="stylesheet" href="ui.css"></head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">设置与数据健康 <small>运维明细 · 不是业务结论，业务看工作台</small></div>
+    <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
+  </div>
+
+  <div class="card">
+    <h2>环境与数据隔离</h2>
+    <div class="sub">数据来源：GET /api/health（服务端实时计算） · <span id="genAt">—</span></div>
+    <div id="iso">读取中…</div>
+  </div>
+
+  <div class="card">
+    <h2>四层状态（每层单独判定，过期就是过期）</h2>
+    <div class="sub">口径：国内货源 data_state / KREAM 行情 age_h 与 2h 准入 / 待核验证据等级 / 决策快照是否 ACTIVE。数据来源同上接口。</div>
+    <table id="layers"><thead><tr><th>层</th><th>状态</th><th>数字</th><th>说明</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>货源渠道与采集适配器</h2>
+    <div class="sub">"未接入"= 无可用采集链路，页面只登记状态，不做真实采集。数据来源：GET /api/adapters。</div>
+    <table id="adapters"><thead><tr><th>渠道</th><th>状态</th><th>最近成功</th><th>失败码</th><th>原因（实测）</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>原图证据库对账</h2>
+    <div class="sub">数据来源：GET /api/evidence_stats（数据库记录 ↔ 磁盘文件双向对账）。</div>
+    <div id="evstats">读取中…</div>
+  </div>
+
+  <div class="card">
+    <h2>六项成本参数（决策计算前提）</h2>
+    <div class="sub">这 6 项只能由经营者手填（系统不代填、不拿 0 顶替）。填好后点「保存」即写入并参与决策；缺项时决策只出 P4（不可判定）。</div>
+    <table id="params"><thead><tr><th>参数</th><th>单位</th><th>值（可手填）</th><th>状态</th><th>操作</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>系统提示（alerts）</h2>
+    <div class="sub">服务端返回的原始提醒，不改写。</div>
+    <div id="alerts">读取中…</div>
+  </div>
+</div>
+
+<script>
+/* 安全约束：本页所有渲染只用 DOM API（createElement / textContent / appendChild），
+   不使用 innerHTML / outerHTML / insertAdjacentHTML / document.write。服务端字符串只进 textContent。 */
+function tagClass(s){ if(s==='ok') return 'tag ok'; if(s==='bad') return 'tag bad'; if(s==='warn') return 'tag warn'; if(s==='missing') return 'tag miss'; return 'tag'; }
+function tagEl(s,label){
+  const el=document.createElement('span'); el.className=tagClass(s);
+  el.textContent=label!==undefined?label:({ok:'正常',warn:'需处理',bad:'阻断',missing:'数据缺失'}[s]||s); return el;
+}
+function hintNum(k){var m={domestic_logistics_cny:'35',export_customs_cny:'120',international_logistics_cny:'150',t_settle_days:'7',t_sell_days_manual:'45',target_roi:'0.30'};return m[k]||'数字';}
+function div(cls,text){
+  const el=document.createElement('div'); if(cls) el.className=cls;
+  if(text!==undefined&&text!==null) el.textContent=String(text); return el;
+}
+function mono(text){ const el=div('mono',text); return el; }
+function clear(node){ while(node.firstChild) node.removeChild(node.firstChild); }
+function fail(node,what,status,msg){
+  clear(node);
+  const wrap=div(null);
+  const t=tagEl('bad','读取失败');
+  wrap.appendChild(t);
+  const d=div('mono',(status?('HTTP '+status+' · '):'')+(what?what+'：':'')+(msg||'未知错误'));
+  wrap.appendChild(d);
+  node.appendChild(wrap);
+}
+function isNum(v){ return typeof v==='number' && isFinite(v); }
+/* 计数字段必须是非负整数；负数/小数/字符串一律视为数据异常 */
+function isCount(v){ return typeof v==='number' && isFinite(v) && v>=0 && Math.floor(v)===v; }
+function has(o,k){ return o && Object.prototype.hasOwnProperty.call(o,k); }
+/* 字段缺失时的统一表达：状态=缺数据，绝不当成正常 */
+function missNote(list){ return '缺字段：'+list.join('、')+'（接口未返回，不判定为正常）'; }
+function cell(content){
+  const td=document.createElement('td');
+  if(content instanceof Node) td.appendChild(content); else td.textContent=content==null?'':String(content);
+  return td;
+}
+function row(cells){
+  const tr=document.createElement('tr');
+  cells.forEach(c=>tr.appendChild(cell(c)));
+  return tr;
+}
+function emptyRow(tbody,cols,text){
+  const tr=document.createElement('tr'); const td=document.createElement('td');
+  td.colSpan=cols; td.className='sub'; td.textContent=text; tr.appendChild(td); tbody.appendChild(tr);
+}
+async function getJSON(url){
+  const res=await fetch(url,{headers:{Accept:'application/json'}});
+  let body=null, texErr=null;
+  try{ body=await res.json(); }catch(e){ texErr=e.message; }
+  if(!res.ok) { const err=new Error('HTTP '+res.status+(texErr?(' · '+texErr):'')); err.status=res.status; throw err; }
+  if(body===null) { const err=new Error('响应不是 JSON'+(texErr?(' · '+texErr):'')); err.status=res.status; throw err; }
+  return body;
+}
+async function load(){
+  /* 1) /api/health */
+  const iso=document.getElementById('iso'), alerts=document.getElementById('alerts'),
+        layersBody=document.querySelector('#layers tbody');
+  let h=null;
+  try{
+    h=await getJSON('api/health');
+  }catch(err){
+    fail(iso,'api/health',err.status,err.message);
+    fail(alerts,'api/health',err.status,err.message);
+    emptyRow(layersBody,4,'接口失败，本层不判定（不显示“正常”）');
+    document.getElementById('genAt').textContent='读取失败';
+    if(err.status===401){
+      const tip=div('sub','401 = 未授权：本页需要带 ?token= 的只读令牌，或用已登录会话访问；未授权时不展示任何状态。');
+      iso.appendChild(tip);
+    }else{
+      iso.appendChild(div('sub','本页为只读发布快照（静态站）：实时健康状态与手填写入需在本机生产台 8770 查看/操作，静态页只展示已发布的行情、商品与同款数据。'));
+    }
+    return;
+  }
+  document.getElementById('genAt').textContent='生成时间 '+(h.generated_at||'—');
+  clear(iso);
+  const i=h.isolation||{};
+  const isoBox=div('mono');
+  const L=[
+    ['库',i.db],['输出',i.out],['缓存',i.cache+(i.queue?(' | 队列：'+i.queue):'')],
+    ['测试环境',i.test_env?'是（写库带 test_run_id 隔离）':'否'],
+    ['允许模拟数据',i.simulated_allowed?'是':'否']
+  ];
+  L.forEach(function(kv,idx){
+    if(idx>0) isoBox.appendChild(document.createElement('br'));
+    isoBox.appendChild(document.createTextNode(kv[0]+'：'+(kv[1]==null?'—':String(kv[1]))));
+  });
+  if(!i.db) isoBox.appendChild(div('tag warn','字段缺失：isolation 未返回，无法判断数据落盘位置'));
+  iso.appendChild(isoBox);
+
+  const d=h.domestic||{}, k=h.kream||{}, r=h.review||{}, m=h.match||{}, dec=h.decision||{};
+  clear(layersBody);
+
+  /* 每层先做"字段齐不齐"判定：缺字段=数据缺失，绝不当成正常。
+     只有字段齐全且值合法，才允许出现 ok/warn/bad 三种业务判定。 */
+  var rows=[];
+
+  // 1) 国内货源
+  (function(){
+    var need=[], platTxt=null;
+    if(!isCount(d.total)) need.push('domestic.total(需非负整数)');
+    if(d.by_platform!==undefined){
+      if(d.by_platform===null || typeof d.by_platform!=='object'){
+        need.push('domestic.by_platform(类型异常)');
+      }else{
+        var keys=Object.keys(d.by_platform), bad=[];
+        var txt=keys.map(function(p){
+          var it=d.by_platform[p];
+          if(!it||typeof it!=='object'){ bad.push(p); return p+'（明细异常）'; }
+          var lab=(typeof it.label==='string'&&it.label)?it.label:p;
+          var cnt=isCount(it.count)?it.count:'?';
+          if(!isCount(it.count)) bad.push(p+'.count(需非负整数)');
+          return lab+' '+cnt;
+        }).join(' · ');
+        platTxt=txt;
+        if(bad.length) need.push('by_platform 明细('+bad.join(',')+')');
+      }
+    }else{ need.push('domestic.by_platform'); }
+    if(need.length){
+      rows.push(['国内货源','missing',(isCount(d.total)?d.total+' 条':'—'),missNote(need)]);
+    }else{
+      rows.push(['国内货源', d.total>0?'ok':'warn', d.total+' 条', platTxt?('按平台：'+platTxt):'无平台明细']);
+    }
+  })();
+
+  // 2) KREAM 行情
+  (function(){
+    var KS={'FRESH':'ok','SOFT_STALE':'warn','STALE':'bad','SOURCE_BLOCKED':'bad','MISSING':'bad'};
+    var need=[];
+    if(!has(k,'state')) need.push('kream.state');
+    if(!isCount(k.count)) need.push('kream.count(需非负整数)');
+    if(!isNum(k.age_h) || k.age_h<0) need.push('kream.age_h(需非负数值，当前 '+String(k.age_h)+')');
+    var known=has(KS,k.state);
+    if(has(k,'state') && !known) need.push('kream.state(未知值 '+String(k.state)+')');
+    if(need.length){
+      rows.push(['KREAM 行情','missing',(isCount(k.count)?k.count+' 条':'—')+' / 最新 '+String(k.latest_collected_at||'—').slice(11,19), missNote(need)]);
+    }else{
+      rows.push(['KREAM 行情', KS[k.state], k.count+' 条 / 最新 '+String(k.latest_collected_at||'—').slice(11,19),
+        (k.state_text||'')+'（判定 '+k.state+'，age_h '+(isNum(k.age_h)?k.age_h:'—')+'）']);
+    }
+  })();
+
+  // 3) 待核验
+  (function(){
+    var need=[];
+    ['sources_pending','evidence_missing','sources_verified','sources_rejected'].forEach(function(kk){
+      if(!isCount(r[kk])) need.push('review.'+kk+'(需非负整数)');
+    });
+    if(need.length){
+      rows.push(['待核验','missing','—',missNote(need)]);
+    }else{
+      rows.push(['待核验', r.sources_pending>0?'warn':'ok',
+        '待补证 '+r.evidence_missing+' / 已核验 '+r.sources_verified+' / 已驳回 '+r.sources_rejected,
+        '证据等级：'+(Object.keys(r.by_evidence||{}).length?JSON.stringify(r.by_evidence):'无')]);
+    }
+  })();
+
+  // 4) 同款绑定
+  (function(){
+    var need=[];
+    ['bound','unbound'].forEach(function(kk){ if(!isCount(m[kk])) need.push('match.'+kk+'(需非负整数)'); });
+    if(need.length){
+      rows.push(['同款绑定','missing','—',missNote(need)]);
+    }else{
+      rows.push(['同款绑定', m.bound>0?'ok':'warn', '已绑 '+m.bound+' / 未绑 '+m.unbound, '未绑定不能进采购确定性计算']);
+    }
+  })();
+
+  // 5) 决策快照
+  (function(){
+    var need=[], cs=dec.counts;
+    if(!(cs && typeof cs==='object')){ need.push('decision.counts'); }
+    else{
+      ['P1','P2','P3','P4'].forEach(function(g){ if(!isCount(cs[g])) need.push('decision.counts.'+g+'(需非负整数)'); });
+    }
+    if(typeof dec.last_run!=='string' || !dec.last_run) need.push('decision.last_run');
+    if(need.length){
+      rows.push(['决策快照','missing',(typeof dec.last_run==='string'&&dec.last_run?dec.last_run:'—'),missNote(need)]);
+    }else{
+      rows.push(['决策快照', cs.P4>0?'warn':'ok', '最近 '+dec.last_run,
+        'P1/P2/P3/P4 = '+JSON.stringify(cs)+'（P4=不可判定）']);
+    }
+  })();
+
+  rows.forEach(function(x){ layersBody.appendChild(row([x[0], tagEl(x[1]), x[2], x[3]])); });
+
+  /* alerts */
+  clear(alerts);
+  if((h.alerts||[]).length){
+    (h.alerts||[]).forEach(function(a){ const p=div(null,'• '+String(a)); p.style.marginBottom='6px'; alerts.appendChild(p); });
+  }else{
+    alerts.appendChild(div('sub','服务端未返回 alerts（空不等于是正常，只表示没有提示）'));
+  }
+
+  /* 2) adapters */
+  const adBody=document.querySelector('#adapters tbody');
+  try{
+    const a=await getJSON('api/adapters');
+    clear(adBody);
+    const list=Array.isArray(a.platforms)?a.platforms:null;
+    if(list===null){
+      emptyRow(adBody,5,'数据格式异常：platforms 不是数组（不做任何状态判断）');
+    }else if(!list.length){
+      emptyRow(adBody,5,'接口返回空列表：无适配器登记（空≠正常）');
+    }else list.forEach(function(p){
+      if(!p || typeof p!=='object'){
+        const t=document.createElement('tr'); t.appendChild(cell('（适配器条目非对象，已跳过）'));
+        adBody.appendChild(t); return;
+      }
+      const nameTd=document.createElement('td');
+      nameTd.appendChild(document.createTextNode(String(p.name||'—')));
+      nameTd.appendChild(div('mono',String(p.kind||'—')));
+      adBody.appendChild(document.createElement('tr')).appendChild(nameTd);
+      const tr=adBody.lastChild;
+      tr.appendChild(cell(tagEl(p.state==='CONNECTED'?'ok':'bad',String(p.state||'—'))));
+      tr.appendChild(cell(String(p.last_success_at||'—')));
+      const fc=div('mono',String(p.fail_code||'—')); tr.appendChild(cell(fc));
+      tr.appendChild(cell(String(p.fail_reason||'')));
+    });
+  }catch(err){
+    clear(adBody); emptyRow(adBody,5,'读取失败'+(err.status?(' HTTP '+err.status):'')+'：'+(err.message||''));
+  }
+
+  /* 3) evidence_stats */
+  const ev=document.getElementById('evstats');
+  try{
+    const e=await getJSON('api/evidence_stats');
+    clear(ev);
+    const need=[];
+    ['db_rows','disk_files','normal'].forEach(function(kk){ if(!isCount(e[kk])) need.push('evidence_stats.'+kk+'(需非负整数)'); });
+    if(!Array.isArray(e.missing)) need.push('evidence_stats.missing(非数组)');
+    if(!Array.isArray(e.orphan)) need.push('evidence_stats.orphan(非数组)');
+    if(typeof e.consistent!=='boolean') need.push('evidence_stats.consistent(非布尔，'+typeof e.consistent+')');
+    if(need.length){
+      ev.appendChild(tagEl('missing','数据缺失'));
+      ev.appendChild(div('mono',missNote(need)));
+    }else{
+      const box=div('mono');
+      box.appendChild(document.createTextNode('库记录 '+e.db_rows+' · 磁盘文件 '+e.disk_files+' · 正常 '+e.normal
+        +' · 缺失 '+e.missing.length+' · 孤儿 '+e.orphan.length+' · 一致 '));
+      box.appendChild(tagEl(e.consistent?'ok':'bad',e.consistent?'是':'否'));
+      ev.appendChild(box);
+      if(!(e.db_rows>0)) ev.appendChild(div('tag warn','库内无证据记录：对账一致≠有证据，需先采集原图'));
+    }
+  }catch(err){
+    fail(ev,'api/evidence_stats',err.status,err.message);
+  }
+
+  /* 4) params */
+  const pb=document.querySelector('#params tbody');
+  try{
+    const pr=await getJSON('api/params');
+    clear(pb);
+    const allArr=Array.isArray(pr.entries)?pr.entries:null;
+    var skipped=0;
+    const list=allArr?allArr.filter(function(x){
+      if(!x || typeof x!=='object'){ skipped++; return false; }
+      return !!x.user_param;
+    }):null;
+    if(allArr===null){ emptyRow(pb,5,'数据格式异常：entries 不是数组，不做任何状态判断'); }
+    else if(!list.length){ emptyRow(pb,5,'接口返回空列表或无有效用户参数（空≠正常）'); }
+    if(list) list.forEach(function(x){
+      /* 只接受接口定义的三种状态；未知状态一律按"数据缺失"呈现，不得显示为正常 */
+      const KNOWN={'missing':['warn','缺失'],'confirmed':['ok','已确认'],'estimated':['warn','暂估']};
+      const m2=Object.prototype.hasOwnProperty.call(KNOWN,String(x.state))?KNOWN[x.state]:null;
+      /* confirmed/estimated 必须同时有可用 value，否则不能显示为「已确认/暂估」 */
+      const hasVal=(typeof x.value==='number' && isFinite(x.value)) || (typeof x.value==='string' && x.value.trim()!=='');
+      const valOk=(x.state==='missing') ? true : hasVal;
+      const stTag=(!m2)?'missing':(valOk?m2[0]:'missing');
+      const stLabel=(!m2)?('未知状态('+String(x.state)+')'):(valOk?String(x.state_label||m2[1]):('状态与值不符('+String(x.state)+' 但无有效值)'));
+      const isMissing=(x.state==='missing')||(!m2)||(!valOk);
+      const kd=document.createElement('td');
+      kd.appendChild(document.createTextNode(String(x.label||'—')));
+      kd.appendChild(div('mono',String(x.key||'—')));
+      pb.appendChild(document.createElement('tr')).appendChild(kd);
+      const tr=pb.lastChild;
+      tr.appendChild(cell(String(x.unit||'—')));
+      /* 值：可手填 */
+      const vd=document.createElement('td');
+      const inp=document.createElement('input');
+      inp.type='text'; inp.className='pin'; inp.dataset.key=String(x.key||'');
+      inp.placeholder=(x.state==='missing')?'未填（例：'+hintNum(x.key)+'）':String(x.value==null?'':x.value);
+      if(!isMissing && x.value!=null) inp.value=String(x.value);
+      vd.appendChild(inp);
+      tr.appendChild(vd);
+      /* 状态：只有 已确认/暂估 两档可手选，缺失由系统判 */
+      const sd=document.createElement('td');
+      const sel=document.createElement('select'); sel.className='pst';
+      [['confirmed','已确认（按我给的数算）'],['estimated','暂估（只出区间）']].forEach(function(o){
+        const op=document.createElement('option'); op.value=o[0]; op.textContent=o[1];
+        if((x.state||'')===o[0]) op.selected=true;
+        sel.appendChild(op);
+      });
+      sd.appendChild(sel);
+      sd.appendChild(div('mono',stLabel));
+      tr.appendChild(sd);
+      /* 操作：保存 */
+      const ad=document.createElement('td');
+      const btn=document.createElement('button');
+      btn.textContent='保存'; btn.className='btn-save';
+      const msg=div('mono','');
+      btn.onclick=async function(){
+        const v=String(inp.value||'').trim();
+        if(!v){ msg.textContent='先填数字'; return; }
+        btn.disabled=true; msg.textContent='保存中…';
+        try{
+          const r=await fetch('api/params_set',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({key:inp.dataset.key,state:sel.value,value:v,source:'董事长手填（设置页）',reviewer:'董事长'})});
+          const j=await r.json();
+          if(j.ok){ msg.textContent='已保存 '+String(j.value!=null?j.value:v); load(); }
+          else{ msg.textContent='失败：'+(j.code||'')+' '+(j.msg||''); }
+        }catch(e){ msg.textContent='本页为只读发布快照或接口不可达：填写请到本机生产台（8770），或让助手代录'; }
+        btn.disabled=false;
+      };
+      ad.appendChild(btn); ad.appendChild(msg);
+      tr.appendChild(ad);
+    });
+    if(skipped>0){
+      const note=document.createElement('tr'); const ntd=document.createElement('td');
+      ntd.colSpan=5; ntd.className='sub'; ntd.textContent='另有 '+skipped+' 条 entries 为 null 或非对象，已跳过，未计入状态判断';
+      note.appendChild(ntd); pb.appendChild(note);
+    }
+  }catch(err){
+    clear(pb); emptyRow(pb,5,'读取失败'+(err.status?(' HTTP '+err.status):'')+'：'+(err.message||''));
+  }
+}
+load();
+</script>
+</body></html>

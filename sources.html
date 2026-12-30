@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="static_api.js"></script>
+<meta charset="utf-8">
+<title>国内货源 · KR-DEWU</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ec;--ink:#1b1f24;--muted:#7a828c;--accent:#2f6bff;--bad:#d8332a;--ok:#1f9d55;--warn:#c47f00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.brand{font-size:20px;font-weight:700}.brand small{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:15px;margin:0 0 10px}
+h3{font-size:13.5px;margin:14px 0 8px}
+.kv{display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.kv b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.tag.bad{color:var(--bad);border-color:#f3c9c5;background:#fdf2f1}
+.tag.ok{color:var(--ok);border-color:#c6e7d4;background:#f0faf4}
+.tag.warn{color:var(--warn);border-color:#f0dfae;background:#fdf7e7}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th,td{white-space:normal!important;word-break:break-word;overflow-wrap:anywhere}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
+td.mono{white-space:nowrap}
+tr:hover td{background:#fafbfc}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:13.5px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{color:var(--muted);font-size:12.5px}
+.box{border:1px solid #f3c9c5;background:#fdf2f1;border-radius:12px;padding:14px;margin-top:14px}
+.box.ok{border-color:#c6e7d4;background:#f0faf4}
+.box.warn{border-color:#f0dfae;background:#fdf7e7}
+textarea,input,select{font:13px/1.5 inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+textarea{width:100%;min-height:120px;font-family:ui-monospace,Menlo,monospace}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pill{padding:2px 8px;border-radius:999px;font-size:11.5px;border:1px solid var(--line);color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{padding:7px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:13px;background:#fff}
+.tab.on{background:#eef3ff;border-color:#c7d8ff;color:#2f6bff}
+.hidden{display:none!important}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer;color:var(--ink)}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.evlay{position:fixed;inset:0;background:rgba(16,20,26,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.evbox{background:#fff;border-radius:14px;max-width:900px;max-height:82vh;overflow:auto;padding:18px 20px;width:92%}
+.evitem{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:10px 0}
+.evitem img{width:180px;height:180px;object-fit:contain;background:#f6f7f9;border:1px solid var(--line);border-radius:8px}
+</style><link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
+</head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">货源入口与数据健康 <small>统一数据契约（R17 M1）：CSV / 人工 / 截图 OCR 同一套字段与校验</small></div>
+    <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
+  </div>
+
+  <div class="card">
+    <h2>数据健康（每一层都分开说，不用一个绿灯糊过去）</h2>
+    <div id="envline" class="kv">加载中…</div>
+    <div id="alerts" class="note" style="margin-top:10px"></div>
+    <h3>国内货源 · 按渠道</h3>
+    <table><thead><tr><th>渠道</th><th>总体健康</th><th>条数</th><th>数据存量状态</th><th>最近入库</th><th>最近采集</th><th>最近成功采集</th><th>采集链路</th><th>失败原因</th></tr></thead>
+      <tbody id="plat"></tbody></table>
+    <h3>行情 / 核验 / 同款 / 决策</h3>
+    <div id="layers" class="grid4"></div>
+  </div>
+
+  <div class="card">
+    <h2>KREAM 数据源恢复验收（R26.4）</h2>
+    <div class="note">按 GPT 要求单列：出口 IP → 出口国家 → KREAM 可达 → 真实商品价格字段 → 采集新鲜度。任一项不过就是 <b>BLOCKED</b>，不生成真实快照、不宣称真实采购链路投产。</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+      <button class="btn" id="rcRun">立即检测（走本机代理）</button>
+      <button class="btn" id="rcRaw">直连对照（不用代理）</button>
+      <span id="rcVerdict" class="kv">尚未检测</span>
+    </div>
+    <table><thead><tr><th>检查项</th><th>结果</th><th>关键数值</th><th>原因</th></tr></thead><tbody id="rcRows"></tbody></table>
+    <div id="rcNext" class="note" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>三个入口，同一契约</h2>
+    <div class="note">字段：平台、来源类型、商品 ID、标题、价格、币种、成色、描述、图片证据、链接、采集时间、导入时间、证据等级、核验状态。导入一律 DISCOVERED，不会自动变成「已核验」。</div>
+    <div class="tabs">
+      <div class="tab on" data-tab="csv">① CSV 上传 / 粘贴</div>
+      <div class="tab" data-tab="manual">② 人工录入</div>
+      <div class="tab" data-tab="ocr">③ 截图 OCR 批次</div>
+      <div class="tab" data-tab="sim">④ 模拟适配器（仅测试环境）</div>
+    </div>
+
+    <div id="tab-csv">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+        <label class="btn">选择 CSV 文件<input type="file" id="file" accept=".csv,text/csv" style="display:none"></label>
+        <span class="note">表头支持中英文别名；也可以直接粘贴到下面</span>
+      </div>
+      <textarea id="csvbox" placeholder="平台,商品ID,标题,价格,成色,链接,采集时间,图片
+闲鱼,XY001,CELINE 单肩包 95新,2600,95新,https://example.com/1,2026-12-26T10:00:00+08:00,/tmp/shot.png"></textarea>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+        <button class="btn primary" id="csvgo">导入</button>
+        <span class="note">错误行会逐条列出原因，不会被静默丢掉</span>
+      </div>
+    </div>
+
+    <div id="tab-manual" class="hidden">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <label>平台<select id="m_platform"><option value="闲鱼">闲鱼</option><option value="得物">得物</option><option value="奢当家">奢当家</option><option value="转转">转转</option></select></label>
+        <label>商品 ID<input id="m_id" placeholder="选填"></label>
+        <label>价格（元）<input id="m_price" placeholder="必填，如 2600"></label>
+        <label>标题<input id="m_title" placeholder="必填"></label>
+        <label>成色<input id="m_condition" placeholder="如 95新"></label>
+        <label>图片证据<input id="m_img" placeholder="截图路径或 URL"></label>
+        <label>链接<input id="m_url" placeholder="商品链接"></label>
+        <label>采集时间<input id="m_time" placeholder="2026-12-26T10:00:00+08:00"></label>
+        <label>描述<input id="m_desc" placeholder="瑕疵等"></label>
+      </div>
+      <div style="margin-top:10px"><button class="btn primary" id="mango">录入</button>
+        <span class="note">缺标题 / 缺价格会被拒，理由直接显示</span></div>
+    </div>
+
+    <div id="tab-ocr" class="hidden">
+      <div class="note">把手机截图 OCR 出来的 CSV 放这里（与采集台同格式），走同一契约并保留原始截图路径作为证据。</div>
+      <textarea id="ocrbox" placeholder="same csv format"></textarea>
+      <div style="margin-top:10px"><button class="btn primary" id="ocrgo">导入 OCR 批次</button></div>
+    </div>
+
+    <div id="tab-sim" class="hidden">
+      <div class="note">模拟适配器只在隔离测试环境可用；产出的每条记录都带 SIMULATED + test_run_id，页面和结果都会标 SIMULATED，不能当真实货源。</div>
+      <div style="margin-top:10px"><button class="btn" id="simgo">生成 3 条模拟货源</button></div>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>导入批次（谁、什么时候、进了多少、错在哪）</h2>
+    <table><thead><tr><th>批次</th><th>入口</th><th>时间</th><th>总行</th><th>入库</th><th>拒绝</th><th>疑似重复</th><th>错误明细</th></tr></thead>
+      <tbody id="batches"></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>货源台账（按契约字段展示）</h2>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+      <select id="fp"><option value="">全部渠道</option><option value="XIANYU">闲鱼</option><option value="DEWU">得物</option><option value="SHEYING">奢当家</option><option value="ZHUANZHUAN">转转</option><option value="SIMULATED">模拟</option></select>
+      <select id="fs"><option value="">全部状态</option><option value="DISCOVERED">待核验</option><option value="REVIEWING">核验中</option><option value="VERIFIED">已核验</option><option value="REJECTED">已拒绝</option></select>
+      <button class="btn" id="reload">刷新</button>
+    </div>
+    <div id="evmsg" class="note" style="margin-bottom:8px"></div>
+    <table><thead><tr><th>货源键</th><th>渠道</th><th>标题</th><th>价格</th><th>成色</th><th>证据等级</th><th>原图证据</th><th>核验</th><th>批次</th><th>采集时间</th></tr></thead>
+      <tbody id="rows"></tbody></table>
+  </div>
+</div>
+<div id="evlayer" class="evlay hidden">
+  <div class="evbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b id="evtitle">原图证据</b><button class="mini" id="evclose">关闭</button></div>
+    <div id="evbody"></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot"}[c]));
+const stateOf=t=>t==='OK'?'ok':(t==='NOT_CONNECTED'||t==='STALE'||t==='NO_DATA'?'bad':'warn');
+const ST={NOT_CONNECTED:'未接入',NO_DATA:'无数据',SOFT_STALE:'数据过期',STALE:'已过期',OK:'正常',READY:'可用',ACCESS_UNAVAILABLE:'未接入'};
+const stName=c=>ST[c]||c;
+const ts=s=>{if(!s||s==='—')return '—';const m=String(s).match(/\d{4}-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);return m?`${m[1]}-${m[2]} ${m[3]}:${m[4]}`:String(s);};
+function TK(){const p=new URLSearchParams(location.search).get('token');
+  if(p){sessionStorage.setItem('kr_token',p);history.replaceState(null,'',location.pathname);}
+  return sessionStorage.getItem('kr_token')||'';}
+async function j(u,o){o=o||{};const t=TK();
+  o.headers=Object.assign(t?{'X-KR-Token':t}:{},o.headers||{});
+  const r=await fetch(u,o);return r.json();}
+
+async function loadHealth(){
+  const h=await j('api/health');
+  $('#envline').innerHTML=`<span>环境：<b>${h.isolation.test_env?'隔离测试环境':'生产环境'}</b> ${h.isolation.test_env?'<span class="tag warn">TEST</span>':''}</span>
+    <span>库：<b class="mono">${esc(h.isolation.db)}</b></span><span>模拟数据：<b>${h.isolation.simulated_allowed?'允许（标 SIMULATED）':'禁止'}</b></span>
+    <span>生成时间：<b>${esc(h.generated_at)}</b></span>`;
+  $('#alerts').innerHTML = h.alerts.length? ('<b>需要处理：</b>'+h.alerts.map(a=>`<span class="tag bad" style="margin-right:6px">${esc(a)}</span>`).join('')) : '<span class="tag ok">各层都有近期数据</span>';
+  $('#plat').innerHTML = Object.values(h.domestic.by_platform).map(p=>`<tr>
+    <td>${esc(p.label)}</td>
+    <td><span class="tag ${stateOf(p.state)}" title="${esc(p.state)}">${esc(stName(p.state))}</span><br><span class="note">${esc(p.state_text)}</span></td>
+    <td>${p.count}</td>
+    <td><span class="tag ${stateOf(p.data_state)}" title="${esc(p.data_state)}">${esc(stName(p.data_state))}</span><br><span class="note">${esc(p.data_state_text)}</span></td>
+    <td class="mono">${esc(ts(p.last_import_at))}</td><td class="mono">${esc(ts(p.last_capture_at))}</td>
+    <td class="mono">${esc(ts(p.last_success_at))}</td>
+    <td class="note">${esc({ACCESS_UNAVAILABLE:'未接入',READY:'可用',LOGIN_REQUIRED:'需登录'}[p.adapter_state]||p.adapter_state)}</td><td class="note">${esc(p.fail_reason||'—')}</td></tr>`).join('');
+  const k=h.kream, r=h.review, m=h.match, d=h.decision;
+  $('#layers').innerHTML=`
+    <div class="card" style="margin:0"><h2 style="font-size:13px">KREAM 行情</h2>
+      <span class="tag ${stateOf(k.state)}" title="${esc(k.state)}">${esc(stName(k.state))}</span>
+      <div class="note" style="margin-top:6px">${esc(k.state_text)}<br>款数 ${k.count}｜最近批次 <span class="mono">${esc(k.latest_collected_at||'—')}</span></div></div>
+    <div class="card" style="margin:0"><h2 style="font-size:13px">核验</h2>
+      <div class="note">待核验 ${r.sources_pending}｜已核验 ${r.sources_verified}｜已拒绝 ${r.sources_rejected}<br>证据等级：${Object.entries(r.by_evidence||{}).map(([k,v])=>k+' '+v).join(' / ')||'—'}<br>${r.evidence_missing?('<span class="tag bad">'+r.evidence_missing+' 条截图缺失，不能核验通过</span>'):'证据齐全'}｜核验状态机跟进 ${r.state_tracked} 条</div></div>
+    <div class="card" style="margin:0"><h2 style="font-size:13px">同款绑定</h2>
+      <div class="note">已绑定 ${m.bound}｜未绑定 ${m.unbound}</div></div>
+    <div class="card" style="margin:0"><h2 style="font-size:13px">决策</h2>
+      <div class="note">最近一次 <span class="mono">${esc(d.last_run||'—')}</span><br>${esc(JSON.stringify(d.counts||{}))}<br>参数齐全：${d.params_ok===null?'未知':(d.params_ok?'是':'否（6 项缺）')}</div></div>`;
+}
+
+function showRes(res){
+  const errs=res.errors||[];
+  const cls=res.ok?'ok':'warn';
+  $('#result').innerHTML=`<div class="box ${cls}">
+    <b>${res.ok?'导入完成':'没有可用行'}</b>｜批次 <span class="mono">${esc(res.batch_id||'—')}</span>｜总 ${res.total||0} 行｜入库 ${res.accepted||0}｜拒绝 ${res.rejected_count||0}｜疑似重复 ${(res.dup_suspected||[]).length}
+    ${errs.length?`<table style="margin-top:10px"><thead><tr><th>行号</th><th>原因码</th><th>说明</th><th>标题</th></tr></thead><tbody>${
+      errs.map(e=>`<tr><td>${e.row_no||'—'}</td><td class="mono">${esc(e.code)}</td><td>${esc(e.detail)}</td><td>${esc(e.title||'')}</td></tr>`).join('')}</tbody></table>`:''}
+    ${(res.dup_suspected||[]).length?`<div class="note" style="margin-top:8px">疑似重复（已入库但标 dup_suspected，需人工核验确认）：${res.dup_suspected.map(d=>esc(d.detail)).join('；')}</div>`:''}
+    ${res.accepted_sample&&res.accepted_sample.length?`<div class="note" style="margin-top:8px">入库示例：${res.accepted_sample.map(a=>esc(a.record_key)+' '+esc(a.title)+' '+a.price+'元 '+a.evidence_grade).join('；')}</div>`:''}
+  </div>`;
+  loadAll();
+}
+
+async function loadBatches(){
+  const b=await j('api/source_batches');
+  $('#batches').innerHTML=b.items.map(x=>`<tr>
+    <td class="mono">${esc(x.batch_id)}</td><td>${esc(x.entry)}</td><td class="mono">${esc(x.imported_at)}</td>
+    <td>${x.total_rows}</td><td>${x.accepted}</td><td>${x.rejected}</td><td>${x.dup_suspected||0}</td>
+    <td class="note">${x.errors.length?x.errors.map(e=>`${e.row_no}:${e.code}`).join('；'):'—'}</td></tr>`).join('') || '<tr><td colspan="8" class="note">还没有导入批次</td></tr>';
+}
+
+async function loadRows(){
+  const q=new URLSearchParams(); if($('#fp').value)q.set('platform',$('#fp').value); if($('#fs').value)q.set('status',$('#fs').value);
+  const s=await j('api/sources?'+q.toString());
+  $('#rows').innerHTML=s.items.map(r=>`<tr>
+    <td class="mono">${esc(r.record_key)}</td><td>${esc(r.source_platform)}</td><td>${esc(r.title).slice(0,52)}</td>
+    <td>¥${r.price}</td><td>${esc(r.condition||'—')}</td>
+    <td class="mono">${esc(r.evidence_grade)}${r.quality_flags.includes('dup_suspected')?' <span class="tag warn">疑似重复</span>':''}${r.test_run_id?' <span class="tag bad">SIMULATED</span>':''}</td>
+    <td class="evcell" data-key="${esc(r.record_key)}"><span class="note">读取中…</span></td>
+    <td>${esc(r.verification_status)}</td><td class="mono">${esc(r.source_batch_id||'—')}</td><td class="mono">${esc(r.captured_at||'—')}</td></tr>`).join('') || '<tr><td colspan="10" class="note">这一层还没有货源</td></tr>';
+}
+
+async function fillEvidence(){
+  let c={},stats=null;
+  try{stats=await j('api/evidence_stats');c=(stats&&stats.counts)||{};}catch(e){}
+  const missing=stats&&stats.code==='EVIDENCE_TABLE_MISSING';
+  document.querySelectorAll('.evcell').forEach(td=>{
+    const k=td.dataset.key, n=c[k]||0;
+    if(missing){td.innerHTML='<span class="tag bad">证据表未部署</span>';return;}
+    td.innerHTML=(n?`<span class="tag ok">已存 ${n} 张</span>`:`<span class="tag warn">未上传</span>`)+
+      ` <button class="mini" data-act="up" data-key="${esc(k)}">上传原图</button>`+
+      (n?` <button class="mini" data-act="view" data-key="${esc(k)}">查看</button>`:'');
+  });
+}
+const EV_INPUT=document.createElement('input');
+EV_INPUT.type='file';EV_INPUT.accept='image/png,image/jpeg,image/webp';EV_INPUT.multiple=true;EV_INPUT.style.display='none';
+document.body.appendChild(EV_INPUT);
+let evKey=null;
+function evMsg(txt,cls){document.querySelector('#evmsg').innerHTML=`<span class="${cls||''}">${txt}</span>`;}
+EV_INPUT.onchange=async()=>{
+  const files=[...EV_INPUT.files];if(!files.length||!evKey)return;
+  let done=0,fail=[];
+  for(const f of files){
+    if(f.size>12*1024*1024){fail.push(`${f.name}：超过 12MB`);continue;}
+    const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(f);});
+    const r=await j('api/evidence_upload',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({record_key:evKey,b64,orig_name:f.name,source:'PC_UPLOAD',reviewer:'老板'})});
+    if(r.ok){done++;}else{fail.push(`${f.name}：${r.code||''} ${r.msg||''}`);}
+  }
+  evMsg(`上传完成：成功 ${done} 张${fail.length?'，失败 '+fail.length+' 张（'+fail.join('；')+'）':''}`, fail.length?'bad':'ok');
+  await fillEvidence();
+  EV_INPUT.value='';
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  if(b.dataset.act==='up'){evKey=b.dataset.key;EV_INPUT.value='';EV_INPUT.click();}
+  if(b.dataset.act==='view'){openEv(b.dataset.key);}
+});
+async function openEv(k){
+  const d=await j('api/evidence_list?key='+encodeURIComponent(k));
+  const box=document.querySelector('#evlayer');box.classList.remove('hidden');
+  document.querySelector('#evtitle').textContent=`原图证据 · ${k}（${d.count||0} 张）`;
+  document.querySelector('#evbody').innerHTML='<div class="note">读取中…</div>';
+  const items=d.items||[];
+  if(!items.length){document.querySelector('#evbody').innerHTML='<div class="note">这条货源还没有原图证据。</div>';return;}
+  document.querySelector('#evbody').innerHTML=items.map((it,i)=>`<div class="evitem">
+    <img id="evimg${i}" alt="证据${i+1}">
+    <div class="note">SHA256 <span class="mono">${esc(it.sha256).slice(0,16)}…</span><br>
+      来源 ${esc(it.source)}｜操作人 ${esc(it.uploaded_by)}<br>上传时间 <span class="mono">${esc(it.uploaded_at)}</span><br>
+      ${it.file_missing?'<span class="tag bad">文件缺失（登记有但磁盘没有）</span>':(it.sha256_match?'<span class="tag ok">SHA 复算一致</span>':'<span class="tag bad">SHA 不一致</span>')}</div>
+  </div>`).join('');
+  for(let i=0;i<items.length;i++){
+    const resp=await fetch('api/evidence_file?key='+encodeURIComponent(k)+'&sha='+items[i].sha256,{headers:(()=>{const t=TK();return t?{'X-KR-Token':t}:{};})()});
+    if(resp.ok){const blob=await resp.blob();document.querySelector('#evimg'+i).src=URL.createObjectURL(blob);}
+  }
+}
+document.querySelector('#evclose').onclick=()=>document.querySelector('#evlayer').classList.add('hidden');
+
+function loadAll(){loadHealth();loadBatches();loadRows().then(fillEvidence);}
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  ['csv','manual','ocr','sim'].forEach(k=>$('#tab-'+k).classList.toggle('hidden',k!==t.dataset.tab));
+});
+$('#file').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  $('#csvbox').value=await f.text(); $('#csvbox').dataset.name=f.name;
+};
+$('#csvgo').onclick=async()=>{
+  const r=await j('api/source_import_csv',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({csv_text:$('#csvbox').value,entry:'CSV_UPLOAD',name:$('#csvbox').dataset.name||'paste.csv'})});
+  showRes(r);
+};
+$('#ocrgo').onclick=async()=>{
+  const r=await j('api/source_import_csv',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({csv_text:$('#ocrbox').value,entry:'OCR_BATCH',name:'ocr.csv'})});
+  showRes(r);
+};
+$('#mango').onclick=async()=>{
+  const f={platform:$('#m_platform').value,product_id:$('#m_id').value,title:$('#m_title').value,
+    price:$('#m_price').value,condition:$('#m_condition').value,image_evidence:$('#m_img').value,
+    source_url:$('#m_url').value,captured_at:$('#m_time').value,description:$('#m_desc').value};
+  const r=await j('api/source_manual',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f})});
+  if(r.ok){$('#result').innerHTML=`<div class="box ok"><b>已录入</b>｜${esc(r.record_key)}｜${esc(r.msg)}</div>`;loadAll();}
+  else {$('#result').innerHTML=`<div class="box"><b>录入被拒：${esc(r.code)}</b><div class="note">${esc(r.msg)}</div></div>`;}
+};
+$('#simgo').onclick=async()=>{
+  const r=await j('api/source_simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:3})});
+  if(r.ok===false&&r.code==='SIMULATED_NOT_ALLOWED'){$('#result').innerHTML=`<div class="box"><b>生产环境不允许</b><div class="note">${esc(r.msg)}</div></div>`;return;}
+  $('#result').innerHTML=`<div class="box warn"><b>已生成模拟样本（SIMULATED / ${esc(r.test_run_id)}）</b><div class="note">仅用于内部测试流程，不代表任何真实平台数据</div></div>`;loadAll();
+};
+
+async function loadRecovery(){
+  const r=await j('api/recovery_check');
+  if(!r||r.empty){$('#rcVerdict').textContent='尚未检测';$('#rcRows').innerHTML='';return;}
+  renderRecovery(r);
+}
+function renderRecovery(r){
+  const ok=r.verdict==='PASS';
+  $('#rcVerdict').innerHTML=`<b style="color:${ok?'#3ddc97':'#ff6b6b'}">${esc(r.verdict)}</b> ｜ ${esc(r.generated_at||'')} ｜ 出口：${esc(r.proxy||'')}`;
+  const rows=(r.checks||[]).map(c=>{
+    const key=Object.entries(c).filter(([k,v])=>!['item','ok','reason','evidence'].includes(k)&&(typeof v!=='object')).slice(0,4)
+      .map(([k,v])=>`${esc(k)}=${esc(v)}`).join('，');
+    return `<tr><td>${esc(c.item)}</td><td style="color:${c.ok?'#3ddc97':'#ff6b6b'}">${c.ok?'通过':'不通过'}</td><td class="note">${key}</td><td class="note">${esc(c.reason||'')}</td></tr>`;
+  }).join('');
+  $('#rcRows').innerHTML=rows;
+  $('#rcNext').innerHTML=esc(r.next_step||'');
+}
+async function runRecovery(noProxy){
+  $('#rcVerdict').textContent='检测中…（最多约 1 分钟）';
+  const r=await j('api/recovery_check',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({no_proxy:!!noProxy,tag:'ui'})});
+  if(r&&r.verdict){renderRecovery(r);}else{$('#rcVerdict').textContent='检测失败：'+(r&&r.error||'未知');}
+}
+$('#rcRun').onclick=()=>runRecovery(false);
+$('#rcRaw').onclick=()=>runRecovery(true);
+$('#reload').onclick=loadAll; $('#fp').onchange=loadRows; $('#fs').onchange=loadRows;
+loadAll();loadRecovery();
+</script></body></html>

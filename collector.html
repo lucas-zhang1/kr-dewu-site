@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<script src="static_api.js"></script>
+<meta charset="utf-8">
+<title>货源采集台 · KR-DEWU</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ec;--ink:#1b1f24;--muted:#7a828c;--accent:#2f6bff;--bad:#d8332a;--ok:#1f9d55;--warn:#c47f00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{font-size:20px;margin:0}.top a{color:var(--accent);text-decoration:none;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.step{width:22px;height:22px;border-radius:50%;background:#eef2ff;color:var(--accent);font-size:13px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.k{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:12px}
+.k .t{color:var(--muted);font-size:12px}.k .v{font-size:16px;font-weight:600;margin-top:4px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.selbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.selbar select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px}
+.pf{display:flex;gap:10px;flex-wrap:wrap}
+.pf label{border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;background:#fafbfc;min-width:190px}
+.pf input{margin-right:8px}
+.pf small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.bar{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+input[type=text],input[type=number]{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;width:170px}
+button{border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hint{background:#fdf7e7;border:1px solid #f0dfae;border-radius:10px;padding:10px 12px;color:#7a5a00;font-size:13px;margin-top:12px}
+.err{background:#fdf2f1;border:1px solid #f3c9c5;border-radius:10px;padding:10px 12px;color:#8d211a;font-size:13px;margin-top:12px}
+.log{font:12.5px/1.7 ui-monospace,Menlo,monospace;background:#0f1115;color:#d6dde8;border-radius:10px;padding:12px;max-height:220px;overflow:auto;margin-top:12px;white-space:pre-wrap}
+.num{font-size:30px;font-weight:700}
+</style><link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
+</head><body>
+<div class="wrap">
+  <div class="top"><h1>采集台 <span style="font-size:13px;color:#7a828c;font-weight:400">①KREAM 行情闸门 ②国内货源采集</span></h1><div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div></div>
+
+  <a id="kream"></a>
+  <div class="card" id="kreamCard">
+    <h2><span class="step">1</span>KREAM 实时行情采集（韩国站行情闸门，决定「今日采购准入」）</h2>
+    <div class="grid" id="kstat" style="margin-bottom:6px">读取中…</div>
+    <div class="bar">
+      <button id="kBtn" onclick="kreamNow()">执行 立即采集一次（探测 + 补齐）</button>
+      <button class="ghost" onclick="kreamLoad()">刷新状态</button>
+      <a class="btn2" href="kream.html">去查看 按品牌挑款</a>
+      <span class="t" style="color:var(--muted);font-size:12px">采集口径由后台守护固定：每日最多 3 次、每次探测成功后补 3 款（SKU 池 50 款），这里不选品牌；按品牌看图挑款请进「KREAM 行情」。</span>
+    </div>
+    <div class="selbar" id="ksel" style="margin-top:12px">
+      <span class="t">KREAM 选品采集（可选品牌 / 品类 / 销量前 N / 详情深度）</span>
+      <select id="kb" onchange="kreamSel()"></select>
+      <select id="kc" onchange="kreamSel()"></select>
+      <select id="kr">
+        <option value="">销量排名：不限</option>
+        <option value="10">销量前 10</option><option value="20">销量前 20</option>
+        <option value="30" selected>销量前 30</option><option value="50">销量前 50</option>
+      </select>
+      <select id="kd">
+        <option value="10" selected>前 10 名进详情（Bid/Ask/成交量）</option>
+        <option value="20">前 20 名进详情</option><option value="30">前 30 名进详情</option>
+        <option value="">不补详情（只出榜单卡片）</option>
+      </select>
+      <button id="kcapBtn" onclick="kreamCapture()">执行 按选项采集</button>
+      <button class="ghost" onclick="kreamOpen()">打开 KREAM 页面（9222）</button>
+    </div>
+    <div class="hint" id="kselHint" style="margin-top:6px"></div>
+    <div id="kmsg"></div>
+    <div class="log" id="klog">读取日志…</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>连接安卓手机</h2>
+    <div class="grid" id="phone">检测中…</div>
+    <div id="prep" style="margin-top:14px;background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:12px 14px"></div>
+    <div class="bar"><button class="ghost" onclick="probe()">重新检测手机</button></div>
+    <div id="phoneHint"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">3</span>选择国内平台</h2>
+    <div class="pf" id="pf"></div>
+    <div id="pfNote" class="hint">状态来自实测：不在前台、未装、或没有采集器的平台不会被放行，也不会把失败显示成成功。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">4</span>开始采集国内货源</h2>
+    <div class="bar">
+      关键词 <input type="text" id="kw" value="celine包">
+      屏数 <input type="number" id="screens" value="6" min="1" max="20" style="width:90px">
+      <button id="go" onclick="start()">开始采集</button>
+      <button class="ghost" onclick="location.href='verify.html'">去核验货源</button>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="k"><div class="t">本次新增记录</div><div class="v num" id="rAdded">—</div></div>
+      <div class="k"><div class="t">OCR 识别条数</div><div class="v num" id="rRows">—</div></div>
+      <div class="k"><div class="t">货源池总数</div><div class="v num" id="rTotal">—</div></div>
+      <div class="k"><div class="t">上次采集</div><div class="v" id="rLast" style="font-size:13px">—</div></div>
+    </div>
+    <div id="result"></div>
+    <div class="log" id="log">等待采集…</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">5</span>导入本地 CSV / 截图（手机采不到时的备选）</h2>
+    <div class="hint" style="margin-top:0">CSV 需含 title 与 price_cny 两列（手机采集导出的 CSV 就是这格式）；截图走本机 OCR，识别结果属于低置信来源，仍需人工核验。上传后先预览，确认才入货源池。</div>
+    <div class="bar"><input type="file" id="file" accept=".csv,.png,.jpg,.jpeg"><button class="ghost" onclick="preview()">预览</button><button id="confirmBtn" onclick="confirmImport()" disabled>确认导入</button></div>
+    <div id="impPrev"></div>
+  </div>
+</div>
+<script>
+let PHONE={},PLAT='闲鱼',JOB=null,KJOB=null;
+const kBadge=(st)=>st==='FRESH'?'ok':(st==='STALE'?'warn':'bad');
+async function kreamLoad(){
+  const d=await j('api/kream_collect');
+  const dOk=d.last_success_at?new Date(d.last_success_at):null;
+  const t=dOk?dOk.toLocaleTimeString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'}):'', a=(d.attempt_line||'');
+  document.getElementById('kstat').innerHTML=[
+    chip('当前状态',(d.status||'—')+(d.label?'（'+d.label+'）':''),kBadge(d.status)),
+    chip('最近成功',t||'—',t?'ok':'bad'),
+    chip('最近动作',a||'—',''),
+    chip('今日自动采集',(d.runs_today??0)+' / '+(d.max_runs_per_day??3),((d.runs_today??0)>=(d.max_runs_per_day??3))?'warn':'ok'),
+    chip('覆盖款数 / 批次',(d.products??'—')+' 款'+(d.batch?'｜'+d.batch:''),'')
+  ].join('');
+  document.getElementById('klog').textContent=(d.log_tail||[]).join('\n')||'（暂无日志）';
+}
+const KBRANDS=['','CELINE','LOUIS VUITTON','CHANEL','DIOR','HERMES','GUCCI','PRADA','BOTTEGA VENETA','SAINT LAURENT','NIKE','JORDAN','NEW BALANCE','ADIDAS','SALOMON','ASICS',"ARC'TERYX",'MONCLER','APPLE'];
+const KCATS=['','包袋','鞋履','服饰','腕表','数码','配饰'];
+function kreamSel(){
+  const b=document.getElementById('kb'),c=document.getElementById('kc');
+  if(!b.options.length){
+    b.innerHTML='<option value="">品牌：全部</option>'+KBRANDS.slice(1).map(x=>'<option>'+x+'</option>').join('');
+    b.value='CELINE';
+    c.innerHTML='<option value="">品类：全部</option>'+KCATS.slice(1).map(x=>'<option>'+x+'</option>').join('');
+    c.value='包袋';
+  }
+  const br=b.value,ca=c.value,r=document.getElementById('kr').value,d=document.getElementById('kd').value;
+  document.getElementById('kselHint').innerHTML='本次将采集：品牌 '+(br||'全部')+' · 品类 '+(ca||'全部')+' · '+
+    (r?('销量前 '+r):'不限销量排名')+' · '+(d?('前 '+d+' 名进详情'):'不补详情')+
+    '。走本机 Chrome 已登录的 KREAM 会话，单次跑完即退出，不常驻。';
+}
+async function kreamOpen(){
+  const r=await j('api/open_kream',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  document.getElementById('kmsg').innerHTML=(r.ok?'<div class="hint">':'<div class="err">')+(r.msg||'')+'</div>';
+}
+async function kreamCapture(){
+  const btn=document.getElementById('kcapBtn');btn.disabled=true;KJOB=null;
+  document.getElementById('kmsg').innerHTML='<div class="hint">已提交按选项采集，正在跑（页面会自动刷新结果）。采不到会如实报失败原因，不伪装成功。</div>';
+  const body=JSON.stringify({brand:document.getElementById('kb').value,
+    category:document.getElementById('kc').value,
+    rank_top:document.getElementById('kr').value,
+    detail_limit:document.getElementById('kd').value});
+  const r=await j('api/kream_capture',{method:'POST',headers:{'Content-Type':'application/json'},body:body});
+  if(!r.ok){btn.disabled=false;document.getElementById('kmsg').innerHTML='<div class="err">提交失败：'+(r.msg||r.error||'')+'</div>';return}
+  KJOB=r.job_id;kreamPoll();
+}
+async function kreamNow(){
+  const b=document.getElementById('kBtn');
+  b.disabled=true; KJOB=null;
+  document.getElementById('kmsg').innerHTML='<div class="hint">已提交，正在探测并补齐（最多十几分钟，页面会自动刷新）。失败会如实显示，不会伪装成功。</div>';
+  const r=await j('api/kream_collect_now',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  if(!r.ok){b.disabled=false;return}
+  KJOB=r.job_id; kreamPoll();
+}
+async function kreamPoll(){
+  if(!KJOB)return;
+  const d=await j('api/job?id='+KJOB);
+  if(d.state==='running'||d.state==='queued'){setTimeout(kreamPoll,4000);return}
+  document.getElementById('kBtn').disabled=false;
+  if(document.getElementById('kcapBtn'))document.getElementById('kcapBtn').disabled=false;
+  if(d.brand||d.category){
+    document.getElementById('kmsg').innerHTML=(d.state==='done'
+      ? '<div class="hint">按选项采集完成：品牌 '+(d.brand||'全部')+' · 品类 '+(d.category||'全部')+
+        ' · '+(d.rank_top?('销量前 '+d.rank_top):'不限排名')+'。新榜单已进 KREAM 行情（<a href="kream.html">去看</a>）。</div>'
+      : '<div class="err">按选项采集失败：'+(d.reason||'未给出原因')+'（失败原因已记留痕，不显示成功）</div>');
+    await kreamLoad();return;
+  }
+  await kreamLoad();
+  const okk=(d.state==='done'&&(d.status==='FRESH'||d.status==='STALE'));
+  document.getElementById('kmsg').innerHTML=okk
+    ? `<div class="hint">本次采集完成：状态 ${d.status}，最近成功 ${(d.last_success_at||'').slice(11,19)}。</div>`
+    : `<div class="err">本次采集没有成功：${d.reason||d.attempt_line||d.state}（已记留痕，页面不显示成功）</div>`;
+}
+
+async function j(u,o){const r=await fetch(u,o);return r.json()}
+function chip(label,val,cls){return `<div class="k"><div class="t">${label}</div><div class="v ${cls||''}">${val}</div></div>`}
+async function probe(){
+  PHONE=await j('api/phone');
+  const g=document.getElementById('phone');
+  g.innerHTML=[
+    chip('手机连接', PHONE.connected?('已连接 '+(PHONE.model||'')):'未连接', PHONE.connected?'ok':'bad'),
+    chip('USB 授权', PHONE.authorized?'已授权':(PHONE.unauthorized?'等待授权':'—'), PHONE.authorized?'ok':'bad'),
+    chip('屏幕', PHONE.screen_locked?'未解锁':'已解锁', PHONE.screen_locked?'bad':'ok'),
+    chip('手机截屏能力', PHONE.device_capture_ok?'正常':('失败 '+(PHONE.device_capture_size||0)+'B'), PHONE.device_capture_ok?'ok':'bad'),
+    chip('当前页面可截屏', PHONE.page_capture_ok?'允许':('受限 '+(PHONE.page_capture_bytes||0)+'B'), PHONE.page_capture_ok?'ok':'bad'),
+    chip('前台 App', PHONE.foreground_platform||'—', PHONE.foreground_platform==='闲鱼'?'ok':'warn')
+  ].join('');
+  const steps=PHONE.prep_steps||[];
+  const todo=steps.filter(x=>!x.ok);
+  const guide=steps.map(x=>`<div style="display:flex;gap:8px;align-items:flex-start;margin:6px 0">
+      <span class="${x.ok?'ok':'bad'}" style="font-weight:700">${x.ok?'✓ 已完成':'✗ 待处理'}</span>
+      <span style="flex:1"><b>${x.label}</b>${x.ok?'':'<br><span style="color:#8d211a;font-size:13px">下一步：'+x.next+'</span>'}</span></div>`).join('');
+  document.getElementById('prep').innerHTML=`<div class="t" style="color:var(--muted);font-size:12px;margin-bottom:6px">采集前请确认这 4 件事（${steps.length-todo.length}/${steps.length} 已完成）</div>`+guide;
+  document.getElementById('phoneHint').innerHTML = PHONE.hint?`<div class="${PHONE.ready?'hint':'err'}">${PHONE.hint}</div>`:'';
+  renderPlatforms();
+}
+const PLAT_FALLBACK=[
+  {name:'闲鱼',collector:true},{name:'得物',collector:false},
+  {name:'转转',collector:false},{name:'奢当家',collector:false}];
+function renderPlatforms(){
+  var list=(PHONE.platforms&&PHONE.platforms.length)?PHONE.platforms:PLAT_FALLBACK;
+  if(!PHONE.connected){
+    document.getElementById('pf').dataset.note='1';
+  }
+  document.getElementById('pf').innerHTML=list.map(x=>{
+    const note=x.collector?'有截图 OCR 采集器':'采集器未接入（可手动找货后走导入）';
+    return `<label><input type="radio" name="pf" value="${x.name}" ${x.name===PLAT?'checked':''} onchange="PLAT=this.value;renderPlatforms()">${x.name}
+      <small>${note}${x.foreground?' · 当前在前台':''}${x.installed?' · 已安装':' · 未安装'}</small></label>`;
+  }).join('');
+  var n=document.getElementById('pfNote');
+  if(n) n.innerHTML=(PHONE.platforms&&PHONE.platforms.length
+    ? '状态来自实测：不在前台、未装、或没有采集器的平台不会被放行，也不会把失败显示成成功。'
+    : '手机未连接，平台先按默认清单列出：可先选定，真正开始采集前需要先在第 2 步连上手机。');
+}
+async function start(){
+  const btn=document.getElementById('go');btn.disabled=true;
+  document.getElementById('result').innerHTML='';document.getElementById('log').textContent='启动中…';
+  const r=await j('api/collect',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({platform:PLAT,keyword:document.getElementById('kw').value,screens:+document.getElementById('screens').value})});
+  if(!r.ok){document.getElementById('log').textContent='启动失败：'+(r.error||'');btn.disabled=false;return}
+  JOB=r.job_id; poll();
+}
+async function poll(){
+  const s=await j('api/job?id='+JOB);
+  const lines=[`[${s.state}] ${s.platform||''} ${s.step||''}`];
+  if(s.reason) lines.push('原因：'+s.reason);
+  if(s.hint) lines.push('下一步：'+s.hint);
+  if(s.csv) lines.push('CSV：'+s.csv);
+  if(s.batch) lines.push('批次：'+s.batch);
+  if(s.decision) lines.push('重跑决策：'+s.decision.run_id+' ｜ P1 '+(s.decision.counts||{}).P1+' / P2 '+(s.decision.counts||{}).P2+' / P4 '+(s.decision.counts||{}).P4);
+  document.getElementById('log').textContent=lines.join('\n');
+  if(s.ocr_rows!=null) document.getElementById('rRows').textContent=s.ocr_rows;
+  if(s.added!=null) document.getElementById('rAdded').textContent=s.added;
+  if(s.total_sources!=null) document.getElementById('rTotal').textContent=s.total_sources;
+  document.getElementById('rLast').textContent=(s.finished_at||s.started_at||'—');
+  if(s.state==='failed'){
+    const stp=(s.steps||[]).map((x,i)=>`<div>${i+1}. ${x}</div>`).join('');
+    document.getElementById('result').innerHTML=`<div class="err"><b>这次没采到（${s.code||'失败'}）：</b>${s.reason||''}
+      <div style="margin-top:8px"><b>按这三步处理：</b>${stp||'<div>'+ (s.hint||'') +'</div>'}</div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="ghost" onclick="probe()">重新检测手机</button>
+        <button onclick="start()">重试采集</button>
+      </div></div>`;
+    document.getElementById('go').disabled=false;return;
+  }
+  if(s.state==='done'){
+    document.getElementById('result').innerHTML=`<div class="hint"><b>采集完成：</b>${s.reason||''}。已并入本机货源池并重跑决策，去核验台确认同款。</div>`;
+    document.getElementById('go').disabled=false;return;
+  }
+  setTimeout(poll,1500);
+}
+let IMP=null;
+function readText(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;
+  if(/csv/i.test(f.name)||/text/.test(f.type||'')) r.readAsText(f); else r.readAsDataURL(f);});}
+async function preview(){
+  const f=document.getElementById('file').files[0];
+  if(!f){document.getElementById('impPrev').innerHTML='<div class="err">先选一个 CSV 或截图文件</div>';return}
+  const data=await readText(f);
+  const body=/csv/i.test(f.name)?{name:f.name,csv_text:data}:{name:f.name,image_b64:data};
+  const r=await j('api/import_preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){IMP=null;document.getElementById('confirmBtn').disabled=true;
+    document.getElementById('impPrev').innerHTML=`<div class="err">预览失败（${r.code||''}）：${r.msg||''}</div>`;return}
+  IMP=r;document.getElementById('confirmBtn').disabled=false;
+  const rows=(r.sample||[]).map(x=>`<tr><td>${x.title||''}</td><td>${x.price_cny??''}</td><td>${x.condition||''}</td><td>${x.city||''}</td></tr>`).join('');
+  document.getElementById('impPrev').innerHTML=`<div class="hint" style="margin-top:12px">文件里可解析 <b>${r.rows}</b> 条，其中新增 <b>${r.new}</b> 条、已存在 <b>${r.dup}</b> 条${r.rejected_count?`、不合格 ${r.rejected_count} 条`:''}。确认后并入货源池并自动重跑决策。</div>
+   <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px"><tr style="color:var(--muted)"><th align="left">标题</th><th align="left">价格</th><th align="left">成色</th><th align="left">地区</th></tr>${rows}</table>`;
+}
+async function confirmImport(){
+  if(!IMP)return;
+  const r=await j('api/import_confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({import_id:IMP.import_id})});
+  document.getElementById('confirmBtn').disabled=true;
+  IMP=null;
+  document.getElementById('impPrev').innerHTML=r.ok?`<div class="hint">已导入：新增 ${r.added} 条，货源池共 ${r.total_sources} 条；已重跑决策 ${r.run_id}（P4 ${(r.block_counts||{}).SOURCE??''}）。去核验台确认同款。</div>`:`<div class="err">${r.msg||'导入失败'}</div>`;
+  probe();
+}
+probe();
+kreamLoad();
+kreamSel();
+</script>
+</body></html>

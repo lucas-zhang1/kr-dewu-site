@@ -1,0 +1,2339 @@
+{
+  "schema": "procurement-decisions-v2",
+  "run_id": "dec-20261229T023216Z",
+  "generated_at": "2026-12-29T02:32:16+00:00",
+  "inputs": {
+    "fetched_at": "2026-12-26T09:32:48.966Z",
+    "counts": {
+      "domestic_sources": 48,
+      "products": 50,
+      "price_snapshots": 334,
+      "latest_snapshots": 50
+    }
+  },
+  "inputs_hash": "2cd5938f2eb49dd8d8d114e8a9718e5005447cfb7456a67aabd6a15406dea22d",
+  "params_hash": "3bf662f69b83084c4d9abdfbe31846b09cfaecc9f0d0c23f55c3edfe7c0de799",
+  "algo_version": "procurement-engine/p0.2",
+  "rule_version": "p0-2026-12-26",
+  "market_ref": "batch@2026-12-28T10:30:09.892048+08:00·3款",
+  "market_source": {
+    "status": "SOURCE_BLOCKED",
+    "label": "数据源被阻断，无法确认当前行情",
+    "age_h": 22.8,
+    "attempt_age_h": 0.0,
+    "attempt_line": "[10:31:04] 仍未恢复（code=000，累计 65 次）",
+    "blocked": true
+  },
+  "params_snapshot": {
+    "_comment": "正式值 = 已从官方/法定来源核实的口径；null = 仍需用户确认的业务数字，计算时回落到 _assumptions 并在报告里标 [假设]。",
+    "fx_krw_to_cny": 0.0050108,
+    "customs_duty_rate": 0.08,
+    "import_vat_rate": 0.1,
+    "import_vat_deductible_ratio": 1.0,
+    "kream_platform_fee_rate": 0.066,
+    "korean_output_vat_rate": 0.1,
+    "ict_threshold_krw": 2000000,
+    "ict_rate": 0.2,
+    "education_tax_rate": 0.3,
+    "domestic_logistics_cny": null,
+    "export_customs_cny": null,
+    "international_logistics_cny": null,
+    "other_upfront_costs_cny": null,
+    "t_settle_days": null,
+    "t_sell_days_manual": null,
+    "t_sell_conservative_coefficient": null,
+    "vat_included_in_sale_price": null,
+    "conservative_price_method": null,
+    "conservative_price_quantile": null,
+    "allow_lowest_bid_fallback": null,
+    "_rule_note": null,
+    "_status": "PARTIAL — 税率/费率已按官方口径填定（关税8%、进口VAT10%、销项VAT10%、KREAM佣金6.6%、个别消费税20%+教育税30%/200万韩元门槛）；物流/报关/售出天数/结算天数仍为假设",
+    "_assumptions": null,
+    "_sources": [
+      "https://kream.co.kr/faq?page=2 （KREAM USED 판매/구매 수수료、검수료、배송비）",
+      "https://www.customs.go.kr/call/ad/crmcc/selectBoardView.do?mi=6827&cnslAcapSrno=2755667 （관세청：가방 기본관세 8%、부가세 10%、개별소비세 20%/200만원、교육세 30%）",
+      "https://hscode.co.kr/hs/4202212000 （HS 4202.21 기본세율 8%）"
+    ],
+    "_updated_at": "2026-12-25"
+  },
+  "snapshot_path": "procurement/out/snapshots/dec-20261229T023216Z.json",
+  "expires_at": "2026-12-29T04:32:16+00:00",
+  "key_alignment": {
+    "ok": true,
+    "aligned": 48,
+    "total": 48,
+    "unmapped": [],
+    "ambiguous": [],
+    "conflicts": [],
+    "identity_mismatch": [],
+    "db_duplicate_keys": [],
+    "quarantined": 0,
+    "sources_keys": 50,
+    "isolation_stats": {
+      "unmapped": 0,
+      "ambiguous": 0,
+      "identity_mismatch": 0,
+      "shared_key": 0,
+      "old_key_conflict": 0,
+      "db_duplicate_keys": 0
+    }
+  },
+  "key_alignment_errors": [],
+  "block_attribution": {
+    "by_item": [
+      {
+        "record_key": "XIANYU:XYOCR6e7a309942",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRfaabb02e0c",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRc61cb2aa10",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR5295e37a9d",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR9b17eb9a17",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR5902e9cc7d",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRfe54741977",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRbb7e213e0c",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR5161647dbc",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR863bcf2784",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRc61c0231e4",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR070f834d0c",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR8607b1c07e",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR85d7ddaed0",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR609cd9aa63",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR8cebe9e467",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRf977163208",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR7955aabe97",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR5f65d55582",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR67064664b1",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRccc61c0654",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR394f90826b",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR7ad4064937",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR6802dcaca3",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR3de4fb72ff",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR6d03ba835c",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR3be8ae6714",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRabf31e5113",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR20ad95efd2",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRdfa940e7e8",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR2e81469923",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR17b3b9f6af",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRdc5fceaf72",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRed6d907c95",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR0bc5c15d35",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRd63588f705",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR36d481cc1d",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRbbdc66e0fb",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR9bf0494d55",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR2604c959ab",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR20a17e950c",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRb02fe3cd9f",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRc191673ebc",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR9c4a303ad8",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRb47a674c1b",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCRc7eded9560",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR1c6dd77f28",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "货源",
+        "primary_code": "NOT_REVIEWED",
+        "codes": [
+          "NOT_REVIEWED",
+          "MISSING"
+        ],
+        "primary_detail": "OCR 记录尚未人工核验（DISCOVERED）"
+      },
+      {
+        "record_key": "XIANYU:XYOCR9bf7f57f58",
+        "grade": "P4",
+        "block_class": "SOURCE",
+        "blocking": "行情",
+        "primary_code": "NO_MARKET",
+        "codes": [
+          "NO_MARKET",
+          "IDENTITY",
+          "MISSING"
+        ],
+        "primary_detail": "该款无任何行情快照"
+      }
+    ],
+    "primary_counts": {
+      "NOT_REVIEWED": 47,
+      "NO_MARKET": 1
+    },
+    "gate_counts": {
+      "货源": 47,
+      "行情": 1
+    },
+    "block_class_counts": {
+      "SOURCE": 48
+    },
+    "mismatch": [],
+    "p4_count": 48
+  },
+  "summary": {
+    "generated_at": "2026-12-29T02:32:16+00:00",
+    "total": 48,
+    "counts": {
+      "P1": 0,
+      "P2": 0,
+      "P3": 0,
+      "P4": 48
+    },
+    "block_counts": {
+      "SOURCE": 48,
+      "MATCH": 0,
+      "MARKET": 0,
+      "PARAMS": 0
+    },
+    "params_ok": false,
+    "missing_params": [
+      {
+        "key": "domestic_logistics_cny",
+        "name": "国内物流费"
+      },
+      {
+        "key": "export_customs_cny",
+        "name": "出口报关费"
+      },
+      {
+        "key": "international_logistics_cny",
+        "name": "国际运费"
+      },
+      {
+        "key": "t_settle_days",
+        "name": "结算天数"
+      },
+      {
+        "key": "t_sell_days_manual",
+        "name": "售出天数"
+      },
+      {
+        "key": "target_roi",
+        "name": "目标回报率"
+      }
+    ],
+    "market": {
+      "latest_collected_at": "2026-12-28T10:30:09.892048+08:00",
+      "age_h": 24.0,
+      "snapshots": 3,
+      "fresh_threshold_h": 2,
+      "invalid_threshold_h": 24
+    },
+    "param_sources": {
+      "fx_krw_to_cny": "官方费率/经营参数",
+      "customs_duty_rate": "官方费率/经营参数",
+      "import_vat_rate": "官方费率/经营参数",
+      "import_vat_deductible_ratio": "官方费率/经营参数",
+      "kream_platform_fee_rate": "官方费率/经营参数",
+      "korean_output_vat_rate": "官方费率/经营参数",
+      "ict_threshold_krw": "官方费率/经营参数",
+      "ict_rate": "官方费率/经营参数",
+      "education_tax_rate": "官方费率/经营参数"
+    },
+    "algo_version": "procurement-engine/p0.2",
+    "rule_version": "p0-2026-12-26",
+    "thresholds": {
+      "fresh_h": 2,
+      "invalid_h": 24
+    }
+  },
+  "items": [
+    {
+      "record_key": "XIANYU:XYOCR6e7a309942",
+      "product_id": "XYOCR6e7a309942",
+      "title": "000 《𣑐句 CELINE赛琳",
+      "platform": "XIANYU",
+      "price_now_cny": 6300,
+      "city": null,
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s9.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRfaabb02e0c",
+      "product_id": "XYOCRfaabb02e0c",
+      "title": "97新 二手celine赛琳 soft16托特中号焦糖色/ 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 6499,
+      "city": "江西",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s8.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRc61cb2aa10",
+      "product_id": "XYOCRc61cb2aa10",
+      "title": "98新 CELINE/赛 个；",
+      "platform": "XIANYU",
+      "price_now_cny": 1688,
+      "city": "江苏",
+      "condition": "98新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s7.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR5295e37a9d",
+      "product_id": "XYOCR5295e37a9d",
+      "title": "98新 CELINE赛琳AVA凯旋 门老花手袋豌豆包腋下包 全新 50+大牌包包控看过",
+      "platform": "XIANYU",
+      "price_now_cny": 5699,
+      "city": "中国",
+      "condition": "98新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s1.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR9b17eb9a17",
+      "product_id": "XYOCR9b17eb9a17",
+      "title": "98新，Celine Triomphe 凯旋门Box中号，仅98 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 6500,
+      "city": "浙江",
+      "condition": "98新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s6.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR5902e9cc7d",
+      "product_id": "XYOCR5902e9cc7d",
+      "title": "CELINE PARIS赛琳 白色帆 布超大号托特包 全新瑕疵 全新 CELINE 品牌专柜",
+      "platform": "XIANYU",
+      "price_now_cny": 1860,
+      "city": "浙江",
+      "condition": "全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s3.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRfe54741977",
+      "product_id": "XYOCRfe54741977",
+      "title": "CELINE 集市 CELINE赛琳大象灰托",
+      "platform": "XIANYU",
+      "price_now_cny": 3700,
+      "city": "北京",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s8.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRbb7e213e0c",
+      "product_id": "XYOCRbb7e213e0c",
+      "title": "CELINE+赛琳+凯旋门老 花+mini琴谱托特包 专柜 几乎全新 CELINE 品牌专柜",
+      "platform": "XIANYU",
+      "price_now_cny": 2800,
+      "city": "浙江",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s2.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR5161647dbc",
+      "product_id": "XYOCR5161647dbc",
+      "title": "CELINE/赛琳老 花 98新 三角单肩斜挎包（已过检）",
+      "platform": "XIANYU",
+      "price_now_cny": 1688,
+      "city": "江苏",
+      "condition": "98新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s10.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR863bcf2784",
+      "product_id": "XYOCR863bcf2784",
+      "title": "CELINE草编包拼牛皮肩 带、logo大号 22年伦敦 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 1980,
+      "city": "浙江",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s2.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRc61c0231e4",
+      "product_id": "XYOCRc61c0231e4",
+      "title": "CELINE赛琳 AVA 经典老 花满印可调节肩带 牛皮革 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 3600,
+      "city": "北京",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v2_s1.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR070f834d0c",
+      "product_id": "XYOCR070f834d0c",
+      "title": "CELINE赛琳 情人节限定 爱心草编菜篮子手提包 公 CELINE  品牌专柜",
+      "platform": "XIANYU",
+      "price_now_cny": 1888,
+      "city": "辽宁",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s5.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR8607b1c07e",
+      "product_id": "XYOCR8607b1c07e",
+      "title": "CELINE赛琳 编织技术 棕 榈叶 单肩斜挎手提包 女款 全新  CELINE   单肩包",
+      "platform": "XIANYU",
+      "price_now_cny": 2600,
+      "city": "广东",
+      "condition": "全新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s2.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR85d7ddaed0",
+      "product_id": "XYOCR85d7ddaed0",
+      "title": "CELINE赛琳 编织技术 棕 榈叶 单肩斜挎手提包 女款 全新 CELINE   单肩包",
+      "platform": "XIANYU",
+      "price_now_cny": 2600,
+      "city": "香港",
+      "condition": "全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s4.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR609cd9aa63",
+      "product_id": "XYOCR609cd9aa63",
+      "title": "CELINE赛琳Sangle水 桶包，抹茶绿小号，荔 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 2499,
+      "city": "江西",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s10.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR8cebe9e467",
+      "product_id": "XYOCR8cebe9e467",
+      "title": "CELINE赛琳老花水桶包小 号几乎全新2025年1月小 几乎全新   CELINE  水桶包",
+      "platform": "XIANYU",
+      "price_now_cny": 6300,
+      "city": "江苏",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s7.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRf977163208",
+      "product_id": "XYOCRf977163208",
+      "title": "Celine 经典 圆饼包 月饼 包，2023年购买，平时日 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 3999,
+      "city": "上海",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s9.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR7955aabe97",
+      "product_id": "XYOCR7955aabe97",
+      "title": "Celine 赛琳98新 焦糖色 Soft 16 托特单肩包 尺寸 几乎全新 CELINE   托特包",
+      "platform": "XIANYU",
+      "price_now_cny": 6599,
+      "city": null,
+      "condition": "98新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s8.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR5f65d55582",
+      "product_id": "XYOCR5f65d55582",
+      "title": "Celine 赛琳98新 焦糖色 Soft 16 托特单肩包 尺寸 几乎全新 CELINE 托特包",
+      "platform": "XIANYU",
+      "price_now_cny": 6599,
+      "city": "上海",
+      "condition": "98新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s6.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR67064664b1",
+      "product_id": "XYOCR67064664b1",
+      "title": "Celine旅行袋45x22 23 验 货宝购买，真真真！！！ 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 1300,
+      "city": "上海",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v2_s3.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRccc61c0654",
+      "product_id": "XYOCRccc61c0654",
+      "title": "Celine老花水桶包小号 亏 出，全新，正品，一次未 全新  CELINE   水桶包",
+      "platform": "XIANYU",
+      "price_now_cny": 7580,
+      "city": "北京",
+      "condition": "全新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s4.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR394f90826b",
+      "product_id": "XYOCR394f90826b",
+      "title": "Celine腋下包 仅存放 正 品！！！！接受直接拍感 几乎全新 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 3600,
+      "city": "陕西",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s2.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR7ad4064937",
+      "product_id": "XYOCR7ad4064937",
+      "title": "Celine赛琳 Luggage 笑脸 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 2980,
+      "city": "辽宁",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s6.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR6802dcaca3",
+      "product_id": "XYOCR6802dcaca3",
+      "title": "Celine赛琳Trapeze秋千 包拼色中号，经典蓝灰 CELINE 品牌专柜  斜挎包",
+      "platform": "XIANYU",
+      "price_now_cny": 1150,
+      "city": "上海",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s6.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR3de4fb72ff",
+      "product_id": "XYOCR3de4fb72ff",
+      "title": "Celine赛琳凯旋门月饼 包，牛皮材质，绿色浮 几乎全新   CELINE  无附件",
+      "platform": "XIANYU",
+      "price_now_cny": 2400,
+      "city": null,
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s2.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR6d03ba835c",
+      "product_id": "XYOCR6d03ba835c",
+      "title": "Celine赛琳帆布手拿包， 白底黑字logo，意大利制 几乎全新   CELINE   手拿包",
+      "platform": "XIANYU",
+      "price_now_cny": 1020,
+      "city": "北京",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s1.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR3be8ae6714",
+      "product_id": "XYOCR3be8ae6714",
+      "title": "Celine赛琳棕色凯旋门旅 行包 大号 经典老花图案 明显使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 1199,
+      "city": "广东",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s4.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRabf31e5113",
+      "product_id": "XYOCRabf31e5113",
+      "title": "Celine赛琳马鞍包，24年1 CELINE 品牌专柜 马鞍包",
+      "platform": "XIANYU",
+      "price_now_cny": 3800,
+      "city": "天津",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s9.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR20ad95efd2",
+      "product_id": "XYOCR20ad95efd2",
+      "title": "Q CELINE+赛琳+凯旋门老 花+mini琴谱托特包 专柜",
+      "platform": "XIANYU",
+      "price_now_cny": 2800,
+      "city": "浙江",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s0.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRdfa940e7e8",
+      "product_id": "XYOCRdfa940e7e8",
+      "title": "Q 【不满意包退】Celine Soft Shopper 标志 印花",
+      "platform": "XIANYU",
+      "price_now_cny": 1080,
+      "city": "上海",
+      "condition": "全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s3.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR2e81469923",
+      "product_id": "XYOCR2e81469923",
+      "title": "Q 集市 CELINE Frame 焦糖",
+      "platform": "XIANYU",
+      "price_now_cny": 3150,
+      "city": "广东",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s5.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR17b3b9f6af",
+      "product_id": "XYOCR17b3b9f6af",
+      "title": "celine mini ava 凯旋门腋 下包99新 背过一次 很新 几乎全新   CELINE  品牌专柜",
+      "platform": "XIANYU",
+      "price_now_cny": 3000,
+      "city": "上海",
+      "condition": "99新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s11.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRdc5fceaf72",
+      "product_id": "XYOCRdc5fceaf72",
+      "title": "celine赛琳牛仔老花法棍包 单肩腋下包麻将包遛狗包 CELINE   单肩包",
+      "platform": "XIANYU",
+      "price_now_cny": 1300,
+      "city": "四川",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s7.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRed6d907c95",
+      "product_id": "XYOCRed6d907c95",
+      "title": "celine赛琳秋千包 风衣灰 色浅灰 很好看 冬天很适 几乎全新  CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 1350,
+      "city": "北京",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s0.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR0bc5c15d35",
+      "product_id": "XYOCR0bc5c15d35",
+      "title": "几乎全新  CELINE  无附件",
+      "platform": "XIANYU",
+      "price_now_cny": 2400,
+      "city": "广东",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s5.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRd63588f705",
+      "product_id": "XYOCRd63588f705",
+      "title": "拼日豆腐包，苋肩带设 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 3150,
+      "city": "广东",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v2_s3.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR36d481cc1d",
+      "product_id": "XYOCR36d481cc1d",
+      "title": "提包/水桶包，棕色牛皮， 几乎全新 CELINE 品牌专柜",
+      "platform": "XIANYU",
+      "price_now_cny": 1599,
+      "city": "上海",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s5.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRbbdc66e0fb",
+      "product_id": "XYOCRbbdc66e0fb",
+      "title": "正品可过检CELINE/赛琳 Flair Bag大号 棕色 全新 全新  CELINE   托特包",
+      "platform": "XIANYU",
+      "price_now_cny": 1330,
+      "city": null,
+      "condition": "全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s4.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR9bf0494d55",
+      "product_id": "XYOCR9bf0494d55",
+      "title": "赛琳/Celine 老花大琴谱 tote包 尺寸28.5*33*8 工 明显使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 2400,
+      "city": "上海",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v2_s4.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR2604c959ab",
+      "product_id": "XYOCR2604c959ab",
+      "title": "集市 99新 Celine赛琳 Luggage幻影笑脸包黑",
+      "platform": "XIANYU",
+      "price_now_cny": 3358,
+      "city": "浙江",
+      "condition": "99新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s4.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR20a17e950c",
+      "product_id": "XYOCR20a17e950c",
+      "title": "集市 CELINE/赛琳 斜挎包 TRIOMPHE 凯旋门手拿包",
+      "platform": "XIANYU",
+      "price_now_cny": 2800,
+      "city": "上海",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v2_s7.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRb02fe3cd9f",
+      "product_id": "XYOCRb02fe3cd9f",
+      "title": "集市 CELINE赛琳 TRIOMPHE CANVAS 经典",
+      "platform": "XIANYU",
+      "price_now_cny": 3800,
+      "city": "广东",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v2_s5.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRc191673ebc",
+      "product_id": "XYOCRc191673ebc",
+      "title": "集市 CELINE赛琳老花手 提包/水桶包，棕色牛皮，",
+      "platform": "XIANYU",
+      "price_now_cny": 1599,
+      "city": "上海",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s7.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR9c4a303ad8",
+      "product_id": "XYOCR9c4a303ad8",
+      "title": "集市 Celine 赛琳 Triomphe 凯旋门斜挎包 轻微使用痕迹 CELINE",
+      "platform": "XIANYU",
+      "price_now_cny": 9900,
+      "city": "陕西",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v3_s1.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRb47a674c1b",
+      "product_id": "XYOCRb47a674c1b",
+      "title": "集市 Celine 黑色机车 包 皮质厚实油蜡皮包包",
+      "platform": "XIANYU",
+      "price_now_cny": 2200,
+      "city": "上海",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v2_s5.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCRc7eded9560",
+      "product_id": "XYOCRc7eded9560",
+      "title": "集市 出新买半年Celine笑 脸包nano大象灰1.我这",
+      "platform": "XIANYU",
+      "price_now_cny": 5800,
+      "city": "北京",
+      "condition": "几乎全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s1.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR1c6dd77f28",
+      "product_id": "XYOCR1c6dd77f28",
+      "title": "集市 赛琳Celine小号方 块豆腐包 黑金牛皮 尺",
+      "platform": "XIANYU",
+      "price_now_cny": 3999,
+      "city": "浙江",
+      "condition": null,
+      "verify_tag": null,
+      "evidence": "xf_v2_s7.png",
+      "captured_at": "2026-12-26T14:04:01+08:00",
+      "state": "DISCOVERED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "货源",
+          "code": "NOT_REVIEWED",
+          "detail": "OCR 记录尚未人工核验（DISCOVERED）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "货源",
+      "block_class_label": "商品自身缺证据或已失效"
+    },
+    {
+      "record_key": "XIANYU:XYOCR9bf7f57f58",
+      "product_id": "XYOCR9bf7f57f58",
+      "title": "闲置（已过验）Celine Nino赛琳托特 尺寸 全新   CELINE   其他线下渠道",
+      "platform": "XIANYU",
+      "price_now_cny": 305,
+      "city": "北京",
+      "condition": "全新",
+      "verify_tag": null,
+      "evidence": "xf_v3_s0.png",
+      "captured_at": "2026-12-26T14:09:26+08:00",
+      "state": "REJECTED",
+      "market_age_h": null,
+      "kr_product_key": null,
+      "block_class": "SOURCE",
+      "cost": null,
+      "grade": "P4",
+      "grade_label": "不可决策",
+      "reasons": [
+        {
+          "gate": "行情",
+          "code": "NO_MARKET",
+          "detail": "该款无任何行情快照"
+        },
+        {
+          "gate": "货源",
+          "code": "IDENTITY",
+          "detail": "商品身份未确认（品牌/型号/尺寸/颜色/材质）"
+        },
+        {
+          "gate": "参数",
+          "code": "MISSING",
+          "detail": "缺 国内物流费、出口报关费、国际运费、结算天数、售出天数、目标回报率"
+        }
+      ],
+      "blocking": "行情",
+      "block_class_label": "商品自身缺证据或已失效"
+    }
+  ],
+  "notes": [
+    "P1/P2 只有在行情 ≤2h、货源已人工核验、参数齐全时才可能出现；当前数据下应为 0。",
+    "P4 的每一条都带 block_class（商品/同款/行情/参数），不允许只给笼统失败标签。",
+    "本文件由 procurement/engine.py 生成，页面与落库共用同一份结果，无旁路计算。"
+  ]
+}

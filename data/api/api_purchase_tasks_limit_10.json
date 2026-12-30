@@ -1,0 +1,1 @@
+{"ok": true, "items": [], "data_status": {"code": "PROD_READY", "env_class": "PROD", "purchase_allowed": true, "prod_count": 4, "sim_count": 0, "replay_count": 0, "source_credential": "missing", "policy": "数据状态与放行权限分离：非 PROD_READY 不得进入采购放行链路，不得用 SIM 冒充 PROD"}}

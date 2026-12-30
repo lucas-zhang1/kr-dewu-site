@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script src="static_api.js"></script>
+
+<meta charset="utf-8">
+<title>采购结论 · KR-DEWU</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e6e9ef;--dim:#94a0b4;--ok:#2ecc71;--warn:#f1c40f;--bad:#e74c3c;--blue:#4aa8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 -apple-system,"PingFang SC",Helvetica,Arial,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+.env{font-size:12px;padding:2px 8px;border-radius:10px;background:#3a2d00;color:#ffcf5c;border:1px solid #6b5300}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;margin-left:14px}
+nav a:hover{color:var(--blue)}
+main{padding:20px 24px;max-width:1500px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px;color:#cfd6e4}
+.muted{color:var(--dim);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:500;background:#12151b}
+.tag{font-size:12px;padding:1px 7px;border-radius:8px;border:1px solid var(--line)}
+.t-ok{color:var(--ok);border-color:#1d5c3a;background:#12271b}
+.t-warn{color:var(--warn);border-color:#5c4f1d;background:#261f08}
+.t-bad{color:var(--bad);border-color:#5c2626;background:#2a1414}
+.t-blue{color:var(--blue);border-color:#24486b;background:#101c2a}
+input,select{width:100%;background:#0f1218;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px;font:inherit}
+.btn{display:inline-block;background:#22303f;border:1px solid #35506b;color:#dbe8f7;border-radius:7px;padding:6px 12px;cursor:pointer;font:inherit}
+.btn:hover{background:#2a3d51}
+.btn.pri{background:#1f4d33;border-color:#2f7a4d}
+.msg{margin-top:10px;padding:9px 12px;border-radius:7px;font-size:13px;display:none}
+.msg.ok{display:block;background:#12271b;border:1px solid #2b6b45;color:#a8e6bf}
+.msg.err{display:block;background:#2a1414;border:1px solid #6d2c2c;color:#f3b3b3}
+.big{font-size:22px;font-weight:600}
+.explain{white-space:pre-wrap;background:#0f1218;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13.5px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 16px}
+.kv div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#12151b}
+.kv b{display:block;font-size:12.5px;color:var(--dim);font-weight:500;margin-bottom:4px}
+table tr.grp td{background:#f4f5f7;font-weight:600;color:#3b4149;letter-spacing:.02em}
+</style><link rel="stylesheet" href="ui.css">
+<script src="common.js"></script>
+<script src="r29_auth.js"></script>
+</head>
+<body>
+<header>
+  <h1>采购结论 · 四态判定</h1>
+  <span class="env" id="env">—</span>
+  <span class="tag t-bad" id="dclass" style="display:none"></span>
+  <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
+</header>
+<main>
+  <div class="card">
+    <h2>KREAM 数据源状态（行情闸依据）</h2>
+    <div id="mkt" class="kv"><div class="muted">加载中…</div></div>
+    <div class="muted" style="margin-top:8px">规则：出口 IP 被拒时标 SOURCE_BLOCKED；最后成功采集与最后尝试采集分开记录；过期或阻断的行情不进入决策。</div>
+  </div>
+
+  <div class="card" id="params">
+    <h2>成本参数三态（已确认 / 暂估 / 缺失）</h2>
+    <div id="pgate" class="muted"></div>
+    <div class="tablewrap" id="paramsGroups"><table id="ptab">
+      <thead><tr><th style="width:34%">参数</th><th>当前值</th><th style="width:130px">状态</th><th>来源</th><th style="width:170px">更新时间</th><th style="width:340px">录入/修改</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="muted" style="margin-top:8px">规则：缺失值不得按 0 参与利润；暂估只能给区间；已确认必须写来源（报价单/合同/实际账单）。</div>
+    <div id="pmsg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>选择货源看决策</h2>
+    <select id="pick"><option value="">加载中…</option></select>
+    <div class="muted" style="margin-top:6px">只列出已绑定 KREAM 同款的货源（状态 MATCHED）。</div>
+  </div>
+
+  <div class="card" id="result" style="display:none">
+    <h2>决策结论</h2>
+    <div id="head" class="kv"></div>
+    <div style="margin-top:14px"><b>给商家的解释</b><div id="explain" class="explain"></div></div>
+    <div style="margin-top:14px"><b>成本与收益</b><div id="money" class="kv"></div></div>
+    <div style="margin-top:14px"><b>商家六问（同一套数字，答不上来写原因）</b><div id="sixq"></div></div>
+    <div style="margin-top:14px"><b>成交价下降的亏损风险（盈亏平衡点 + 情景）</b><div id="risk" class="kv"></div></div>
+    <div style="margin-top:14px"><b>计算口径与追溯（M3-02）</b><div id="trace" class="kv"></div></div>
+    <div style="margin-top:14px"><b>决策快照与有效期（M3-03）</b><div id="snap" class="kv"></div>
+      <div id="snapList" style="margin-top:10px;overflow:auto"></div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="doRevalidate()">校验失效并重算资格</button>
+        <button class="btn pri" onclick="doPurchase()">尝试进入采购执行（过门禁）</button>
+      </div>
+      <div id="tasks" class="card"></div>
+<div id="gmsg" class="msg"></div>
+    </div>
+    <div id="warn" class="muted" style="margin-top:10px"></div>
+  </div>
+</main>
+<script>
+const api = async (u, opt) => (await fetch(u, opt)).json();
+const t = s => (s||"—");
+
+function tagFor(level){ return level==='high'?'t-ok':level==='medium'?'t-warn':'t-bad'; }
+
+async function loadMkt(){
+  const d = await api('api/kream_status');
+  const cls = d.status==='FRESH'?'t-ok':d.status==='STALE'?'t-warn':'t-bad';
+  document.getElementById('mkt').innerHTML = `
+    <div><b>状态</b><span class="tag ${cls}">${d.status} · ${d.label}</span></div>
+    <div><b>最后成功采集</b>${t(d.last_success_at)}${d.age_h!=null?`（${d.age_h} 小时前）`:''}</div>
+    <div><b>最后尝试采集</b>${t(d.last_attempt_at)}${d.attempt_age_h!=null?`（${d.attempt_age_h} 小时前）`:''}</div>
+    <div><b>最近尝试结果</b>${t(d.attempt_line)}</div>
+    <div><b>库里行情款数</b>${d.products} 款 / 批次 ${t(d.batch)}</div>
+    <div><b>时效口径</b>新鲜 ≤ ${d.fresh_h}h；超过 ${d.invalid_h}h 撤销执行资格</div>
+    <div><b>数据类</b><span class="tag ${(d.data_class||{}).code==='PROD'?'t-ok':'t-bad'}">${t((d.data_class||{}).label)}</span> ${t((d.data_class||{}).origin)}</div>`;
+}
+
+let PARAMS=[];
+async function loadParams(){
+  const d = await api('api/params');
+  PARAMS = d.entries.filter(e=>e.user_param);
+  const g = d.gate;
+  const pct = Math.round((g.completeness||0)*100);
+  const cls = g.precision==='exact'?'t-ok':g.precision==='range'?'t-warn':'t-bad';
+  document.getElementById('pgate').innerHTML =
+    `<span class="tag ${cls}">计算完整度 ${pct}% · ${g.precision==='exact'?'可精确测算':g.precision==='range'?'只能给暂估区间':'参数缺失，暂不可算'}</span>` +
+    (g.missing.length?` <span class="muted">缺：${g.missing.map(x=>x.label).join('、')}</span>`:'') +
+    (g.estimated.length?` <span class="muted">暂估：${g.estimated.map(x=>x.label).join('、')}</span>`:'');
+  const tb = document.querySelector('#ptab tbody');
+  // R30：按三组展示（物流与报关 / 资金与周期 / 目标回报），只改分组表头，不改 input 的 name/字段
+  const GROUPS=[['物流与报关',['domestic_logistics_cny','export_customs_cny','international_logistics_cny']],
+                ['资金与周期',['t_settle_days','t_sell_days_manual']],
+                ['目标回报',['target_roi']]];
+  const order=GROUPS.flatMap(g=>g[1]);
+  const byKey={}; PARAMS.forEach(e=>byKey[e.key]=e);
+  const listed=order.filter(k=>byKey[k]);
+  const rest=PARAMS.filter(e=>order.indexOf(e.key)<0);
+  const row=e=>`<tr data-k="${e.key}">
+    <td>${e.label}<div class="muted">${e.unit} · ${e.hint||''}</div></td>
+    <td>${e.value==null?'<span class="muted">未录入</span>':e.value}</td>
+    <td><span class="tag ${e.state==='confirmed'?'t-ok':e.state==='estimated'?'t-warn':'t-bad'}">${e.state_label}</span></td>
+    <td class="muted">${t(e.source)}</td>
+    <td class="muted">${t(e.updated_at)}</td>
+    <td>
+      <div style="display:flex;gap:6px;align-items:center">
+        <select data-f="state" style="width:96px">
+          <option value="confirmed" ${e.state==='confirmed'?'selected':''}>已确认</option>
+          <option value="estimated" ${e.state==='estimated'?'selected':''}>暂估</option>
+          <option value="missing" ${e.state==='missing'?'selected':''}>缺失</option>
+        </select>
+        <input data-f="value" placeholder="数值" value="${e.value==null?'':e.value}" style="width:90px">
+        <input data-f="source" placeholder="来源" value="${e.source||''}" style="width:110px">
+        <button class="btn" onclick="saveParam('${e.key}')">保存</button>
+      </div>
+    </td></tr>`;
+  const pick=k=>byKey[k]?row(byKey[k]):'';
+  let html='';
+  GROUPS.forEach(g=>{
+    const rows=g[1].filter(k=>byKey[k]);
+    if(!rows.length) return;
+    html+=`<tr class="grp" data-group="${g[0]}"><td colspan="6">${g[0]}</td></tr>`+rows.map(pick).join('');
+  });
+  if(rest.length) html+=`<tr class="grp" data-group="其他"><td colspan="6">其他</td></tr>`+rest.map(row).join('');
+  tb.innerHTML = html;
+}
+
+async function saveParam(key){
+  const tr = document.querySelector(`tr[data-k="${key}"]`);
+  const state = tr.querySelector('[data-f=state]').value;
+  const value = tr.querySelector('[data-f=value]').value.trim();
+  const source = tr.querySelector('[data-f=source]').value.trim();
+  const msg = document.getElementById('pmsg');
+  const label = tr.querySelector('td').textContent.split('\n')[0].trim();
+  if (value === '' && state !== 'missing') {
+    msg.className = 'msg err'; msg.textContent = '未保存：请先填数值（要清除已有值请把状态下拉切到“缺失”）'; return;
+  }
+  if (window.KR_STATIC || window.KR_GH) {
+    window.KR_GH.submitParams(key, label, value, state, source);
+    msg.className = 'msg ok';
+    msg.textContent = `已生成 GitHub 提交单：在打开的页面点 “Submit new issue”，约 1 分钟后本页刷新即可看到新值。`;
+    return;
+  }
+  const r = await api('api/params_set', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({key, state, value: state==='missing'?null:value, source, reviewer:'页面操作'})});
+  msg.className = 'msg ' + (r.ok?'ok':'err');
+  msg.textContent = r.ok ? `已保存：${r.msg}` : `未保存：${r.msg}`;
+  if (r.ok) await loadParams();
+}
+
+async function loadPick(){
+  const q = await api('api/review_queue?status=MATCHED&limit=200');
+  const items = q.items || [];
+  const sel = document.getElementById('pick');
+  sel.innerHTML = '<option value="">选择一条已绑定同款的货源…</option>' + items.map(i=>
+    `<option value="${encodeURIComponent(i.record_key)}">${i.record_key} · ${(i.title||'').slice(0,42)} · ¥${i.price_value??i.price_text??'?'}</option>`).join('');
+  sel.onchange = () => sel.value && loadDecision(decodeURIComponent(sel.value));
+}
+
+let CUR_KEY = '';
+let LAST_PRICE = null;
+async function loadDecision(key){
+  CUR_KEY = key;
+  const d = await api('api/decision_item?key=' + encodeURIComponent(key));
+  const box = document.getElementById('result'); box.style.display='';
+  if (!d.ok){ document.getElementById('head').innerHTML = `<div>${d.msg||'读取失败'}</div>`; return; }
+  const dc = d.decision==='CAN_BUY'?'t-ok':d.decision==='CONDITIONAL'?'t-warn':'t-bad';
+  const m = d.gates.market, p = d.gates.params;
+  document.getElementById('head').innerHTML = `
+    <div><b>结论</b><span class="big tag ${dc}">${d.decision_label}</span></div>
+    <div><b>货源</b>${d.record_key}</div>
+    <div><b>货源闸</b>${d.gates.source.ok?'<span class="tag t-ok">通过</span>':'<span class="tag t-bad">未过</span>'} ${d.gates.source.detail}</div>
+    <div><b>行情闸</b><span class="tag ${m.status==='FRESH'?'t-ok':'t-bad'}">${m.status}</span> ${m.age_h!=null?m.age_h+' 小时前采集':''}</div>
+    <div><b>参数闸</b><span class="tag ${p.ok?(p.precision==='exact'?'t-ok':'t-warn'):'t-bad'}">${p.ok?(p.precision==='exact'?'已确认齐全':'含暂估'):'缺 '+p.missing.length+' 项'}</span> 完整度 ${Math.round((p.completeness||0)*100)}%</div>
+    <div><b>数据可信度</b><span class="tag ${tagFor(d.confidence.level)}">${d.confidence.label}</span></div>`;
+  document.getElementById('explain').textContent = d.explain_text || '';
+  showDClass(d.data_class);
+  renderTrace(d); renderSnapshot(d); loadSnapHistory(key);
+  LAST_PRICE = (d.price && d.price.value) || null;
+  const prof = d.profit || {};
+  let money = `<div><b>采购价</b>¥${d.price.value??'—'}</div>`
+    + `<div title="${(d.price.max_price_basis||'')}"><b>最高采购价</b>${d.price.max_purchase_price_cny==null?'—（'+((d.price.max_price_basis||'').slice(0,24))+'）':'¥'+d.price.max_purchase_price_cny}</div>`;
+  if (prof.basis==='range'){
+    money += `<div><b>毛利区间（暂估 ±20%）</b>¥${prof.gross_profit_low} ~ ¥${prof.gross_profit_high}</div>
+      <div><b>毛利率区间</b>${(prof.gross_margin_low*100).toFixed(1)}% ~ ${(prof.gross_margin_high*100).toFixed(1)}%</div>
+      <div><b>年化 ROC 区间（预测）</b>${prof.roc_annual_low==null?'—':(prof.roc_annual_low*100).toFixed(0)+'% ~ '+(prof.roc_annual_high*100).toFixed(0)+'%'}</div>
+      <div><b>口径</b>含暂估参数，不是精确值</div>`;
+  } else if (prof.basis==='exact'){
+    money += `<div><b>毛利</b>¥${prof.gross_profit_cny}</div>
+      <div><b>毛利率（毛利/售价）</b>${(prof.gross_margin*100).toFixed(1)}%</div>
+      <div><b>单次资金回报率（经营口径）</b>${prof.roi_per_cycle==null?'—':(prof.roi_per_cycle*100).toFixed(1)+'%'}</div>
+      <div><b>年化 ROC（资金口径，预测）</b>${prof.roc_annual==null?'—':(prof.roc_annual*100).toFixed(1)+'%'}（目标 ${(prof.target_roi*100).toFixed(0)}%）</div>
+      <div><b>年化 ROC（经营口径，参考）</b>${prof.roc_on_operating==null?'—':(prof.roc_on_operating*100).toFixed(1)+'%'}</div>
+      <div><b>卖出价</b>¥${prof.sell_cny} · 经营投入 ¥${prof.operating_investment_cny} · 前置垫付税费 ¥${prof.prepaid_taxes_cny} · <b>实际资金占用 ¥${prof.capital_occupied_cny}</b> · 占用 ${prof.capital_days} 天</div>`;
+  } else {
+    money += `<div><b>毛利</b><span class="muted">参数或行情不全，按规则不展示精确利润</span></div>`;
+  }
+  if (prof.cost_breakdown){
+    const cb = prof.cost_breakdown;
+    money += `<div><b>成本拆分</b>平台费 ¥${cb.platform_fee_cny} · 销项VAT ¥${cb.output_vat_cny} · 关税 ¥${cb.customs_duty_cny} · 消费税 ¥${cb.excise_cny} · 国内物流 ¥${cb.domestic_logistics_cny} · 出口报关 ¥${cb.export_customs_cny} · 国际运费 ¥${cb.international_logistics_cny}</div>`;
+  }
+  document.getElementById('money').innerHTML = money;
+  renderSixQ(d); renderRisk(d);
+  document.getElementById('warn').textContent = prof.basis==='range'
+    ? '注意：本页不展示精确利润，因为含暂估参数；把暂估改为已确认后才会出精确数字。'
+    : (prof.basis ? '' : '注意：缺少参数或可用行情时，系统不计算利润，也不把缺失当 0。');
+}
+
+function renderSixQ(d){
+  const box = document.getElementById('sixq');
+  const m = d.merchant_answers || {};
+  const items = m.items || {};
+  const order = m.order || Object.keys(items);
+  if (!order.length){ box.innerHTML = '<div class="muted">无</div>'; return; }
+  box.innerHTML = '<div class="tablewrap"><table><thead><tr><th>商家要问</th><th>回答</th><th>依据 / 为什么答不上</th></tr></thead><tbody>' +
+    order.map(k=>{const it=items[k]||{};return `<tr><td style="white-space:nowrap">${it.question||k}</td>
+      <td>${it.answer||'—'}</td><td class="muted small">${it.reason?('答不上：'+it.reason):'同一次测算'}</td></tr>`;}).join('') +
+    '</tbody></table></div>';
+}
+
+function renderRisk(d){
+  const box = document.getElementById('risk');
+  const r = d.risk || {};
+  if (!r.ok){ box.innerHTML = `<div class="muted">${r.reason||'暂不可测算'}</div>`; return; }
+  box.innerHTML = `<div><b>盈亏平衡售价</b>¥${r.break_even_sell_cny}（还能跌 ${(r.price_drop_room_ratio*100).toFixed(1)}%）</div>
+    <div><b>固定成本</b>¥${r.fixed_cost_cny} · <b>随售价变动的净留存比例</b>${(r.variable_ratio*100).toFixed(2)}%</div>
+    <div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>情景</th><th>售价</th><th>毛利</th><th>是否跌破平衡点</th></tr></thead><tbody>` +
+    (r.scenarios||[]).map(x=>`<tr><td>${x.scenario}</td><td class="num">¥${x.sell_cny}</td>
+      <td class="num">${x.gross_profit_cny<0?'<span class="tag t-bad">亏损 '+x.gross_profit_cny+'</span>':'¥'+x.gross_profit_cny}</td>
+      <td>${x.below_break_even?'是':'否'}</td></tr>`).join('') + '</tbody></table></div>' +
+    `<div class="muted small" style="margin-top:6px">${r.formula||''}</div>`;
+}
+
+function showDClass(dc){
+  const el = document.getElementById('dclass');
+  if (!dc){ el.style.display='none'; return; }
+  el.style.display='';
+  el.className = 'tag ' + (dc.code==='PROD'?'t-ok':'t-bad');
+  el.textContent = dc.label;
+}
+
+function renderTrace(d){
+  const box = document.getElementById('trace');
+  const p = d.profit || {};
+  const tr = (p.trace) || {};
+  const defs = d.definitions || {};
+  const inputs = tr.inputs || {};
+  if (!p.basis){ box.innerHTML = `<div class="muted">本次没有算出利润（缺参数或行情不可用），因此不展示任何口径数字。</div>`; return; }
+  const kv = (k,v)=>`<div><b>${k}</b>${v}</div>`;
+  const fmtPct = x => x==null?'—':(x*100).toFixed(1)+'%';
+  let html = kv('毛利口径', defs.gross_profit_cny||'') + kv('毛利率口径', defs.margin_on_sales||'');
+  if (p.basis==='exact'){
+    html += kv('毛利 ¥', p.gross_profit_cny) + kv('毛利率（毛利/售价）', fmtPct(p.gross_margin))
+         + kv('单次资金回报率（毛利/投入资金）', fmtPct(p.roi_per_cycle))
+         + kv('经营投入 ¥', p.operating_investment_cny) + kv('前置垫付税费 ¥', p.prepaid_taxes_cny)
+         + kv('实际资金占用 ¥', p.capital_occupied_cny) + kv('资金占用天数', p.capital_days+' 天')
+         + kv('年化 ROC（经营口径，参考）', fmtPct(p.roc_on_operating))
+         + kv('年化 ROC（预测，非已实现）', fmtPct(p.roc_annual));
+  } else {
+    html += kv('毛利区间 ¥', `¥${p.gross_profit_low} ~ ¥${p.gross_profit_high}`)
+         + kv('毛利率区间（毛利/售价）', `${fmtPct(p.gross_margin_low)} ~ ${fmtPct(p.gross_margin_high)}`)
+         + kv('年化 ROC 区间（预测）', `${fmtPct(p.roc_annual_low)} ~ ${fmtPct(p.roc_annual_high)}`)
+         + kv('投入资金 ¥', p.invested_cny) + kv('资金占用天数', p.capital_days+' 天');
+  }
+  html += kv('年化公式', defs.roc_annual||'');
+  html += kv('计算输入', Object.entries(inputs).map(([k,v])=>`${k}=${v==null?'—':v}`).join('；'));
+  box.innerHTML = html;
+}
+
+function renderSnapshot(d){
+  const box = document.getElementById('snap');
+  const s = d.snapshot || {};
+  if (s.error){ box.innerHTML = `<div class="tag t-bad">${s.error}</div>`; return; }
+  const vb = s.verdict==='ACTIVE'?'t-ok':s.verdict==='DEMO_ONLY'?'t-warn':'t-bad';
+  box.innerHTML = `
+    <div><b>快照编号</b>#${s.id??'—'}</div>
+    <div><b>生成时间</b>${t(s.created_at)}</div>
+    <div><b>行情版本</b>${t(s.market_ref)}</div>
+    <div><b>参数版本（SHA256 前 12 位）</b>${(s.params_version||'').slice(0,12)||'—'}</div>
+    <div><b>行情文件版本</b>${(s.inputs_version||'').slice(0,12)||'—'}</div>
+    <div><b>快照状态</b><span class="tag ${vb}">${s.verdict||'—'}</span>${s.revoke_reason?'<br><span class="muted">'+s.revoke_reason+'</span>':''}</div>`;
+}
+
+async function loadSnapHistory(key){
+  const r = await api('api/decision_snapshots?key=' + encodeURIComponent(key) + '&limit=8');
+  const rows = r.items || [];
+  const box = document.getElementById('snapList');
+  const vb = v => v==='ACTIVE'?'t-ok':v==='DEMO_ONLY'?'t-warn':'t-bad';
+  const vlabel = (v,s) => ({ACTIVE:'有效',DEMO_ONLY:'仅演示',SUPERSEDED:'已被 #'+(s&&s.superseded_by||'?')+' 取代',REVOKED:'已撤销'}[v]||v||'—');
+  box.innerHTML = `<table><thead><tr><th>#</th><th>结论</th><th>数据类</th><th>生成时间</th><th>行情版本</th><th>状态</th><th>撤销/取代说明</th></tr></thead><tbody>` +
+    rows.map(x=>`<tr><td>${x.id}</td><td>${x.decision_label||x.decision}</td><td>${x.data_class}</td><td class="muted">${x.created_at}</td>
+      <td class="muted" style="max-width:280px">${x.market_ref||'—'}</td>
+      <td><span class="tag ${vb(x.verdict)}">${vlabel(x.verdict,x)}</span></td>
+      <td class="muted" style="max-width:420px">${x.revoke_reason||(x.superseded_by?('历史预测保留，未被改写；由 #'+x.superseded_by+' 接续'):'—')}</td></tr>`).join('') + '</tbody></table>';
+}
+
+async function doRevalidate(){
+  const r = await api('api/revalidate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({record_key: CUR_KEY})});
+  const msg = document.getElementById('gmsg');
+  msg.className = 'msg ' + (r.ok?'ok':'err');
+  msg.textContent = r.ok ? `已校验 ${r.checked} 条快照；撤销 ${r.revoked.length} 条${r.revoked.length?'：'+r.revoked.map(x=>'#'+x.id+' '+x.reasons.join('/')).join('；'):''}` : `失败：${r.msg||''}`;
+  if (r.ok) await loadDecision(CUR_KEY);   // 撤销后立即刷新，页面不能还显示旧结论
+}
+
+async function doPurchase(){
+  const r = await api('api/purchase_entry', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({record_key: CUR_KEY})});
+  const msg = document.getElementById('gmsg');
+  msg.className = 'msg ' + (r.ok?'ok':'err');
+  if (!r.ok){ msg.textContent = `门禁阻断：${r.code} · ${r.msg}`; return; }
+  // 门禁通过 → 立刻建采购任务（服务端在同一写事务内再校验一次）
+  const price = (typeof LAST_PRICE !== 'undefined' && LAST_PRICE) || null;
+  const t = await api('api/purchase_task', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({record_key: CUR_KEY, qty: 1, target_price: price})});
+  msg.className = 'msg ' + (t.ok?'ok':'err');
+  msg.textContent = r.ok && t.ok
+    ? `门禁通过（快照 #${r.snapshot_id}）→ 采购任务 ${t.task_no} 已建（目标采购价 ¥${t.target_price_cny ?? price}）`
+    : `门禁通过但建任务失败：${t.code||''} · ${t.msg||''}`;
+  loadTasks();
+}
+
+async function loadTasks(){
+  const box = document.getElementById('tasks'); if (!box) return;
+  const r = await api('api/purchase_tasks?limit=10');
+  const items = (r.items||[]);
+  box.innerHTML = items.length
+    ? '<div class="muted">最近采购任务</div>' + items.map(t=>`<div>${t.task_no} · ${t.record_key} · 快照#${t.snapshot_id} · ${t.data_class} · 目标 ¥${t.target_price_cny??'—'} · ${t.status}</div>`).join('')
+    : '<div class="muted">暂无采购任务</div>';
+}
+
+(async()=>{
+  const h = await api('api/health').catch(()=>null);
+  document.getElementById('env').textContent = (h && h.isolation && h.isolation.test_env) ? '隔离测试环境' : '生产环境';
+  await loadMkt(); await loadParams(); await loadPick(); loadTasks();
+})();
+</script>
+</body>
+</html>

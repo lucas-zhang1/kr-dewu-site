@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="static_api.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采购管理 · KR-DEWU</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e5e7eb;--fg:#111827;--muted:#6b7280;--accent:#1d4ed8;--soft:#eff6ff;--warn:#b45309;--warnbg:#fffbeb;--danger:#b91c1c;--ok:#047857}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:600}
+header .sub{color:var(--muted);font-size:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:14px;margin:0 0 10px;font-weight:600;display:flex;align-items:center;gap:8px}
+h2 .n{color:var(--muted);font-weight:400;font-size:12px}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--warnbg);border:1px solid #f3e0b5;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.banner .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none;margin-top:6px}
+.banner strong{color:var(--warn)}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.verdict .big{font-size:22px;font-weight:600;margin:2px 0 4px}
+.verdict .why{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi .v{font-size:20px;font-weight:600}.kpi .l{color:var(--muted);font-size:12px}
+.kpi.act .v{color:var(--ok)}.kpi.block .v{color:var(--warn)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act{border:1px solid var(--line);border-radius:8px;padding:12px}
+.act .t{font-weight:600;font-size:13px;margin-bottom:4px}
+.act .d{color:var(--muted);font-size:12px}
+.pill{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+.pill.block{border-color:#f3d9d9;background:#fef2f2;color:var(--danger)}
+.pill.warn{border-color:#f3e0b5;background:var(--warnbg);color:var(--warn)}
+.pill.ok{border-color:#cdeee3;background:#ecfdf5;color:var(--ok)}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px;font-size:13px}
+.empty small{display:block;margin-top:6px;color:#9ca3af}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;color:var(--muted);position:sticky;top:0;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.title{max-width:330px;white-space:normal;line-height:1.4}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.block{border:1px solid var(--line);border-radius:8px;padding:12px}
+.block .h{font-weight:600;font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.block .b{color:var(--muted);font-size:12px}
+ul.plain{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12px}
+.muted{color:var(--muted)}.small{font-size:12px}
+.foot{color:#9ca3af;font-size:11px;text-align:center;margin-top:10px}
+a.link{color:var(--accent);text-decoration:none}
+@media(max-width:720px){.actions{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="ui.css">
+<script src="common.js"></script>
+<script src="r29_auth.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>采购中心 <span class="sub">KR-DEWU · 采购决策引擎</span></h1>
+    <div class="sub" id="hsub">正在加载决策结果…</div>
+  </div>
+  <div class="sub" id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
+  <span class="sub" id="ver" style="display:none">v2026.12.26.p0</span>
+</header>
+
+<div class="wrap">
+  <div class="banner" id="banner" style="display:none">
+    <span class="dot"></span>
+    <div id="bannertext"></div>
+  </div>
+
+  <div class="verdict">
+    <div class="small muted">今日采购结论</div>
+    <div class="big" id="verdict">—</div>
+    <div class="why" id="verdictwhy"></div>
+    <div class="kpis">
+      <div class="kpi act"><div class="v" id="k1">—</div><div class="l">可立即采购</div></div>
+      <div class="kpi"><div class="v" id="k2">—</div><div class="l">可谈价采购</div></div>
+      <div class="kpi"><div class="v" id="k3">—</div><div class="l">待人工核验</div></div>
+      <div class="kpi block"><div class="v" id="k4">—</div><div class="l">不可决策</div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>当前最需要处理</h2>
+    <div class="actions" id="actions"></div>
+  </section>
+
+  <section>
+    <h2>可执行采购 <span class="n">通过三道闸、可进入下单的商品</span></h2>
+    <div id="p1"></div>
+  </section>
+
+  <section>
+    <h2>待核验货源 <span class="n">OCR 发现，按「缺证据最少」排前面</span></h2>
+    <div id="todo"></div>
+  </section>
+
+  <section>
+    <h2>谈价与观察 <span class="n">毛利为正但未达目标回报率，附最高可采购价</span></h2>
+    <div id="p2"></div>
+  </section>
+
+  <section>
+    <h2>被否决 / 不可决策 <span class="n">每条都有具体阻断原因，不给笼统失败标签</span></h2>
+    <div id="bclabel" class="small muted" style="margin-bottom:6px"></div><div class="blocks" id="bc" style="margin-bottom:12px;grid-template-columns:repeat(4,minmax(190px,1fr))"></div><div class="blocks" id="blocks"></div>
+    <div id="p4list" style="margin-top:12px"></div>
+  </section>
+
+  <section>
+    <h2>实际收益（成交后） <span class="n">只用真实订单与凭证记账；未成交不计、不拿预测顶替</span></h2>
+    <div id="actuals">正在加载…</div>
+  </section>
+
+  <section>
+    <h2>数据与参数阻断 <span class="n">为什么今天一条建议都没有</span></h2>
+    <div id="gates"></div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const V = '2026.12.26.p0';
+let D = null;
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cny = v => v == null ? '—' : '¥' + Math.round(v).toLocaleString('zh-CN');
+const pct = v => v == null ? '—' : (v * 100).toFixed(1) + '%';
+
+function init() {
+  document.getElementById('ver').textContent = 'v' + V;
+  fetch('./data/procurement.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('数据文件 HTTP ' + r.status); return r.json(); })
+    .then(j => { D = j; render(); })
+    .catch(e => {
+      document.getElementById('hsub').textContent = '决策结果未加载：' + e.message;
+      document.getElementById('verdict').textContent = '无法显示结论';
+      document.getElementById('verdictwhy').textContent = '需要先生成决策：python3 procurement/run_decision.py（产物 cloud_app/data/procurement.json）';
+    });
+}
+
+function render() {
+  const s = D.summary, c = s.counts || {};
+  const p1 = (D.items || []).filter(i => i.grade === 'P1');
+  const p2 = (D.items || []).filter(i => i.grade === 'P2');
+  const p3 = (D.items || []).filter(i => i.grade === 'P3');
+  const p4 = (D.items || []).filter(i => i.grade === 'P4');
+
+  // 行情源阻断时：页面必须显示「暂停采购判断」，不让批量分档看起来可下单（GPT P1-01）
+  const msrc = D.market_source || null;
+  const mblocked = !!(msrc && msrc.status && msrc.status !== 'FRESH');
+
+  const ageH = s.market && s.market.age_h;
+  const paramsOk = s.params_ok;
+  const marketOk = ageH != null && ageH <= s.market.fresh_threshold_h;
+  const todoN = (D.items || []).filter(i => (i.state || 'DISCOVERED') === 'DISCOVERED' || (i.state || '') === 'REVIEW_REQUIRED').length;
+
+  document.getElementById('hsub').textContent =
+    '决策生成 ' + (D.generated_at || '').replace('T', ' ').slice(0, 16) +
+    ' · 输入 ' + ((D.inputs && D.inputs.counts && D.inputs.counts.domestic_sources) || 0) + ' 条货源 / ' +
+    ((D.inputs && D.inputs.counts && D.inputs.counts.latest_snapshots) || 0) + ' 款行情 · 指纹 ' + (D.inputs_hash || '').slice(0, 12);
+
+  if (mblocked) {
+    const b = document.getElementById('banner');
+    b.style.display = 'flex';
+    document.getElementById('bannertext').innerHTML =
+      '<b>行情不可用（' + esc(msrc.status) + '）</b>：' + esc(msrc.label || '行情数据源不可用') +
+      '。已暂停采购判断——下面的分档是引擎按输入快照算出的参考值，采购入口会拒绝（MARKET_SOURCE_BLOCKED）。';
+  }
+
+  document.getElementById('k1').textContent = mblocked ? '—' : (c.P1 || 0);
+  document.getElementById('k2').textContent = c.P2 || 0;
+  document.getElementById('k3').textContent = todoN;
+  document.getElementById('k4').textContent = c.P4 || 0;
+
+  // 结论：先给判断，再给原因
+  const vEl = document.getElementById('verdict');
+  const wEl = document.getElementById('verdictwhy');
+  if (mblocked) { vEl.textContent = '行情不可用：暂停采购判断'; wEl.textContent = 'KREAM 行情源被阻断，当前无法确认实时行情；引擎分档仅供参考，不能据此下单。'; }
+  else if (p1.length > 0) { vEl.textContent = p1.length + ' 只可立即采购'; wEl.textContent = '三道闸全过，按年化回报率降序。'; }
+  else if (p2.length > 0) { vEl.textContent = '暂无可立即采购，' + p2.length + ' 只可谈价'; wEl.textContent = '按当前报价回报率未达目标，附最高可采购价。'; }
+  else { vEl.textContent = '暂无可执行采购'; }
+
+  if (!p1.length && !p2.length) {
+    const why = [];
+    if (!marketOk) why.push('行情最新批次 ' + (ageH == null ? '缺失' : ageH + ' 小时前') + '，已超过 ' + s.market.invalid_threshold_h + ' 小时执行线，按规则撤销执行资格' +
+      (ageH != null && ageH > s.market.fresh_threshold_h && ageH <= s.market.invalid_threshold_h ? '（仅可待更新，不得采购）' : ''));
+    if (!paramsOk) why.push('成本参数缺 ' + (s.missing_params || []).length + ' 项，不得产出正式利润');
+    if (p4.length) why.push(todoN + ' 条货源尚未人工核验，未核验不得进入测算');
+    wEl.textContent = why.join('；') + '。';
+  }
+
+  // 顶部横幅（只一条，不重复警告）
+  const missing = s.missing_params || [];
+  const bannerTxt = [];
+  if (!marketOk) bannerTxt.push('行情数据已过期（' + (ageH == null ? '无采集时间' : ageH + ' 小时前') + '），采购上限一律不计算');
+  if (!paramsOk) bannerTxt.push('成本参数缺 ' + missing.length + ' 项（' + missing.map(m => m.name).join('、') + '），不产出净利润');
+  if (bannerTxt.length) {
+    document.getElementById('banner').style.display = 'flex';
+    document.getElementById('bannertext').innerHTML = '<strong>决策数据不完整。</strong>' + esc(bannerTxt.join('；')) + '。';
+  }
+
+  // 当前最需要处理
+  const acts = [];
+  acts.push({
+    t: marketOk ? '行情正常' : 'KREAM 行情恢复',
+    d: marketOk ? ('最新采集 ' + ageH + ' 小时前，满足 ' + (s.market.fresh_threshold_h || 2) + ' 小时采购准入时效') : ('最新有效批次 ' + ((s.market && s.market.latest_collected_at) || '—').slice(0, 16).replace('T', ' ') + '，需重新采集'),
+    p: marketOk ? '<span class="pill ok">正常</span>' : '<span class="pill block">阻断</span>'
+  });
+  acts.push({
+    t: '货源人工核验',
+    d: todoN + ' 条 OCR 记录等待确认身份、价格、成色与对应 KREAM 商品',
+    p: todoN ? '<span class="pill warn">待处理</span>' : '<span class="pill ok">已清空</span>'
+  });
+  acts.push({
+    t: '成本参数补齐',
+    d: paramsOk ? '必需参数齐全，可产出正式利润' : ('缺 ' + missing.length + ' 项：' + missing.map(m => m.name).join('、')),
+    p: paramsOk ? '<span class="pill ok">齐全</span>' : '<span class="pill warn">待补</span>'
+  });
+  acts.push({
+    t: '同款匹配',
+    d: '人工确认国内货源与 KREAM 商品的对应关系（标题相似不算匹配）',
+    p: '<span class="pill">依赖核验</span>'
+  });
+  document.getElementById('actions').innerHTML = acts.map(a =>
+    '<div class="act"><div class="t">' + esc(a.t) + ' ' + a.p + '</div><div class="d">' + esc(a.d) + '</div></div>').join('');
+
+  // 可执行采购
+  document.getElementById('p1').innerHTML = p1.length ? (mblocked
+      ? '<div class="empty" style="margin-bottom:10px"><b>暂停采购判断</b><small>行情源阻断期间，下列引擎 P1 仅供参考，不能下单</small></div>' + table(p1, mblocked)
+      : table(p1)) :
+    '<div class="empty">当前没有通过三道闸的商品<small>需要同时满足：行情 ≤' + (s.market.fresh_threshold_h || 2) + ' 小时、货源已人工核验并绑定 KREAM 商品、成本参数齐全</small></div>';
+
+  // 待核验
+  const todo = (D.items || []).filter(i => (i.state || 'DISCOVERED') === 'DISCOVERED' || i.state === 'REVIEW_REQUIRED');
+  document.getElementById('todo').innerHTML = todo.length ? (
+    '<div class="tablewrap"><table><thead><tr><th>货源</th><th>要价</th><th>成色</th><th>地区</th><th>当前阻断</th><th>核验还缺</th></tr></thead><tbody>' +
+    todo.slice(0, 30).map(i => {
+      const need = [];
+      if (!i.kr_product_key) need.push('对应 KREAM 商品');
+      need.push('品牌/型号/尺寸/颜色', '详情链接或平台 ID');
+      return '<tr><td class="title">' + esc(i.title) + '</td><td class="num">' + cny(i.price_now_cny) + '</td><td>' +
+        esc(i.condition || '—') + '</td><td>' + esc(i.city || '—') + '</td><td>' +
+        '<span class="pill">' + esc((i.reasons && i.reasons[0] && i.reasons[0].detail) || '—') + '</span></td><td class="small muted">' +
+        esc(need.join('、')) + '</td></tr>';
+    }).join('') + '</tbody></table></div>' +
+    (todo.length > 30 ? '<div class="small muted" style="margin-top:8px">仅显示前 30 条，共 ' + todo.length + ' 条</div>' : '') +
+    '<div class="small muted" style="margin-top:10px">核验命令：<code>python3 procurement/review.py list</code> / <code>review.py approve &lt;record_key&gt; --kr &lt;KREAM键&gt; --brand … --model …</code></div>'
+  ) : '<div class="empty">没有待核验记录</div>';
+
+  // 谈价与观察
+  const p23 = p2.concat(p3);
+  document.getElementById('p2').innerHTML = p23.length ? (
+    '<div class="tablewrap"><table><thead><tr><th>货源</th><th>现价</th><th>毛利</th><th>年化 ROC</th><th>最高可采购价</th><th>结论</th></tr></thead><tbody>' +
+    p23.map(i => '<tr><td class="title">' + esc(i.title) + '</td><td class="num">' + cny(i.price_now_cny) + '</td><td class="num">' +
+      cny(i.cost && i.cost.gross_profit_cny) + '</td><td class="num">' + pct(i.cost && i.cost.roc_annual) + '</td><td class="num">' +
+      cny(i.cost && i.cost.max_purchase_cny) + '</td><td><span class="pill ' + (i.grade === 'P2' ? 'warn' : '') + '">' + esc(i.grade_label) + '</span></td></tr>').join('') +
+    '</tbody></table></div>'
+  ) : '<div class="empty">没有进入谈价或观察阶段的商品<small>需要先有已核验货源 + 新鲜行情 + 齐全参数</small></div>';
+
+  // 被否决：按阻断闸分组
+  const groups = {};
+  p4.forEach(i => (i.reasons || []).forEach(r => { (groups[r.gate] = groups[r.gate] || []).push(i); }));
+  const bcLabels = {SOURCE: '商品自身缺证据/已失效', MATCH: '未确认 KREAM 同款', MARKET: '行情不可用/过期', PARAMS: '系统缺参数，暂无法计算'};
+  const bcCounts = s.block_counts || {};
+  const paramHit = p4.filter(i => (i.reasons || []).some(r => r.gate === '参数')).length;
+  const bcHtml = Object.keys(bcLabels).map(k =>
+    '<div class="block"><div class="h">' + bcLabels[k] + ' <span class="pill ' + ((bcCounts[k] || 0) ? 'block' : '') + '">' + (bcCounts[k] || 0) + ' 条</span></div>' +
+    '<div class="b">' + (k === 'PARAMS' ? '系统缺参数同时影响 ' + paramHit + ' 条（即使货源合格也暂不能算）' : (bcCounts[k] ? '以该项为首要归因' : '本批无此类')) + '</div></div>').join('') + '</div>';
+  document.getElementById('bclabel').textContent = '归因分类：按「首要归因」分组（商品自身不合格 / 系统暂时算不出来）；其余并存的阻断原因仍在右侧明细里逐条列出';
+  document.getElementById('bc').innerHTML = bcHtml;
+  document.getElementById('blocks').innerHTML = (Object.keys(groups).length ? Object.keys(groups).map(g =>
+    '<div class="block"><div class="h">' + esc(g) + '闸 <span class="pill block">' + groups[g].length + ' 条</span></div>' +
+    '<div class="b">' + esc(topReasons(g, groups[g])) + '</div></div>').join('') : '<div class="empty">没有不可决策记录</div>');
+
+  document.getElementById('p4list').innerHTML = p4.length ? (
+    '<div class="tablewrap"><table><thead><tr><th>货源</th><th>要价</th><th>状态</th><th>归因</th><th>阻断原因（逐条）</th></tr></thead><tbody>' +
+    p4.slice(0, 25).map(i => '<tr><td class="title">' + esc(i.title) + '</td><td class="num">' + cny(i.price_now_cny) + '</td><td>' +
+      esc(i.state || '—') + '</td><td class="small">' + esc((i.block_class_label || i.block_class || '—')) + (i.reasons && i.reasons.length > 1 ? '<span class="small muted">（首要）</span>' : '') + '</td><td class="small">' + (i.reasons || []).map(r => esc(r.gate + '：' + r.detail)).join('<br>') + '</td></tr>').join('') +
+    '</tbody></table></div>' +
+    (p4.length > 25 ? '<div class="small muted" style="margin-top:8px">仅显示前 25 条，共 ' + p4.length + ' 条；完整原因见 procurement/out/decisions.json</div>' : '')
+  ) : '';
+
+  // 数据与参数阻断
+  const mk = s.market || {};
+  const gateRows = [
+    ['行情时效', marketOk ? '<span class="pill ok">通过</span>' : '<span class="pill block">阻断</span>',
+      '最新采集 ' + ((mk.latest_collected_at || '—').slice(0, 16).replace('T', ' ')) + '，距今 ' + (ageH == null ? '—' : ageH + ' 小时') +
+      '；阈值：≤' + mk.fresh_threshold_h + ' 小时可采购，' + mk.fresh_threshold_h + '–' + mk.invalid_threshold_h + ' 小时只能待更新/观察，>' + mk.invalid_threshold_h + ' 小时撤销执行资格'],
+    ['货源核验', todoN === 0 ? '<span class="pill ok">通过</span>' : '<span class="pill block">阻断</span>',
+      todoN + ' 条未核验；核验通过需人工确认品牌/型号/尺寸/颜色 + 绑定 KREAM 商品'],
+    ['成本参数', paramsOk ? '<span class="pill ok">通过</span>' : '<span class="pill block">阻断</span>',
+      paramsOk ? '必需参数齐全' : ('缺 ' + missing.length + ' 项：' + missing.map(m => m.name + '（' + m.key + '）').join('、'))],
+    ['决策留痕', '<span class="pill ok">已记录</span>',
+      'run ' + (D.run_id || '—') + '；输入指纹 ' + (D.inputs_hash || '').slice(0, 16) + '；参数指纹 ' + (D.params_hash || '').slice(0, 16) +
+      '；算法 ' + (D.algo_version || '—') + '；行情 ' + (D.market_ref || '—') + '；有效期至 ' + ((D.expires_at || '—').slice(0, 16).replace('T', ' ')) +
+      '；复现快照 ' + (D.snapshot_path || '—') + '（python3 procurement/verify_audit.py 可离线复算）']
+  ];
+  document.getElementById('gates').innerHTML = '<div class="tablewrap"><table><thead><tr><th>闸门</th><th>状态</th><th>判定依据</th></tr></thead><tbody>' +
+    gateRows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="small">' + esc(r[2]) + '</td></tr>').join('') +
+    '</tbody></table></div>';
+
+  document.getElementById('foot').textContent =
+    '本页只读 procurement/out/decisions.json（与卡片、详情、导出同一份结果）· 未核验商品不产出任何利润数字 · ' +
+    'P4 ' + (c.P4 || 0) + ' 条 / 共 ' + (s.total || 0) + ' 条';
+}
+
+function topReasons(gate, items) {
+  const cnt = {};
+  items.forEach(i => (i.reasons || []).filter(r => r.gate === gate).forEach(r => {
+    if (r.code) cnt[r.code + '|' + r.detail] = (cnt[r.code + '|' + r.detail] || 0) + 1;
+  }));
+  const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3);
+  return top.map(k => cnt[k] + ' 条 · ' + k.split('|')[1]).join('；') || '—';
+}
+
+function table(items, blocked) {
+  return '<div class="tablewrap"><table><thead><tr><th>货源</th><th>采购价</th><th>售价</th><th>毛利</th><th>年化 ROC</th><th>周期</th><th>结论</th></tr></thead><tbody>' +
+    items.map(i => '<tr><td class="title">' + esc(i.title) + '</td><td class="num">' + cny(i.price_now_cny) + '</td><td class="num">' +
+      cny(i.cost && i.cost.sell_cny) + '</td><td class="num">' + cny(i.cost && i.cost.gross_profit_cny) + '</td><td class="num">' +
+      pct(i.cost && i.cost.roc_annual) + '</td><td class="num">' + ((i.cost && i.cost.cycle_days) || '—') + ' 天</td><td>' +
+      (blocked ? '<span class="pill warn">暂停判断（引擎 ' + esc(i.grade || '') + '）</span>'
+               : '<span class="pill ok">' + esc(i.grade_label || i.grade || '') + '</span>') + '</td></tr>').join('') +
+    '</tbody></table></div>';
+}
+
+init();
+</script>
+
+<script>
+async function loadActuals(){
+  const box = document.getElementById('actuals');
+  try{
+    const r = await fetch('api/actuals_summary').then(x=>x.json());
+    if (!r.ok){ box.innerHTML = '<span class="muted">读取失败：'+(r.msg||r.code||'未知')+'</span>'; return; }
+    const head = `<div class="small" style="margin-bottom:8px">已结算 <b>${r.actual_count}</b> 笔 · 未成交 <b>${r.without_actual_count}</b> · 记录不完整 <b>${r.incomplete_count}</b> · 实际毛利合计 <b>${r.total_actual_gross_cny==null?'—':'¥'+r.total_actual_gross_cny}</b>（不计未成交与不完整）</div>`;
+    if (!r.items.length){ box.innerHTML = head + '<div class="muted">还没有采购任务，自然没有实际收益记录。</div>'; return; }
+    box.innerHTML = head + '<div class="tablewrap"><table><thead><tr><th>任务</th><th>状态</th><th>实际毛利</th><th>到账净额</th><th>采购现金支出</th><th>凭证</th><th>说明</th></tr></thead><tbody>' +
+      r.items.map(i=>{
+        const a = i.actual || {};
+        const st = i.status==='ACTUAL'?'有效':i.status==='INCOMPLETE'?'不完整':'未成交';
+        return `<tr><td>${esc(i.task_no)}</td><td>${st}</td><td class="num">${a.gross_profit_cny==null?'—':'¥'+a.gross_profit_cny}</td>
+        <td class="num">${a.settle_amount_cny==null?'—':'¥'+a.settle_amount_cny}</td><td class="num">${a.purchase_cash_out_cny==null?'—':'¥'+a.purchase_cash_out_cny}</td>
+        <td class="small">${(a.records||[]).map(x=>esc(x.source_ref)).join(' / ')||'—'}</td>
+        <td class="small muted">${esc((i.missing||[]).join('、')||i.policy||'')}</td></tr>`;
+      }).join('')+'</tbody></table></div>';
+  }catch(e){ box.innerHTML = '<span class="muted">读取失败：'+e+'</span>'; }
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+loadActuals();
+</script>
+</body>
+</html>
