@@ -196,6 +196,14 @@ function renderMeta(){
   var ready=items.filter(function(x){return x.trend_ready;}).length;
   $('mReady').textContent=ready+' / '+items.length+' 款';
   var cp=DATA.collect_progress||{};
+  /* 静态站闸门不能只说“源站故障”：原生站 kream.co.kr 确实不可达，但采集走的是
+     ReefAPI 第三方只读接口，最近批次真实成功。这里把两条口径分开显示，避免用户误判“系统不能用”。 */
+  if(window.KR_STATIC && cp.channel==='reefapi' && cp.last_code==='OK' && $('mGate')){
+    $('mGate').textContent='原生站不可达 · 采集通道正常';
+    $('mGate').className='v warn';
+    $('mNote').textContent='原生站 kream.co.kr 在本机与云端出口均不可达；当前采集走 ReefAPI 公开只读接口，最近批次 '
+      +(cp.last_batch_at?('（'+cp.last_batch_at+'）'):'')+' 已成功并入看板。';
+  }
   $('mToday').textContent=(cp.covered_today==null?'—':cp.covered_today)+' / '+(cp.target_per_day==null?'—':cp.target_per_day)+' 款';
   $('mTry').textContent=(cp.attempts_today==null?'—':cp.attempts_today)+' 次'+(cp.last_code?('／code='+cp.last_code):'');
   $('mQuoteReady').textContent=items.filter(function(x){return !!x.quote;}).length+' / '+items.length+' 款';

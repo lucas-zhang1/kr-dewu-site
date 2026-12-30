@@ -13,7 +13,7 @@
   },
   "snapshot_run": "dec-20261229T023216Z",
   "snapshot_file": "procurement/out/snapshots/dec-20261229T023216Z.json",
-  "generated_at": "2026-12-30T17:38:22+08:00",
+  "generated_at": "2026-12-30T17:46:15+08:00",
   "fx_krw_to_cny": 0.0050108,
   "fx_source": "中国外汇交易中心 2026-12-25 9:15 中间价：1元=199.57韩元",
   "quote_ready_count": 142,
@@ -52,7 +52,7 @@
   "covered_days": null,
   "attempts_today": 294,
   "consecutive_fail": null,
-  "last_batch_at": "2026-12-30 17:38:22",
+  "last_batch_at": "2026-12-30 17:46:15",
   "last_code": "OK",
   "channel": "reefapi"
  },
@@ -136,10 +136,10 @@
       "raw": "{\"price\": 158000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 148000,
+    "bid_max_krw": 148000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 155000,
@@ -222,10 +222,10 @@
       "raw": "{\"price\": 85000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 82000,
+    "bid_max_krw": 82000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 86000,
@@ -308,10 +308,10 @@
       "raw": "{\"price\": 40000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 36000,
+    "bid_max_krw": 36000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 41000,
@@ -501,10 +501,10 @@
       "raw": "{\"price\": 135000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 126000,
+    "bid_max_krw": 126000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 128000,
@@ -588,10 +588,10 @@
       "raw": "{\"price\": 87000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 80000,
+    "bid_max_krw": 80000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 86000,
@@ -679,10 +679,10 @@
       "raw": "{\"price\": 80000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 67000,
+    "bid_max_krw": 67000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 75000,
@@ -770,10 +770,10 @@
       "raw": "{\"price\": 95000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 89000,
+    "bid_max_krw": 89000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 92000,
@@ -856,10 +856,10 @@
       "raw": "{\"price\": 129000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 124000,
+    "bid_max_krw": 124000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 130000,
@@ -942,10 +942,10 @@
       "raw": "{\"price\": 34000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 28000,
+    "bid_max_krw": 28000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 32000,
@@ -1049,10 +1049,10 @@
       "raw": "{\"price\": 338000, \"size\": \"본품+박스+케이스+렌즈클리너\", \"fast_delivery\": true, \"traded_at\":"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 301000,
+    "bid_max_krw": 301000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 290000,
@@ -1066,7 +1066,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "231512",
@@ -1136,10 +1136,10 @@
       "raw": "{\"price\": 83000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 72000,
+    "bid_max_krw": 72000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 84000,
@@ -1222,10 +1222,10 @@
       "raw": "{\"price\": 236000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 232000,
+    "bid_max_krw": 232000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 236000,
@@ -1308,10 +1308,10 @@
       "raw": "{\"price\": 178000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 167000,
+    "bid_max_krw": 167000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 174000,
@@ -1415,10 +1415,10 @@
       "raw": "{\"price\": 660000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 630000,
+    "bid_max_krw": 630000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 658000,
@@ -1432,7 +1432,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "107609",
@@ -1502,10 +1502,10 @@
       "raw": "{\"price\": 75000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 76000,
+    "bid_max_krw": 76000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 72000,
@@ -1588,10 +1588,10 @@
       "raw": "{\"price\": 64000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 57000,
+    "bid_max_krw": 57000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 62000,
@@ -1674,10 +1674,10 @@
       "raw": "{\"price\": 160000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 150000,
+    "bid_max_krw": 150000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 160000,
@@ -1760,10 +1760,10 @@
       "raw": "{\"price\": 715000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 681000,
+    "bid_max_krw": 681000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 719000,
@@ -1847,10 +1847,10 @@
       "raw": "{\"price\": 102000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 95000,
+    "bid_max_krw": 95000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 100000,
@@ -1933,10 +1933,10 @@
       "raw": "{\"price\": 73000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 67000,
+    "bid_max_krw": 67000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 72000,
@@ -2019,10 +2019,10 @@
       "raw": "{\"price\": 51000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 45000,
+    "bid_max_krw": 45000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 47000,
@@ -2126,10 +2126,10 @@
       "raw": "{\"price\": 586000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 565000,
+    "bid_max_krw": 565000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 589000,
@@ -2143,7 +2143,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "192080",
@@ -2213,10 +2213,10 @@
       "raw": "{\"price\": 59000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 53000,
+    "bid_max_krw": 53000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 57000,
@@ -2299,10 +2299,10 @@
       "raw": "{\"price\": 81000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 76000,
+    "bid_max_krw": 76000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 82000,
@@ -2385,10 +2385,10 @@
       "raw": "{\"price\": 594000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": false, \"traded_at\": \"20"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 588000,
+    "bid_max_krw": 588000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 625000,
@@ -2493,10 +2493,10 @@
       "raw": "{\"price\": 693000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 612000,
+    "bid_max_krw": 612000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 679000,
@@ -2580,10 +2580,10 @@
       "raw": "{\"price\": 420000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 380000,
+    "bid_max_krw": 380000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 419000,
@@ -2667,10 +2667,10 @@
       "raw": "{\"price\": 535000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 491000,
+    "bid_max_krw": 491000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 529000,
@@ -2754,10 +2754,10 @@
       "raw": "{\"price\": 491000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 416000,
+    "bid_max_krw": 416000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 492000,
@@ -2841,10 +2841,10 @@
       "raw": "{\"price\": 2519000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2400000,
+    "bid_max_krw": 2400000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2389000,
@@ -2928,10 +2928,10 @@
       "raw": "{\"price\": 454000, \"size\": \"150\", \"fast_delivery\": true, \"traded_at\": \"2026-12-28"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 499000,
+    "bid_max_krw": 499000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 440000,
@@ -3015,10 +3015,10 @@
       "raw": "{\"price\": 700000, \"size\": \"본품+박스\", \"fast_delivery\": false, \"traded_at\": \"2026-12"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 677000,
+    "bid_max_krw": 677000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 739000,
@@ -3241,10 +3241,10 @@
       "raw": "{\"price\": 1765000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1870000,
+    "bid_max_krw": 1870000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1759000,
@@ -3258,7 +3258,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "36784",
@@ -3349,10 +3349,10 @@
       "raw": "{\"price\": 760000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 691000,
+    "bid_max_krw": 691000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 762000,
@@ -3366,7 +3366,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "196880",
@@ -3457,10 +3457,10 @@
       "raw": "{\"price\": 429000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 392000,
+    "bid_max_krw": 392000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 429000,
@@ -3474,7 +3474,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "49493",
@@ -3683,10 +3683,10 @@
       "raw": "{\"price\": 1820000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"20"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1643000,
+    "bid_max_krw": 1643000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1588000,
@@ -3700,7 +3700,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "295616",
@@ -3884,10 +3884,10 @@
       "raw": "{\"price\": 1469000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"20"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1351000,
+    "bid_max_krw": 1351000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1449000,
@@ -3971,10 +3971,10 @@
       "raw": "{\"price\": 415000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 336000,
+    "bid_max_krw": 336000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 370000,
@@ -4058,10 +4058,10 @@
       "raw": "{\"price\": 2279000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2206000,
+    "bid_max_krw": 2206000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2200000,
@@ -4145,10 +4145,10 @@
       "raw": "{\"price\": 411000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 350000,
+    "bid_max_krw": 350000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 429000,
@@ -4253,10 +4253,10 @@
       "raw": "{\"price\": 763000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 714000,
+    "bid_max_krw": 714000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 752000,
@@ -4270,7 +4270,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "64516",
@@ -4361,10 +4361,10 @@
       "raw": "{\"price\": 809000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 729000,
+    "bid_max_krw": 729000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 749000,
@@ -4378,7 +4378,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "146445",
@@ -4587,10 +4587,10 @@
       "raw": "{\"price\": 2764000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2745000,
+    "bid_max_krw": 2745000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2709000,
@@ -4604,7 +4604,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "196879",
@@ -4695,10 +4695,10 @@
       "raw": "{\"price\": 473000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 451000,
+    "bid_max_krw": 451000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 479000,
@@ -4712,7 +4712,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "45794",
@@ -4782,10 +4782,10 @@
       "raw": "{\"price\": 762000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 715000,
+    "bid_max_krw": 715000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 775000,
@@ -4890,10 +4890,10 @@
       "raw": "{\"price\": 700000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 683000,
+    "bid_max_krw": 683000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 740000,
@@ -4907,7 +4907,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "49486",
@@ -4977,10 +4977,10 @@
       "raw": "{\"price\": 900000, \"size\": \"중고\", \"fast_delivery\": false, \"traded_at\": \"2026-12-20"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1235000,
+    "bid_max_krw": 1235000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1422000,
@@ -5064,10 +5064,10 @@
       "raw": "{\"price\": 1123000, \"size\": \"UK 9.5\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1200000,
+    "bid_max_krw": 1200000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1049000,
@@ -5268,10 +5268,10 @@
       "raw": "{\"price\": 1400000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1675000,
+    "bid_max_krw": 1675000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1552000,
@@ -5355,10 +5355,10 @@
       "raw": "{\"price\": 646000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 640000,
+    "bid_max_krw": 640000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 642000,
@@ -5442,10 +5442,10 @@
       "raw": "{\"price\": 725000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 655000,
+    "bid_max_krw": 655000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 700000,
@@ -5529,10 +5529,10 @@
       "raw": "{\"price\": 789000, \"size\": \"M\", \"fast_delivery\": true, \"traded_at\": \"2026-12-21T0"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 760000,
+    "bid_max_krw": 760000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 798000,
@@ -5757,10 +5757,10 @@
       "raw": "{\"price\": 1519000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"20"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1498000,
+    "bid_max_krw": 1498000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1390000,
@@ -5774,7 +5774,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "68346",
@@ -5844,10 +5844,10 @@
       "raw": "{\"price\": 2081000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2110000,
+    "bid_max_krw": 2110000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2086000,
@@ -6067,10 +6067,10 @@
       "raw": "{\"price\": 1797000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1630000,
+    "bid_max_krw": 1630000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1780000,
@@ -6084,7 +6084,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "146443",
@@ -6295,10 +6295,10 @@
       "raw": "{\"price\": 2442000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2407000,
+    "bid_max_krw": 2407000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2465000,
@@ -6312,7 +6312,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "75215",
@@ -6382,10 +6382,10 @@
       "raw": "{\"price\": 773000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 723000,
+    "bid_max_krw": 723000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 790000,
@@ -6558,10 +6558,10 @@
       "raw": "{\"price\": 1650000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"20"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1503000,
+    "bid_max_krw": 1503000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1550000,
@@ -6645,10 +6645,10 @@
       "raw": "{\"price\": 55000, \"size\": \"국내정식발매 (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at\": "
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 41000,
+    "bid_max_krw": 41000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 47000,
@@ -6789,10 +6789,10 @@
       "raw": "{\"price\": 2119000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2180000,
+    "bid_max_krw": 2180000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2114000,
@@ -6876,10 +6876,10 @@
       "raw": "{\"price\": 696000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 649000,
+    "bid_max_krw": 649000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 680000,
@@ -7141,7 +7141,7 @@
     "data_tag": "REAL_PAGE_CDP_DOM"
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "361632",
@@ -7211,10 +7211,10 @@
       "raw": "{\"price\": 494000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 452000,
+    "bid_max_krw": 452000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 488000,
@@ -7298,10 +7298,10 @@
       "raw": "{\"price\": 2059000, \"size\": \"UK 8\", \"fast_delivery\": false, \"traded_at\": \"2026-10"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1750000,
+    "bid_max_krw": 1750000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1900000,
@@ -7406,10 +7406,10 @@
       "raw": "{\"price\": 755000, \"size\": \"70\", \"fast_delivery\": false, \"traded_at\": \"2026-12-21"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 697000,
+    "bid_max_krw": 697000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 665000,
@@ -7423,7 +7423,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "47213",
@@ -7493,10 +7493,10 @@
       "raw": "{\"price\": 1607000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1507000,
+    "bid_max_krw": 1507000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1607000,
@@ -7721,10 +7721,10 @@
       "raw": "{\"price\": 1066000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 988000,
+    "bid_max_krw": 988000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 985000,
@@ -7738,7 +7738,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "45796",
@@ -7808,10 +7808,10 @@
       "raw": "{\"price\": 399000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 360000,
+    "bid_max_krw": 360000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 370000,
@@ -8034,10 +8034,10 @@
       "raw": "{\"price\": 2014000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1925000,
+    "bid_max_krw": 1925000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2198000,
@@ -8051,7 +8051,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "46029",
@@ -8228,10 +8228,10 @@
       "raw": "{\"price\": 1775000, \"size\": \"본품+더스트백\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1536000,
+    "bid_max_krw": 1536000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1827000,
@@ -8315,10 +8315,10 @@
       "raw": "{\"price\": 613000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 556000,
+    "bid_max_krw": 556000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 605000,
@@ -8536,10 +8536,10 @@
       "raw": "{\"price\": 3500000, \"size\": \"본품+더스트백\", \"fast_delivery\": false, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 3566000,
+    "bid_max_krw": 3566000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 3385000,
@@ -8553,7 +8553,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "67913",
@@ -8634,10 +8634,10 @@
       "raw": "{\"price\": 684000, \"size\": \"75\", \"fast_delivery\": true, \"traded_at\": \"2026-12-17T"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 596000,
+    "bid_max_krw": 596000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 567000,
@@ -8651,7 +8651,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "47209",
@@ -8721,10 +8721,10 @@
       "raw": "{\"price\": 1139000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1037000,
+    "bid_max_krw": 1037000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1065000,
@@ -8932,10 +8932,10 @@
       "raw": "{\"price\": 1855000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1801000,
+    "bid_max_krw": 1801000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1750000,
@@ -8949,7 +8949,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "145624",
@@ -9143,10 +9143,10 @@
       "raw": "{\"price\": 1890000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1770000,
+    "bid_max_krw": 1770000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1798000,
@@ -9160,7 +9160,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "52341",
@@ -9230,10 +9230,10 @@
       "raw": "{\"price\": 1739000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1673000,
+    "bid_max_krw": 1673000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1775000,
@@ -9441,10 +9441,10 @@
       "raw": "{\"price\": 2102000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1893000,
+    "bid_max_krw": 1893000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1950000,
@@ -9458,7 +9458,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "46636",
@@ -9528,10 +9528,10 @@
       "raw": "{\"price\": 652000, \"size\": \"XL\", \"fast_delivery\": true, \"traded_at\": \"2026-11-24T"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 665000,
+    "bid_max_krw": 665000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 599000,
@@ -9620,10 +9620,10 @@
       "raw": "{\"price\": 364000, \"size\": \"본품+박스+케이스+렌즈클리너\", \"fast_delivery\": true, \"traded_at\":"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 290000,
+    "bid_max_krw": 290000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 353000,
@@ -9637,7 +9637,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "45795",
@@ -9707,10 +9707,10 @@
       "raw": "{\"price\": 720000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 681000,
+    "bid_max_krw": 681000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 734000,
@@ -9794,10 +9794,10 @@
       "raw": "{\"price\": 682000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 597000,
+    "bid_max_krw": 597000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 625000,
@@ -9881,10 +9881,10 @@
       "raw": "{\"price\": 52000, \"size\": \"국내정식발매 (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at\": "
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 32000,
+    "bid_max_krw": 32000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 50000,
@@ -9968,10 +9968,10 @@
       "raw": "{\"price\": 880000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 754000,
+    "bid_max_krw": 754000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 798000,
@@ -10055,10 +10055,10 @@
       "raw": "{\"price\": 1058000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 985000,
+    "bid_max_krw": 985000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1085000,
@@ -10142,10 +10142,10 @@
       "raw": "{\"price\": 819000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 710000,
+    "bid_max_krw": 710000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 829000,
@@ -10285,10 +10285,10 @@
       "raw": "{\"price\": 2099000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1759000,
+    "bid_max_krw": 1759000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1910000,
@@ -10372,10 +10372,10 @@
       "raw": "{\"price\": 2070000, \"size\": \"UK 9.5\", \"fast_delivery\": false, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1600000,
+    "bid_max_krw": 1600000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1899000,
@@ -10459,10 +10459,10 @@
       "raw": "{\"price\": 459000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 403000,
+    "bid_max_krw": 403000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 539000,
@@ -10546,10 +10546,10 @@
       "raw": "{\"price\": 594000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 505000,
+    "bid_max_krw": 505000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 562000,
@@ -10633,10 +10633,10 @@
       "raw": "{\"price\": 144000, \"size\": \"국내정식발매\", \"fast_delivery\": true, \"traded_at\": \"2026-12"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 107000,
+    "bid_max_krw": 107000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 115000,
@@ -10720,10 +10720,10 @@
       "raw": "{\"price\": 1564000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1526000,
+    "bid_max_krw": 1526000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1629000,
@@ -10919,10 +10919,10 @@
       "raw": "{\"price\": 2250000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2060000,
+    "bid_max_krw": 2060000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2197000,
@@ -11011,10 +11011,10 @@
       "raw": "{\"price\": 767000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 748000,
+    "bid_max_krw": 748000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 779000,
@@ -11028,7 +11028,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "246868",
@@ -11179,10 +11179,10 @@
       "raw": "{\"price\": 2686000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2551000,
+    "bid_max_krw": 2551000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2850000,
@@ -11266,10 +11266,10 @@
       "raw": "{\"price\": 920000, \"size\": \"본품+박스+더스트백+쇼핑백\", \"fast_delivery\": true, \"traded_at\": "
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 800000,
+    "bid_max_krw": 800000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 915000,
@@ -11468,10 +11468,10 @@
       "raw": "{\"price\": 1500000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1242000,
+    "bid_max_krw": 1242000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1469000,
@@ -11669,10 +11669,10 @@
       "raw": "{\"price\": 2775000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2501000,
+    "bid_max_krw": 2501000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2750000,
@@ -11875,10 +11875,10 @@
       "raw": "{\"price\": 1280000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1143000,
+    "bid_max_krw": 1143000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1155000,
@@ -11973,10 +11973,10 @@
       "raw": "{\"price\": 3349000, \"size\": \"48\", \"fast_delivery\": true, \"traded_at\": \"2026-12-08"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 3202000,
+    "bid_max_krw": 3202000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 3230000,
@@ -11990,7 +11990,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "50512",
@@ -12060,10 +12060,10 @@
       "raw": "{\"price\": 2630000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2321000,
+    "bid_max_krw": 2321000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2986000,
@@ -12244,10 +12244,10 @@
       "raw": "{\"price\": 2238000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1963000,
+    "bid_max_krw": 1963000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2180000,
@@ -12331,10 +12331,10 @@
       "raw": "{\"price\": 512000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 387000,
+    "bid_max_krw": 387000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 365000,
@@ -12423,10 +12423,10 @@
       "raw": "{\"price\": 810000, \"size\": \"IT 43\", \"fast_delivery\": false, \"traded_at\": \"2026-12"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1000000,
+    "bid_max_krw": 1000000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 894000,
@@ -12440,7 +12440,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "190590",
@@ -12597,10 +12597,10 @@
       "raw": "{\"price\": 1945000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1866000,
+    "bid_max_krw": 1866000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2100000,
@@ -12695,10 +12695,10 @@
       "raw": "{\"price\": 799000, \"size\": \"L\", \"fast_delivery\": true, \"traded_at\": \"2026-12-14T1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 753000,
+    "bid_max_krw": 753000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 734000,
@@ -12712,7 +12712,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "445293",
@@ -12901,10 +12901,10 @@
       "raw": "{\"price\": 1975000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1850000,
+    "bid_max_krw": 1850000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1890000,
@@ -12918,7 +12918,7 @@
     "data_tag": null
    },
    "batch": "20261230T092233Z",
-   "collected_at": "2026-12-30T17:38:22+08:00"
+   "collected_at": "2026-12-30T17:46:15+08:00"
   },
   {
    "product_id": "67909",
@@ -12988,10 +12988,10 @@
       "raw": "{\"price\": 1113000, \"size\": \"85\", \"fast_delivery\": false, \"traded_at\": \"2026-10-0"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 630000,
+    "bid_max_krw": 630000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 750000,
@@ -13187,10 +13187,10 @@
       "raw": "{\"price\": 2720000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2531000,
+    "bid_max_krw": 2531000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2580000,
@@ -13274,10 +13274,10 @@
       "raw": "{\"price\": 2883000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2603000,
+    "bid_max_krw": 2603000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2879000,
@@ -13380,10 +13380,10 @@
       "raw": "{\"price\": 2180000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1800000,
+    "bid_max_krw": 1800000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2040000,
@@ -13467,10 +13467,10 @@
       "raw": "{\"price\": 814000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 789000,
+    "bid_max_krw": 789000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 920000,
@@ -13610,10 +13610,10 @@
       "raw": "{\"price\": 630000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 471000,
+    "bid_max_krw": 471000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 590000,
@@ -13764,10 +13764,10 @@
       "raw": "{\"price\": 2474000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1839000,
+    "bid_max_krw": 1839000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2170000,
@@ -13897,10 +13897,10 @@
       "raw": "{\"price\": 2390000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2073000,
+    "bid_max_krw": 2073000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2399000,
@@ -14014,10 +14014,10 @@
       "raw": "{\"price\": 3150000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2537000,
+    "bid_max_krw": 2537000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 3275000,
@@ -14188,10 +14188,10 @@
       "raw": "{\"price\": 3526000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 3100000,
+    "bid_max_krw": 3100000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 3499000,
@@ -14331,10 +14331,10 @@
       "raw": "{\"price\": 3150000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2232000,
+    "bid_max_krw": 2232000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2680000,
@@ -14525,10 +14525,10 @@
       "raw": "{\"price\": 2799000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2294000,
+    "bid_max_krw": 2294000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2982000,
@@ -14631,10 +14631,10 @@
       "raw": "{\"price\": 2660000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2650000,
+    "bid_max_krw": 2650000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 3481000,
@@ -14784,10 +14784,10 @@
       "raw": "{\"price\": 1785000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 900000,
+    "bid_max_krw": 900000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1499000,
@@ -14937,10 +14937,10 @@
       "raw": "{\"price\": 2190000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1300000,
+    "bid_max_krw": 1300000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2048000,
@@ -15043,10 +15043,10 @@
       "raw": "{\"price\": 2059000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2000000,
+    "bid_max_krw": 2000000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2474000,
@@ -15479,10 +15479,10 @@
       "raw": "{\"price\": 2850000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2500000,
+    "bid_max_krw": 2500000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2805000,
@@ -15676,10 +15676,10 @@
       "raw": "{\"price\": 539000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 480000,
+    "bid_max_krw": 480000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 490000,
@@ -15839,10 +15839,10 @@
     "as_of": "2026-12-30T17:36:02+08:00",
     "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
     "trades": [],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 3500000,
+    "bid_max_krw": 3500000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 4790000,
@@ -16046,10 +16046,10 @@
       "raw": "{\"price\": 85000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-1"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 69000,
+    "bid_max_krw": 69000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 78000,
@@ -16496,10 +16496,10 @@
       "raw": "{\"price\": 199000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 167000,
+    "bid_max_krw": 167000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 185000,
@@ -16602,10 +16602,10 @@
       "raw": "{\"price\": 299000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 267000,
+    "bid_max_krw": 267000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 290000,
@@ -16708,10 +16708,10 @@
       "raw": "{\"price\": 428000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 393000,
+    "bid_max_krw": 393000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 420000,
@@ -16902,10 +16902,10 @@
       "raw": "{\"price\": 1323000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1204000,
+    "bid_max_krw": 1204000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1350000,
@@ -17096,10 +17096,10 @@
       "raw": "{\"price\": 1670000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1635000,
+    "bid_max_krw": 1635000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1747000,
@@ -17290,10 +17290,10 @@
       "raw": "{\"price\": 4004000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 3226000,
+    "bid_max_krw": 3226000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 3600000,
@@ -17484,10 +17484,10 @@
       "raw": "{\"price\": 760000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 700000,
+    "bid_max_krw": 700000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 750000,
@@ -17611,10 +17611,10 @@
       "raw": "{\"price\": 2578000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2450000,
+    "bid_max_krw": 2450000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2400000,
@@ -17785,10 +17785,10 @@
       "raw": "{\"price\": 2816000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2800000,
+    "bid_max_krw": 2800000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2954000,
@@ -17979,10 +17979,10 @@
       "raw": "{\"price\": 2604000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 2416000,
+    "bid_max_krw": 2416000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 2598000,
@@ -18178,10 +18178,10 @@
       "raw": "{\"price\": 370000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 351000,
+    "bid_max_krw": 351000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 359000,
@@ -18441,10 +18441,10 @@
       "raw": "{\"price\": 1370000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": null,
-    "bid_max_krw": null,
-    "bid_count": 0,
-    "bid_status": null,
+    "bid_min_krw": 1331000,
+    "bid_max_krw": 1331000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 1389000,
