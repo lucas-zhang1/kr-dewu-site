@@ -1,0 +1,43 @@
+name: params-writeback
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: params-writeback
+  cancel-in-progress: false
+jobs:
+  writeback:
+    if: startsWith(github.event.issue.title, '[参数]') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply params
+        run: |
+          printf '%s' "$BODY" > /tmp/body.md
+          python3 tools/apply_params.py /tmp/body.md "$NUMBER"
+        env:
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+      - name: Commit
+        run: |
+          git config user.name "kr-dewu-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/params_override.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "params: writeback from issue #$NUMBER" && git push; fi
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+      - name: Comment and close
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const n = Number(process.env.NUMBER)
+            await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: n, body: '参数已并入 data/params_override.json，约 1 分钟后线上生效。' })
+            await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: n, state: 'closed' })
+        env:
+          NUMBER: ${{ github.event.issue.number }}
