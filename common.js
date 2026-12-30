@@ -39,10 +39,23 @@
   var HREF_OF = {};
   NAV.concat(LEGACY).forEach(function (i) { HREF_OF[i[1]] = i[0]; });
 
+  var V = "?v=20261230b";
+
+  /* 站点可能部署在子目录（GitHub Pages /kr-dewu-site/），链接必须按当前目录前缀拼接，
+     否则子目录部署下会打到域名根目录形成 404。 */
+  function base() {
+    var p = location.pathname, i = p.lastIndexOf("/");
+    return i >= 0 ? p.slice(0, i + 1) : "/";
+  }
+  function link(path) {
+    return base() + String(path).replace(/^\/+/, "") + V;
+  }
+
   function currentPath() {
-    var here = location.pathname;
-    if (here === "/" || here === "" || here === "/index.html") here = "/desk.html";
-    return here;
+    var here = location.pathname.split("/").pop() || "";
+    here = here.replace(/^\.?\//, "");
+    if (here === "" || /^(index|)\.html$/.test(here) || here.indexOf(".") < 0) here = "desk.html";
+    return "/" + here;
   }
 
   function renderNav() {
@@ -52,7 +65,7 @@
     el.textContent = "";
     function add(item) {
       var a = document.createElement("a");
-      a.href = item[0];
+      a.href = link(item[0]);
       a.textContent = item[1];
       a.title = item[2] || "";
       if (here === item[0]) a.setAttribute("aria-current", "page");
@@ -70,7 +83,7 @@
     box.appendChild(sum);
     LEGACY.forEach(function (item) {
       var a = document.createElement("a");
-      a.href = item[0];
+      a.href = link(item[0]);
       a.textContent = item[1];
       if (here === item[0]) a.setAttribute("aria-current", "page");
       box.appendChild(a);
@@ -98,7 +111,7 @@
         bar.appendChild(b);
       } else {
         var a = document.createElement("a");
-        a.href = HREF_OF[name] || "/desk.html";
+        a.href = link(HREF_OF[name] || "/desk.html");
         a.textContent = name;
         bar.appendChild(a);
       }
