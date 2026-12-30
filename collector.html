@@ -287,4 +287,23 @@ probe();
 kreamLoad();
 kreamSel();
 </script>
+
+<script>
+(function(){
+  if(!window.KR_STATIC) return;
+  function paint(){
+    var b=document.getElementById('kBtn');
+    if(b){ b.textContent='采集需在本机生产台'; b.disabled=true; b.title='线上为发布快照，采集在本机生产台执行'; }
+    var bar=document.querySelector('#kreamCard .bar');
+    if(bar && !document.getElementById('krStaticTip')){
+      var d=document.createElement('div');
+      d.id='krStaticTip';
+      d.style.cssText='margin:10px 0 0;padding:8px 10px;border:1px solid #f0c987;background:#fff7e6;color:#8a4b00;border-radius:8px;font-size:13px;line-height:1.6';
+      d.innerHTML='采集动作只在本机生产台执行（需本机 Chrome 的 KREAM 登录态）；线上为发布快照，展示的是最近一次真实采集批次与闸门状态。';
+      bar.parentNode.insertBefore(d, bar.nextSibling);
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
+})();
+</script>
 </body></html>
