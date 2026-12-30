@@ -76,15 +76,17 @@
       getJson('data/api/api_params.json'),
       getJson('data/params_override.json').catch(function () { return {}; })
     ]).then(function (res) {
-      var data = res[0], ov = res[1] || {};
+      var data = res[0];
+      var ovRaw = res[1] || {};
+      var ov = (ovRaw && ovRaw.params && typeof ovRaw.params === 'object') ? ovRaw.params : ovRaw;
       (data.entries || []).forEach(function (e) {
         var o = ov[e.key];
         if (!o) return;
         if (Object.prototype.hasOwnProperty.call(o, 'value')) e.value = o.value;
         if (o.state) e.state = o.state;
         if (o.source) e.source = o.source;
-        e.updated_at = o.updated_at || e.updated_at;
-        e.reviewer = o.reviewer || e.reviewer;
+        e.updated_at = o.updated_at || ovRaw.updated_at || e.updated_at;
+        e.reviewer = o.reviewer || ovRaw.reviewer || e.reviewer;
       });
       data.gate = recomputeGate(data.entries || []);
       data.override_count = Object.keys(ov).length;
