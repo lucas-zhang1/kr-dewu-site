@@ -39,16 +39,16 @@ input,select{width:100%;background:#0f1218;border:1px solid var(--line);color:va
 .kv div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#12151b}
 .kv b{display:block;font-size:12.5px;color:var(--dim);font-weight:500;margin-bottom:4px}
 table tr.grp td{background:#f4f5f7;font-weight:600;color:#3b4149;letter-spacing:.02em}
-</style><link rel="stylesheet" href="/ui.css">
-<script src="/common.js"></script>
-<script src="/r29_auth.js"></script>
+</style><link rel="stylesheet" href="ui.css">
+<script src="common.js"></script>
+<script src="r29_auth.js"></script>
 </head>
 <body>
 <header>
   <h1>采购结论 · 四态判定</h1>
   <span class="env" id="env">—</span>
   <span class="tag t-bad" id="dclass" style="display:none"></span>
-  <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
+  <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
 </header>
 <main>
   <div class="card">
@@ -101,7 +101,7 @@ const t = s => (s||"—");
 function tagFor(level){ return level==='high'?'t-ok':level==='medium'?'t-warn':'t-bad'; }
 
 async function loadMkt(){
-  const d = await api('/api/kream_status');
+  const d = await api('api/kream_status');
   const cls = d.status==='FRESH'?'t-ok':d.status==='STALE'?'t-warn':'t-bad';
   document.getElementById('mkt').innerHTML = `
     <div><b>状态</b><span class="tag ${cls}">${d.status} · ${d.label}</span></div>
@@ -115,7 +115,7 @@ async function loadMkt(){
 
 let PARAMS=[];
 async function loadParams(){
-  const d = await api('/api/params');
+  const d = await api('api/params');
   PARAMS = d.entries.filter(e=>e.user_param);
   const g = d.gate;
   const pct = Math.round((g.completeness||0)*100);
@@ -178,7 +178,7 @@ async function saveParam(key){
     msg.textContent = `已生成 GitHub 提交单：在打开的页面点 “Submit new issue”，约 1 分钟后本页刷新即可看到新值。`;
     return;
   }
-  const r = await api('/api/params_set', {method:'POST', headers:{'Content-Type':'application/json'},
+  const r = await api('api/params_set', {method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({key, state, value: state==='missing'?null:value, source, reviewer:'页面操作'})});
   msg.className = 'msg ' + (r.ok?'ok':'err');
   msg.textContent = r.ok ? `已保存：${r.msg}` : `未保存：${r.msg}`;
@@ -186,7 +186,7 @@ async function saveParam(key){
 }
 
 async function loadPick(){
-  const q = await api('/api/review_queue?status=MATCHED&limit=200');
+  const q = await api('api/review_queue?status=MATCHED&limit=200');
   const items = q.items || [];
   const sel = document.getElementById('pick');
   sel.innerHTML = '<option value="">选择一条已绑定同款的货源…</option>' + items.map(i=>
@@ -198,7 +198,7 @@ let CUR_KEY = '';
 let LAST_PRICE = null;
 async function loadDecision(key){
   CUR_KEY = key;
-  const d = await api('/api/decision_item?key=' + encodeURIComponent(key));
+  const d = await api('api/decision_item?key=' + encodeURIComponent(key));
   const box = document.getElementById('result'); box.style.display='';
   if (!d.ok){ document.getElementById('head').innerHTML = `<div>${d.msg||'读取失败'}</div>`; return; }
   const dc = d.decision==='CAN_BUY'?'t-ok':d.decision==='CONDITIONAL'?'t-warn':'t-bad';
@@ -319,7 +319,7 @@ function renderSnapshot(d){
 }
 
 async function loadSnapHistory(key){
-  const r = await api('/api/decision_snapshots?key=' + encodeURIComponent(key) + '&limit=8');
+  const r = await api('api/decision_snapshots?key=' + encodeURIComponent(key) + '&limit=8');
   const rows = r.items || [];
   const box = document.getElementById('snapList');
   const vb = v => v==='ACTIVE'?'t-ok':v==='DEMO_ONLY'?'t-warn':'t-bad';
@@ -332,7 +332,7 @@ async function loadSnapHistory(key){
 }
 
 async function doRevalidate(){
-  const r = await api('/api/revalidate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({record_key: CUR_KEY})});
+  const r = await api('api/revalidate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({record_key: CUR_KEY})});
   const msg = document.getElementById('gmsg');
   msg.className = 'msg ' + (r.ok?'ok':'err');
   msg.textContent = r.ok ? `已校验 ${r.checked} 条快照；撤销 ${r.revoked.length} 条${r.revoked.length?'：'+r.revoked.map(x=>'#'+x.id+' '+x.reasons.join('/')).join('；'):''}` : `失败：${r.msg||''}`;
@@ -340,13 +340,13 @@ async function doRevalidate(){
 }
 
 async function doPurchase(){
-  const r = await api('/api/purchase_entry', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({record_key: CUR_KEY})});
+  const r = await api('api/purchase_entry', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({record_key: CUR_KEY})});
   const msg = document.getElementById('gmsg');
   msg.className = 'msg ' + (r.ok?'ok':'err');
   if (!r.ok){ msg.textContent = `门禁阻断：${r.code} · ${r.msg}`; return; }
   // 门禁通过 → 立刻建采购任务（服务端在同一写事务内再校验一次）
   const price = (typeof LAST_PRICE !== 'undefined' && LAST_PRICE) || null;
-  const t = await api('/api/purchase_task', {method:'POST', headers:{'Content-Type':'application/json'},
+  const t = await api('api/purchase_task', {method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({record_key: CUR_KEY, qty: 1, target_price: price})});
   msg.className = 'msg ' + (t.ok?'ok':'err');
   msg.textContent = r.ok && t.ok
@@ -357,7 +357,7 @@ async function doPurchase(){
 
 async function loadTasks(){
   const box = document.getElementById('tasks'); if (!box) return;
-  const r = await api('/api/purchase_tasks?limit=10');
+  const r = await api('api/purchase_tasks?limit=10');
   const items = (r.items||[]);
   box.innerHTML = items.length
     ? '<div class="muted">最近采购任务</div>' + items.map(t=>`<div>${t.task_no} · ${t.record_key} · 快照#${t.snapshot_id} · ${t.data_class} · 目标 ¥${t.target_price_cny??'—'} · ${t.status}</div>`).join('')
@@ -365,7 +365,7 @@ async function loadTasks(){
 }
 
 (async()=>{
-  const h = await api('/api/health').catch(()=>null);
+  const h = await api('api/health').catch(()=>null);
   document.getElementById('env').textContent = window.KR_STATIC ? '线上发布快照（只读）' : ((h && h.isolation && h.isolation.test_env) ? '隔离测试环境' : '生产环境');
   await loadMkt(); await loadParams(); await loadPick(); loadTasks();
 })();
