@@ -1,1 +1,318 @@
-{"ok": true, "entries": [{"key": "domestic_logistics_cny", "label": "国内物流费", "unit": "元/件", "hint": "从卖家到你手上再发出口的国内段费用", "user_param": true, "value": null, "state": "missing", "state_label": "缺失", "source": "", "updated_at": null, "reviewer": ""}, {"key": "export_customs_cny", "label": "出口报关费", "unit": "元/件", "hint": "1039/一般贸易报关及单证费", "user_param": true, "value": null, "state": "missing", "state_label": "缺失", "source": "", "updated_at": null, "reviewer": ""}, {"key": "international_logistics_cny", "label": "国际运费", "unit": "元/件", "hint": "国内到韩国门到门运费（含清关前段）", "user_param": true, "value": null, "state": "missing", "state_label": "缺失", "source": "", "updated_at": null, "reviewer": ""}, {"key": "t_settle_days", "label": "结算天数", "unit": "天", "hint": "KREAM 成交到货款可用天数", "user_param": true, "value": null, "state": "missing", "state_label": "缺失", "source": "", "updated_at": null, "reviewer": ""}, {"key": "t_sell_days_manual", "label": "售出天数", "unit": "天", "hint": "预计上架到卖出天数", "user_param": true, "value": null, "state": "missing", "state_label": "缺失", "source": "", "updated_at": null, "reviewer": ""}, {"key": "target_roi", "label": "目标回报率", "unit": "小数", "hint": "年化目标回报率，例如 0.3 表示 30%", "user_param": true, "value": null, "state": "missing", "state_label": "缺失", "source": "", "updated_at": null, "reviewer": ""}, {"key": "allow_lowest_bid_fallback", "label": "allow_lowest_bid_fallback", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": null, "state": "confirmed", "state_label": "已确认", "source": "collector/profit_params.json", "updated_at": null, "reviewer": ""}, {"key": "conservative_price_method", "label": "conservative_price_method", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": null, "state": "confirmed", "state_label": "已确认", "source": "collector/profit_params.json", "updated_at": null, "reviewer": ""}, {"key": "conservative_price_quantile", "label": "conservative_price_quantile", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": null, "state": "confirmed", "state_label": "已确认", "source": "collector/profit_params.json", "updated_at": null, "reviewer": ""}, {"key": "customs_duty_rate", "label": "customs_duty_rate", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": 0.08, "state": "confirmed", "state_label": "已确认", "source": "관세청 고객지원센터 答复：가죽 가방(HS 4202) 기본관세 8%", "updated_at": null, "reviewer": ""}, {"key": "education_tax_rate", "label": "education_tax_rate", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": 0.3, "state": "confirmed", "state_label": "已确认", "source": "관세청：교육세 = 개별소비세 × 30%", "updated_at": null, "reviewer": ""}, {"key": "fx_krw_to_cny", "label": "fx_krw_to_cny", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": 0.0050108, "state": "confirmed", "state_label": "已确认", "source": "中国外汇交易中心 2026-12-25 9:15 人民币汇率中间价：人民币1元对199.57韩元（1÷199.57=0.0050108）", "updated_at": null, "reviewer": ""}, {"key": "ict_rate", "label": "ict_rate", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": 0.2, "state": "confirmed", "state_label": "已确认", "source": "관세청：개별소비세 20%", "updated_at": null, "reviewer": ""}, {"key": "ict_threshold_krw", "label": "ict_threshold_krw", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": 2000000, "state": "confirmed", "state_label": "已确认", "source": "관세청：개별소비세 기준가격 200만원/개（과세가격 기준）", "updated_at": null, "reviewer": ""}, {"key": "import_vat_deductible_ratio", "label": "import_vat_deductible_ratio", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": 1.0, "state": "confirmed", "state_label": "已确认", "source": "韩国一般纳税人进口 VAT 可全额抵扣（수입세금계산서）", "updated_at": null, "reviewer": ""}, {"key": "import_vat_rate", "label": "import_vat_rate", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": 0.1, "state": "confirmed", "state_label": "已确认", "source": "관세청：수입 부가세 10%", "updated_at": null, "reviewer": ""}, {"key": "korean_output_vat_rate", "label": "korean_output_vat_rate", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": 0.1, "state": "confirmed", "state_label": "已确认", "source": "韩国附加税法 一般税率 10%", "updated_at": null, "reviewer": ""}, {"key": "kream_platform_fee_rate", "label": "kream_platform_fee_rate", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": 0.066, "state": "confirmed", "state_label": "已确认", "source": "KREAM 官方 FAQ（KREAM USED 판매 수수료：일반 6.00%、프리미엄 3.00%，VAT 별도）；6.00% × 1.1 = 6.6%", "updated_at": null, "reviewer": ""}, {"key": "other_upfront_costs_cny", "label": "other_upfront_costs_cny", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": null, "state": "confirmed", "state_label": "已确认", "source": "collector/profit_params.json", "updated_at": null, "reviewer": ""}, {"key": "t_sell_conservative_coefficient", "label": "t_sell_conservative_coefficient", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": null, "state": "confirmed", "state_label": "已确认", "source": "collector/profit_params.json", "updated_at": null, "reviewer": ""}, {"key": "vat_included_in_sale_price", "label": "vat_included_in_sale_price", "unit": "", "hint": "官方费率/汇率（仓库内固定）", "user_param": false, "value": null, "state": "confirmed", "state_label": "已确认", "source": "collector/profit_params.json", "updated_at": null, "reviewer": ""}], "gate": {"ok": false, "missing": [{"key": "domestic_logistics_cny", "label": "国内物流费", "unit": "元/件"}, {"key": "export_customs_cny", "label": "出口报关费", "unit": "元/件"}, {"key": "international_logistics_cny", "label": "国际运费", "unit": "元/件"}, {"key": "t_settle_days", "label": "结算天数", "unit": "天"}, {"key": "t_sell_days_manual", "label": "售出天数", "unit": "天"}, {"key": "target_roi", "label": "目标回报率", "unit": "小数"}], "estimated": [], "confirmed": [], "completeness": 0.0, "confirmed_ratio": 0.0, "precision": "blocked"}}
+{
+ "ok": true,
+ "entries": [
+  {
+   "key": "domestic_logistics_cny",
+   "label": "国内物流费",
+   "unit": "元/件",
+   "hint": "从卖家到你手上再发出口的国内段费用",
+   "user_param": true,
+   "value": 8.0,
+   "state": "estimated",
+   "state_label": "预估（待实际发生替换）",
+   "source": "豆包按二奢跨境常见成本预填 2026-12-30",
+   "updated_at": "2026-12-30T16:57:35+08:00",
+   "reviewer": "豆包预填"
+  },
+  {
+   "key": "export_customs_cny",
+   "label": "出口报关费",
+   "unit": "元/件",
+   "hint": "1039/一般贸易报关及单证费",
+   "user_param": true,
+   "value": 30.0,
+   "state": "estimated",
+   "state_label": "预估（待实际发生替换）",
+   "source": "豆包按二奢跨境常见成本预填 2026-12-30",
+   "updated_at": "2026-12-30T16:57:35+08:00",
+   "reviewer": "豆包预填"
+  },
+  {
+   "key": "international_logistics_cny",
+   "label": "国际运费",
+   "unit": "元/件",
+   "hint": "国内到韩国门到门运费（含清关前段）",
+   "user_param": true,
+   "value": 85.0,
+   "state": "estimated",
+   "state_label": "预估（待实际发生替换）",
+   "source": "豆包按二奢跨境常见成本预填 2026-12-30",
+   "updated_at": "2026-12-30T16:57:35+08:00",
+   "reviewer": "豆包预填"
+  },
+  {
+   "key": "t_settle_days",
+   "label": "结算天数",
+   "unit": "天",
+   "hint": "KREAM 成交到货款可用天数",
+   "user_param": true,
+   "value": 30,
+   "state": "estimated",
+   "state_label": "预估（待实际发生替换）",
+   "source": "豆包按二奢跨境常见成本预填 2026-12-30",
+   "updated_at": "2026-12-30T16:57:35+08:00",
+   "reviewer": "豆包预填"
+  },
+  {
+   "key": "t_sell_days_manual",
+   "label": "售出天数",
+   "unit": "天",
+   "hint": "预计上架到卖出天数",
+   "user_param": true,
+   "value": 45,
+   "state": "estimated",
+   "state_label": "预估（待实际发生替换）",
+   "source": "豆包按二奢跨境常见成本预填 2026-12-30",
+   "updated_at": "2026-12-30T16:57:35+08:00",
+   "reviewer": "豆包预填"
+  },
+  {
+   "key": "target_roi",
+   "label": "目标回报率",
+   "unit": "小数",
+   "hint": "年化目标回报率，例如 0.3 表示 30%",
+   "user_param": true,
+   "value": 0.25,
+   "state": "estimated",
+   "state_label": "预估（待实际发生替换）",
+   "source": "豆包按二奢跨境常见成本预填 2026-12-30",
+   "updated_at": "2026-12-30T16:57:35+08:00",
+   "reviewer": "豆包预填"
+  },
+  {
+   "key": "allow_lowest_bid_fallback",
+   "label": "allow_lowest_bid_fallback",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": null,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "collector/profit_params.json",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "conservative_price_method",
+   "label": "conservative_price_method",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": null,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "collector/profit_params.json",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "conservative_price_quantile",
+   "label": "conservative_price_quantile",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": null,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "collector/profit_params.json",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "customs_duty_rate",
+   "label": "customs_duty_rate",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": 0.08,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "관세청 고객지원센터 答复：가죽 가방(HS 4202) 기본관세 8%",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "education_tax_rate",
+   "label": "education_tax_rate",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": 0.3,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "관세청：교육세 = 개별소비세 × 30%",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "fx_krw_to_cny",
+   "label": "fx_krw_to_cny",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": 0.0050108,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "中国外汇交易中心 2026-12-25 9:15 人民币汇率中间价：人民币1元对199.57韩元（1÷199.57=0.0050108）",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "ict_rate",
+   "label": "ict_rate",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": 0.2,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "관세청：개별소비세 20%",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "ict_threshold_krw",
+   "label": "ict_threshold_krw",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": 2000000,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "관세청：개별소비세 기준가격 200만원/개（과세가격 기준）",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "import_vat_deductible_ratio",
+   "label": "import_vat_deductible_ratio",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": 1.0,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "韩国一般纳税人进口 VAT 可全额抵扣（수입세금계산서）",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "import_vat_rate",
+   "label": "import_vat_rate",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": 0.1,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "관세청：수입 부가세 10%",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "korean_output_vat_rate",
+   "label": "korean_output_vat_rate",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": 0.1,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "韩国附加税法 一般税率 10%",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "kream_platform_fee_rate",
+   "label": "kream_platform_fee_rate",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": 0.066,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "KREAM 官方 FAQ（KREAM USED 판매 수수료：일반 6.00%、프리미엄 3.00%，VAT 별도）；6.00% × 1.1 = 6.6%",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "other_upfront_costs_cny",
+   "label": "other_upfront_costs_cny",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": null,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "collector/profit_params.json",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "t_sell_conservative_coefficient",
+   "label": "t_sell_conservative_coefficient",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": null,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "collector/profit_params.json",
+   "updated_at": null,
+   "reviewer": ""
+  },
+  {
+   "key": "vat_included_in_sale_price",
+   "label": "vat_included_in_sale_price",
+   "unit": "",
+   "hint": "官方费率/汇率（仓库内固定）",
+   "user_param": false,
+   "value": null,
+   "state": "confirmed",
+   "state_label": "已确认",
+   "source": "collector/profit_params.json",
+   "updated_at": null,
+   "reviewer": ""
+  }
+ ],
+ "gate": {
+  "ok": false,
+  "missing": [
+   {
+    "key": "domestic_logistics_cny",
+    "label": "国内物流费",
+    "unit": "元/件"
+   },
+   {
+    "key": "export_customs_cny",
+    "label": "出口报关费",
+    "unit": "元/件"
+   },
+   {
+    "key": "international_logistics_cny",
+    "label": "国际运费",
+    "unit": "元/件"
+   },
+   {
+    "key": "t_settle_days",
+    "label": "结算天数",
+    "unit": "天"
+   },
+   {
+    "key": "t_sell_days_manual",
+    "label": "售出天数",
+    "unit": "天"
+   },
+   {
+    "key": "target_roi",
+    "label": "目标回报率",
+    "unit": "小数"
+   }
+  ],
+  "estimated": [],
+  "confirmed": [],
+  "completeness": 0.0,
+  "confirmed_ratio": 0.0,
+  "precision": "blocked"
+ }
+}
