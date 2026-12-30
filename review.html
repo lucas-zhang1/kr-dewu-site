@@ -46,15 +46,15 @@ textarea{min-height:60px}
 .tl{font-size:12.5px;max-height:260px;overflow:auto}
 .tl div{padding:5px 0;border-bottom:1px dashed var(--line)}
 .hide{display:none}
-</style><link rel="stylesheet" href="ui.css">
-<script src="common.js"></script>
-<script src="r29_auth.js"></script>
+</style><link rel="stylesheet" href="/ui.css">
+<script src="/common.js"></script>
+<script src="/r29_auth.js"></script>
 </head>
 <body>
 <header>
   <h1>核验台 · 逐条核验 / 同款绑定</h1>
   <span class="env" id="env">—</span>
-  <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
+  <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
 </header>
 <main>
   <div class="card">
@@ -86,7 +86,7 @@ textarea{min-height:60px}
     <div style="margin-top:12px" id="dEvidence"></div>
     <div id="dEvLife" class="muted" style="margin-top:6px"></div>
     <div class="grid" style="margin-top:8px">
-      <div><label>补证／换证据（本地图片绝对路径）</label><input id="fFixRef" placeholder="Users/a1/.../xxx.png"></div>
+      <div><label>补证／换证据（本地图片绝对路径）</label><input id="fFixRef" placeholder="/Users/a1/.../xxx.png"></div>
       <div><label>证据来源</label><input id="fFixSrc" placeholder="平台商品页截图 / 手机导出 / 卖家实拍"></div>
     </div>
     <button class="btn" id="btnFix">补证（文件真实校验通过才写库）</button>
@@ -111,7 +111,7 @@ textarea{min-height:60px}
       <option value="PAGE_SCREENSHOT">页面/操作截图（不能作为通过依据）</option>
       <option value="NONE">没有截图</option>
     </select>
-    <label>证据文件（本地图片绝对路径）</label><input id="fEvRef" placeholder="Users/a1/WorkBuddy/Claw/kr-dewu-selection/xianyu/xxx.png">
+    <label>证据文件（本地图片绝对路径）</label><input id="fEvRef" placeholder="/Users/a1/WorkBuddy/Claw/kr-dewu-selection/xianyu/xxx.png">
     <label>核验备注</label><textarea id="fNote"></textarea>
     <button class="btn pri" id="btnVerify">核验通过</button>
     <button class="btn" id="btnStart">开始核验（仅标记看过）</button>
@@ -157,7 +157,7 @@ function showMsg(id, r) {
 }
 
 async function loadSummary() {
-  const s = await api("api/review_summary");
+  const s = await api("/api/review_summary");
   $("#summary").innerHTML =
     `<span class="pill">总货源 <b>${s.total}</b></span>` +
     `<span class="pill">待核验 <b>${s.by_status.DISCOVERED || 0}</b></span>` +
@@ -170,7 +170,7 @@ async function loadSummary() {
 async function loadQueue() {
   const p = $("#fPlatform").value, st = $("#fStatus").value;
   const q = new URLSearchParams(); if (p) q.set("platform", p); if (st) q.set("status", st);
-  const d = await api("api/review_queue?" + q);
+  const d = await api("/api/review_queue?" + q);
   $("#qcount").textContent = `（${d.total} 条）`;
   $("#rows").innerHTML = d.items.length ? d.items.map(i => `
     <tr data-key="${i.record_key}" class="${CUR === i.record_key ? "sel" : ""}">
@@ -185,7 +185,7 @@ async function loadQueue() {
 
 async function openItem(key) {
   CUR = key;
-  const d = await api("api/review_item?key=" + encodeURIComponent(key));
+  const d = await api("/api/review_item?key=" + encodeURIComponent(key));
   $("#detail").classList.remove("hide");
   $("#dKey").textContent = key + " · " + (d.title || "");
   const st = d.state || {};
@@ -210,7 +210,7 @@ async function openItem(key) {
   $("#fReviewer").value = st.reviewer || $("#fReviewer").value;
   const ev = d.image_evidence || "";
   $("#dEvidence").innerHTML = ev
-    ? `<label>证据截图</label><img class="ev" src="api/evidence?ref=${encodeURIComponent(ev)}" onerror="this.style.display='none'"><div class="muted">${ev}</div>`
+    ? `<label>证据截图</label><img class="ev" src="/api/evidence?ref=${encodeURIComponent(ev)}" onerror="this.style.display='none'"><div class="muted">${ev}</div>`
     : `<label>证据截图</label><div class="muted">没有截图文件（无法核验通过）</div>`;
   $("#dMissing").textContent = (d.missing || []).length ? "还缺：" + d.missing.join("；") : "必要条件齐了（仍以决策闸为准）";
   loadEvLife(CUR);
@@ -222,7 +222,7 @@ async function openItem(key) {
 }
 
 async function loadEvLife(key) {
-  const e = await api("api/evidence_state?key=" + encodeURIComponent(key));
+  const e = await api("/api/evidence_state?key=" + encodeURIComponent(key));
   const box = $("#dEvLife");
   if (!e || e.exists === false) { box.textContent = "证据状态：库里没有这条货源状态记录"; return; }
   const st = e.live_status || "NO_PATH";
@@ -236,7 +236,7 @@ async function loadEvLife(key) {
 }
 
 $("#btnFix").onclick = async () => {
-  const r = await post("api/evidence_attach", {record_key: CUR, ref: $("#fFixRef").value.trim(),
+  const r = await post("/api/evidence_attach", {record_key: CUR, ref: $("#fFixRef").value.trim(),
     source: $("#fFixSrc").value.trim(), reviewer: $("#fReviewer").value || "未署名"});
   showMsg("#msgEv", r);
   if (r.ok) loadEvLife(CUR);
@@ -266,10 +266,10 @@ $("#btnRefresh").onclick = () => loadQueue();
 $("#fPlatform").onchange = () => loadQueue();
 $("#fStatus").onchange = () => loadQueue();
 
-$("#btnStart").onclick = async () => { if (!CUR) return; showMsg("#msg1", await post("api/review_start", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名"})); openItem(CUR); };
+$("#btnStart").onclick = async () => { if (!CUR) return; showMsg("#msg1", await post("/api/review_start", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名"})); openItem(CUR); };
 $("#btnVerify").onclick = async () => {
   if (!CUR) return;
-  showMsg("#msg1", await post("api/review_verify", {
+  showMsg("#msg1", await post("/api/review_verify", {
     record_key: CUR, reviewer: $("#fReviewer").value || "未署名",
     brand: $("#fBrand").value, model: $("#fModel").value, size: $("#fSize").value,
     color: $("#fColor").value, material: $("#fMaterial").value,
@@ -278,8 +278,8 @@ $("#btnVerify").onclick = async () => {
     evidence_ref: $("#fEvRef").value, note: $("#fNote").value}));
   openItem(CUR);
 };
-$("#btnReject").onclick = async () => { if (!CUR) return; showMsg("#msg1", await post("api/review_reject", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名", reason: $("#fNote").value || $("#fFlaws").value})); openItem(CUR); };
-$("#btnReopen").onclick = async () => { if (!CUR) return; showMsg("#msg1", await post("api/review_reopen", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名", reason: $("#fNote").value})); openItem(CUR); };
+$("#btnReject").onclick = async () => { if (!CUR) return; showMsg("#msg1", await post("/api/review_reject", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名", reason: $("#fNote").value || $("#fFlaws").value})); openItem(CUR); };
+$("#btnReopen").onclick = async () => { if (!CUR) return; showMsg("#msg1", await post("/api/review_reopen", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名", reason: $("#fNote").value})); openItem(CUR); };
 
 $("#btnCand").onclick = async () => {
   if (!CUR) return;
@@ -294,19 +294,19 @@ $("#btnCand").onclick = async () => {
 $("#btnBind").onclick = async () => {
   if (!CUR) return;
   const k = $("#fBasis").dataset.k || $("#fBasis").value.match(/KREAM:\d+/)?.[0] || "";
-  showMsg("#msg2", await post("api/review_bind", {record_key: CUR, kr_product_key: k, reviewer: $("#fReviewer").value || "未署名", basis: $("#fBasis").value, evidence: $("#fBEv").value}));
+  showMsg("#msg2", await post("/api/review_bind", {record_key: CUR, kr_product_key: k, reviewer: $("#fReviewer").value || "未署名", basis: $("#fBasis").value, evidence: $("#fBEv").value}));
   openItem(CUR);
 };
 $("#btnUnbind").onclick = async () => {
   if (!CUR) return;
-  showMsg("#msg2", await post("api/review_unbind", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名", reason: $("#fNote").value}));
+  showMsg("#msg2", await post("/api/review_unbind", {record_key: CUR, reviewer: $("#fReviewer").value || "未署名", reason: $("#fNote").value}));
   openItem(CUR);
 };
 
 (async () => {
-  const h = await api("api/health").catch(() => null);
+  const h = await api("/api/health").catch(() => null);
   const iso = h && (h.isolation || h);
-  $("#env").textContent = iso && iso.test_env ? "隔离测试环境（不影响生产）" : "生产环境";
+  $("#env").textContent = window.KR_STATIC ? "线上发布快照（只读）" : (iso && iso.test_env ? "隔离测试环境（不影响生产）" : "生产环境");
   loadSummary(); loadQueue();
 })();
 </script>
