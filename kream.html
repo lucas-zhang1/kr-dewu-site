@@ -1,5 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
+<script>
+/* 主图地址：本地缓存图存的是 /images/xxx 绝对路径，子目录部署（GitHub Pages
+   /kr-dewu-site/）下会打到域名根目录 404，这里统一按当前目录前缀拼接。 */
+function imgUrl(p){
+  if(!p) return p;
+  if(/^https?:\/\//.test(p)) return p;
+  var b=location.pathname; b=b.slice(0,b.lastIndexOf('/')+1);
+  return b+String(p).replace(/^\/+/, '')+'?v=20261230i';
+}
+</script>
 <script src="static_api.js?v=20261230g"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -262,7 +272,7 @@ function renderList(){
     if(x.image_local||x.image_remote){
       var img=document.createElement('img');
       img.loading='lazy';img.alt=(x.brand||'')+' '+(x.model_en||x.product_id);
-      img.src=x.image_local||x.image_remote;
+      img.src=imgUrl(x.image_local||x.image_remote);
       var settled=false;
       function fallbackImg(){ if(settled)return; settled=true; if(img.parentNode)img.remove();
         ph.appendChild(el('div','noimg','主图暂不可用（源站 CDN 未连接，恢复后自动回补）')); }
@@ -415,7 +425,7 @@ function openM(x){
   $('mTitle').textContent=(x.brand||'')+' '+(x.model_en||x.product_id);
   var ib=$('mImgBox');ib.textContent='';
   if(x.image_local||x.image_remote){
-    var img=document.createElement('img');img.src=x.image_local||x.image_remote;img.alt='商品主图';ib.appendChild(img);
+    var img=document.createElement('img');img.src=imgUrl(x.image_local||x.image_remote);img.alt='商品主图';ib.appendChild(img);
     img.onerror=function(){ if(img.parentNode)img.remove(); ib.appendChild(el('div','noimg','主图暂不可用（源站 CDN 未连接）')); };
   }else{ib.appendChild(el('div','note','这件没有缓存到主图，不做其他图顶替。'));}
   var rows=$('mRows');rows.textContent='';
