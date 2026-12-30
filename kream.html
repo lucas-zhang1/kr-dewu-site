@@ -278,7 +278,10 @@ function renderList(){
         ph.appendChild(el('div','noimg','主图暂不可用（源站 CDN 未连接，恢复后自动回补）')); }
       img.onload=function(){settled=true;};
       img.onerror=fallbackImg;
-      setTimeout(fallbackImg,6000);
+      /* 不再用 6 秒超时兜底：图片是懒加载，未进入视口时本来就不会开始下载，
+         超时会把这些卡永久改成“主图暂不可用”，看起来就是“很多没有图片”。
+         现在只在真 onerror（文件缺失或 404）时降级为占位。 */
+      img.decoding='async';
       ph.appendChild(img);
     }else{ph.appendChild(el('div','noimg','无主图'));}
     if(x.discount_pct!=null)ph.appendChild(el('div','disc','-'+x.discount_pct+'%'));
