@@ -198,18 +198,24 @@ function renderMeta(){
   var cp=DATA.collect_progress||{};
   /* 静态站闸门不能只说“源站故障”：原生站 kream.co.kr 确实不可达，但采集走的是
      ReefAPI 第三方只读接口，最近批次真实成功。这里把两条口径分开显示，避免用户误判“系统不能用”。 */
-  if(window.KR_STATIC && cp.channel==='reefapi' && cp.last_code==='OK' && $('mGate')){
-    $('mGate').textContent='原生站不可达 · 采集通道正常';
-    $('mGate').className='v warn';
-    $('mNote').textContent='原生站 kream.co.kr 在本机与云端出口均不可达；当前采集走 ReefAPI 公开只读接口，最近批次 '
-      +(cp.last_batch_at?('（'+cp.last_batch_at+'）'):'')+' 已成功并入看板。';
-  }
+  gateChannel();
   $('mToday').textContent=(cp.covered_today==null?'—':cp.covered_today)+' / '+(cp.target_per_day==null?'—':cp.target_per_day)+' 款';
   $('mTry').textContent=(cp.attempts_today==null?'—':cp.attempts_today)+' 次'+(cp.last_code?('／code='+cp.last_code):'');
   $('mQuoteReady').textContent=items.filter(function(x){return !!x.quote;}).length+' / '+items.length+' 款';
   $('mRule').textContent=(DATA.trend_rule&&DATA.trend_rule.text)||'';
   $('mRule2').textContent=(DATA.trend_rule&&DATA.trend_rule.note)||'';
   $('mNote').textContent='数据文件：'+m.source_file+'（原始抓取 '+m.source_count+' 条）｜行情快照批次：'+(m.snapshot_run||'无')+'｜生成时间：'+m.generated_at+'｜'+m.note;
+}
+
+function gateChannel(){
+  /* 原生站不可达 ≠ 采集不可用：采集走 ReefAPI 公开只读接口，最近批次真实成功。
+     两条口径分开写，避免用户把“源站被阻断”误读成“系统不能用”。 */
+  var cp=(DATA&&DATA.collect_progress)||{};
+  if(!window.KR_STATIC || cp.channel!=='reefapi' || cp.last_code!=='OK' || !$('mGate')) return;
+  $('mGate').textContent='原生站不可达 · 采集通道正常';
+  $('mGate').className='v warn';
+  $('mNote').textContent='原生站 kream.co.kr 在本机与云端出口均不可达；当前采集走 ReefAPI 公开只读接口，最近批次'
+    +(cp.last_batch_at?('（'+cp.last_batch_at+'）'):'')+'已成功并入看板。';
 }
 
 function gateStatic(e){
@@ -224,6 +230,7 @@ function gateStatic(e){
     $('mNote').textContent='数据源监测（云端出口 '+d.probe_origin+'）：'+d.reason
       +'｜检测时间 '+d.generated_at
       +'｜上方榜单是最近一次成功采集的真实结果（快照），不等于当前可采；源站恢复后监测状态会自动变为“源站正常”。';
+    gateChannel();
   }).catch(function(e2){
     var t=$('mGate');t.textContent=(e.message==='HTTP 401'?'缺授权令牌':'读取失败');t.className='v bad';
     $('mNote').textContent='行情闸门状态读取失败：'+e.message+(e.message==='HTTP 401'?'（本页没带授权令牌，用桌面「KR-DEWU 生产台」入口打开即可；上方榜单仍是最近一次真实采集的结果，不等于当前可采）':'（上方榜单仍是最近一次真实采集的结果，不等于当前可采）');
