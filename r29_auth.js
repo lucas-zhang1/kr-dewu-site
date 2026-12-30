@@ -21,7 +21,7 @@
       init = init || {};
       var url = typeof input === "string" ? input : (input && input.url) || "";
       var t = window.KR_TK();
-      if (t && url.indexOf("api/") >= 0) {
+      if (t && /(^|\/)api\//.test(url)) {
         var h = {};
         try {
           if (init.headers) {
