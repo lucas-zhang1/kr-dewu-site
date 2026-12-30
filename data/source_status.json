@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:51:51+08:00",
+  "generated_at": "2026-12-31T03:52:30+08:00",
   "state": "UP",
   "reason": "源站可访问，可执行采集",
   "probe_origin": "GitHub Actions (cloud egress)",
@@ -7,24 +7,24 @@
     "home": {
       "url": "https://kream.co.kr/",
       "code": 200,
-      "size": 1736106,
-      "elapsed": 1.89,
+      "size": 1735947,
+      "elapsed": 2.13,
       "title": "KREAM | 트렌드를 거래하다",
       "error": null
     },
     "product": {
       "url": "https://kream.co.kr/products/46020",
       "code": 200,
-      "size": 1299605,
-      "elapsed": 2.9,
+      "size": 1299606,
+      "elapsed": 2.37,
       "title": "셀린느 트리옹프 캔버스 &amp; 카프스킨 아바백 탄 정품 안심 거래 | KREAM",
       "error": null
     },
     "search": {
       "url": "https://kream.co.kr/search?keyword=celine",
       "code": 200,
-      "size": 3054403,
-      "elapsed": 2.8,
+      "size": 3065004,
+      "elapsed": 2.77,
       "title": "celine 추천 상품 시세 확인 ・ 정품 안심 거래 | KREAM",
       "error": null
     },
@@ -32,7 +32,7 @@
       "url": "https://api.kream.co.kr/",
       "code": 403,
       "size": 0,
-      "elapsed": 1.02,
+      "elapsed": 0.87,
       "title": null,
       "error": null
     },
@@ -40,7 +40,7 @@
       "url": "https://m.kream.co.kr/",
       "code": 0,
       "size": 0,
-      "elapsed": 0.3,
+      "elapsed": 0.29,
       "title": null,
       "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
     }
