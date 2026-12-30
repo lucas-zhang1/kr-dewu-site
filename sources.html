@@ -46,13 +46,13 @@ textarea{width:100%;min-height:120px;font-family:ui-monospace,Menlo,monospace}
 .evbox{background:#fff;border-radius:14px;max-width:900px;max-height:82vh;overflow:auto;padding:18px 20px;width:92%}
 .evitem{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:10px 0}
 .evitem img{width:180px;height:180px;object-fit:contain;background:#f6f7f9;border:1px solid var(--line);border-radius:8px}
-</style><link rel="stylesheet" href="/ui.css"><script src="/common.js"></script>
-<script src="/r29_auth.js"></script>
+</style><link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
 </head><body>
 <div class="wrap">
   <div class="top">
     <div class="brand">货源入口与数据健康 <small>统一数据契约（R17 M1）：CSV / 人工 / 截图 OCR 同一套字段与校验</small></div>
-    <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
   </div>
 
   <div class="card">
@@ -172,7 +172,7 @@ async function j(u,o){o=o||{};const t=TK();
   const r=await fetch(u,o);return r.json();}
 
 async function loadHealth(){
-  const h=await j('/api/health');
+  const h=await j('api/health');
   $('#envline').innerHTML=`<span>环境：<b>${window.KR_STATIC?'线上发布快照（只读）':(h.isolation.test_env?'隔离测试环境':'生产环境')}</b> ${h.isolation.test_env?'<span class="tag warn">TEST</span>':''}</span>
     <span>库：<b class="mono">${esc(h.isolation.db)}</b></span><span>模拟数据：<b>${h.isolation.simulated_allowed?'允许（标 SIMULATED）':'禁止'}</b></span>
     <span>生成时间：<b>${esc(h.generated_at)}</b></span>`;
@@ -212,7 +212,7 @@ function showRes(res){
 }
 
 async function loadBatches(){
-  const b=await j('/api/source_batches');
+  const b=await j('api/source_batches');
   $('#batches').innerHTML=b.items.map(x=>`<tr>
     <td class="mono">${esc(x.batch_id)}</td><td>${esc(x.entry)}</td><td class="mono">${esc(x.imported_at)}</td>
     <td>${x.total_rows}</td><td>${x.accepted}</td><td>${x.rejected}</td><td>${x.dup_suspected||0}</td>
@@ -221,7 +221,7 @@ async function loadBatches(){
 
 async function loadRows(){
   const q=new URLSearchParams(); if($('#fp').value)q.set('platform',$('#fp').value); if($('#fs').value)q.set('status',$('#fs').value);
-  const s=await j('/api/sources?'+q.toString());
+  const s=await j('api/sources?'+q.toString());
   $('#rows').innerHTML=s.items.map(r=>`<tr>
     <td class="mono">${esc(r.record_key)}</td><td>${esc(r.source_platform)}</td><td>${esc(r.title).slice(0,52)}</td>
     <td>¥${r.price}</td><td>${esc(r.condition||'—')}</td>
@@ -232,7 +232,7 @@ async function loadRows(){
 
 async function fillEvidence(){
   let c={},stats=null;
-  try{stats=await j('/api/evidence_stats');c=(stats&&stats.counts)||{};}catch(e){}
+  try{stats=await j('api/evidence_stats');c=(stats&&stats.counts)||{};}catch(e){}
   const missing=stats&&stats.code==='EVIDENCE_TABLE_MISSING';
   document.querySelectorAll('.evcell').forEach(td=>{
     const k=td.dataset.key, n=c[k]||0;
@@ -253,7 +253,7 @@ EV_INPUT.onchange=async()=>{
   for(const f of files){
     if(f.size>12*1024*1024){fail.push(`${f.name}：超过 12MB`);continue;}
     const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(f);});
-    const r=await j('/api/evidence_upload',{method:'POST',headers:{'Content-Type':'application/json'},
+    const r=await j('api/evidence_upload',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({record_key:evKey,b64,orig_name:f.name,source:'PC_UPLOAD',reviewer:'老板'})});
     if(r.ok){done++;}else{fail.push(`${f.name}：${r.code||''} ${r.msg||''}`);}
   }
@@ -267,7 +267,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.act==='view'){openEv(b.dataset.key);}
 });
 async function openEv(k){
-  const d=await j('/api/evidence_list?key='+encodeURIComponent(k));
+  const d=await j('api/evidence_list?key='+encodeURIComponent(k));
   const box=document.querySelector('#evlayer');box.classList.remove('hidden');
   document.querySelector('#evtitle').textContent=`原图证据 · ${k}（${d.count||0} 张）`;
   document.querySelector('#evbody').innerHTML='<div class="note">读取中…</div>';
@@ -280,7 +280,7 @@ async function openEv(k){
       ${it.file_missing?'<span class="tag bad">文件缺失（登记有但磁盘没有）</span>':(it.sha256_match?'<span class="tag ok">SHA 复算一致</span>':'<span class="tag bad">SHA 不一致</span>')}</div>
   </div>`).join('');
   for(let i=0;i<items.length;i++){
-    const resp=await fetch('/api/evidence_file?key='+encodeURIComponent(k)+'&sha='+items[i].sha256,{headers:(()=>{const t=TK();return t?{'X-KR-Token':t}:{};})()});
+    const resp=await fetch('api/evidence_file?key='+encodeURIComponent(k)+'&sha='+items[i].sha256,{headers:(()=>{const t=TK();return t?{'X-KR-Token':t}:{};})()});
     if(resp.ok){const blob=await resp.blob();document.querySelector('#evimg'+i).src=URL.createObjectURL(blob);}
   }
 }
@@ -297,12 +297,12 @@ $('#file').onchange=async e=>{
   $('#csvbox').value=await f.text(); $('#csvbox').dataset.name=f.name;
 };
 $('#csvgo').onclick=async()=>{
-  const r=await j('/api/source_import_csv',{method:'POST',headers:{'Content-Type':'application/json'},
+  const r=await j('api/source_import_csv',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({csv_text:$('#csvbox').value,entry:'CSV_UPLOAD',name:$('#csvbox').dataset.name||'paste.csv'})});
   showRes(r);
 };
 $('#ocrgo').onclick=async()=>{
-  const r=await j('/api/source_import_csv',{method:'POST',headers:{'Content-Type':'application/json'},
+  const r=await j('api/source_import_csv',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({csv_text:$('#ocrbox').value,entry:'OCR_BATCH',name:'ocr.csv'})});
   showRes(r);
 };
@@ -310,18 +310,18 @@ $('#mango').onclick=async()=>{
   const f={platform:$('#m_platform').value,product_id:$('#m_id').value,title:$('#m_title').value,
     price:$('#m_price').value,condition:$('#m_condition').value,image_evidence:$('#m_img').value,
     source_url:$('#m_url').value,captured_at:$('#m_time').value,description:$('#m_desc').value};
-  const r=await j('/api/source_manual',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f})});
+  const r=await j('api/source_manual',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f})});
   if(r.ok){$('#result').innerHTML=`<div class="box ok"><b>已录入</b>｜${esc(r.record_key)}｜${esc(r.msg)}</div>`;loadAll();}
   else {$('#result').innerHTML=`<div class="box"><b>录入被拒：${esc(r.code)}</b><div class="note">${esc(r.msg)}</div></div>`;}
 };
 $('#simgo').onclick=async()=>{
-  const r=await j('/api/source_simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:3})});
+  const r=await j('api/source_simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:3})});
   if(r.ok===false&&r.code==='SIMULATED_NOT_ALLOWED'){$('#result').innerHTML=`<div class="box"><b>生产环境不允许</b><div class="note">${esc(r.msg)}</div></div>`;return;}
   $('#result').innerHTML=`<div class="box warn"><b>已生成模拟样本（SIMULATED / ${esc(r.test_run_id)}）</b><div class="note">仅用于内部测试流程，不代表任何真实平台数据</div></div>`;loadAll();
 };
 
 async function loadRecovery(){
-  const r=await j('/api/recovery_check');
+  const r=await j('api/recovery_check');
   if(!r||r.empty){$('#rcVerdict').textContent='尚未检测';$('#rcRows').innerHTML='';return;}
   renderRecovery(r);
 }
@@ -338,7 +338,7 @@ function renderRecovery(r){
 }
 async function runRecovery(noProxy){
   $('#rcVerdict').textContent='检测中…（最多约 1 分钟）';
-  const r=await j('/api/recovery_check',{method:'POST',headers:{'Content-Type':'application/json'},
+  const r=await j('api/recovery_check',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({no_proxy:!!noProxy,tag:'ui'})});
   if(r&&r.verdict){renderRecovery(r);}else{$('#rcVerdict').textContent='检测失败：'+(r&&r.error||'未知');}
 }
