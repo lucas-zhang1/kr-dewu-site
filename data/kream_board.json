@@ -26,10 +26,11 @@
   "covered_today": 0,
   "total_skus": 57,
   "covered_days": null,
-  "attempts_today": 293,
+  "attempts_today": 294,
   "consecutive_fail": null,
-  "last_batch_at": "2026-12-29 15:29:34",
-  "last_code": "000"
+  "last_batch_at": "2026-12-30 16:46:55",
+  "last_code": "OK",
+  "channel": "reefapi"
  },
  "quote_rule": {
   "trade_rows": 6,
