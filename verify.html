@@ -32,12 +32,12 @@ button.bad{background:#fff;color:var(--bad);border:1px solid #f3c9c5}
 .evbox{background:#fff;border-radius:14px;max-width:880px;max-height:82vh;overflow:auto;padding:18px 20px;width:92%}
 .evitem{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:10px 0}
 .evitem img{width:180px;height:180px;object-fit:contain;background:#f6f7f9;border:1px solid var(--line);border-radius:8px}
-</style><link rel="stylesheet" href="/ui.css"><script src="/common.js"></script>
-<script src="/r29_auth.js"></script>
+</style><link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
 </head><body>
 <div class="wrap">
   <div class="top"><h1>一键核验 · 待核验货源</h1>
-    <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div></div>
+    <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div></div>
 
   <div class="card">
     <h2>决策与审计</h2>
@@ -94,7 +94,7 @@ async function loadBacklog(){
   (d.matches||[]).forEach(m=>{
     const pr=last[m.product_id]; const tr=document.createElement('tr');
     const miss=m.state==='PENDING'?'待补证':'候选（未确认同款）';
-    tr.innerHTML='<td><a href="/kream.html?pid='+encodeURIComponent(m.product_id)+'">'+esc(m.product_id)+'</a></td>'
+    tr.innerHTML='<td><a href="kream.html?pid='+encodeURIComponent(m.product_id)+'">'+esc(m.product_id)+'</a></td>'
       +'<td>'+esc(m.platform)+'</td><td>'+esc(m.title)+'</td><td>'+(m.price_cny!=null?('¥'+m.price_cny):'缺价')+'</td>'
       +'<td>'+miss+'</td><td>'+esc((m.note||'')||('缺：'+((m.size?'':'尺码 ')+(m.url?'':'原链接 ')+(m.evidence?'':'证据图')||'—')))+'</td>'
       +'<td>'+(pr?esc(pr.kind+((pr.msg)?(' · '+pr.msg.slice(0,40)):'')):'—')+'</td>';

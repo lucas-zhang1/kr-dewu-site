@@ -77,13 +77,13 @@ h2{font-size:15px;margin:0 0 10px}
 .mini{font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid #d7d9de;background:#fff;cursor:pointer}
 .mini:hover{background:#fafafa}
 @media (max-width:640px){.opitem{flex-wrap:wrap}.opitem .t{white-space:normal}}
-</style><link rel="stylesheet" href="/ui.css"><script src="/common.js"></script>
-<script src="/r29_auth.js"></script>
+</style><link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
 </head><body>
 <div class="wrap">
   <div class="top">
     <div class="brand">KR-DEWU 工作台 <small>中韩二奢 · 采集 → 核验 → 采购结论</small></div>
-    <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div>
   </div>
 
   <div class="card" id="heroCard">
@@ -96,11 +96,11 @@ h2{font-size:15px;margin:0 0 10px}
       <div class="points" id="points">
         <div class="point" id="pt1"><div class="pk">采购准入状态</div><div class="pv" id="pt1v">—</div><div class="pn" id="pt1n"></div></div>
         <div class="point" id="pt2"><div class="pk">待核实项</div><div class="pv" id="pt2v">—</div><div class="pn" id="pt2n"></div></div>
-        <div class="point" id="pt3"><div class="pk">建议动作</div><div class="pv" id="pt3v"><a id="pt3a" href="/decision.html" style="color:inherit;text-decoration:none">—</a></div><div class="pn" id="pt3n"></div></div>
+        <div class="point" id="pt3"><div class="pk">建议动作</div><div class="pv" id="pt3v"><a id="pt3a" href="decision.html" style="color:inherit;text-decoration:none">—</a></div><div class="pn" id="pt3n"></div></div>
       </div>
     </div>
     <div id="healthAlerts" class="note" style="margin-top:12px">读取中…</div>
-    <div class="note" style="margin-top:6px"><a href="/health.html">→ 渠道明细、导入批次与错误行在「设置与数据健康」里看</a></div>
+    <div class="note" style="margin-top:6px"><a href="health.html">→ 渠道明细、导入批次与错误行在「设置与数据健康」里看</a></div>
   </div>
 
   <div class="big" id="ops">
@@ -112,7 +112,7 @@ h2{font-size:15px;margin:0 0 10px}
         <label class="btn2" for="csvFile">执行 导入 CSV</label>
         <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
         <button class="btn2" id="btnCollect" type="button">执行 截图采集</button>
-        <a class="btn2 ghost" href="/collector.html">去处理 采集台</a>
+        <a class="btn2 ghost" href="collector.html">去处理 采集台</a>
       </div>
       <div class="oplist" id="plist"><div class="note">读取中…</div></div>
       <div class="note" id="lastImport" style="margin-top:10px">—</div>
@@ -123,7 +123,7 @@ h2{font-size:15px;margin:0 0 10px}
       <div class="num" id="nMatched">—</div>
       <div class="note">已绑定 KREAM 同款 · 优先处理队列（优先级最高 3 项）</div>
       <div class="oplist" id="vlist"><div class="note">读取中…</div></div>
-      <div class="opsrow"><a class="btn2 ghost" href="/verify.html">去处理 全部待核验</a></div>
+      <div class="opsrow"><a class="btn2 ghost" href="verify.html">去处理 全部待核验</a></div>
       <div class="opmsg" id="msgVerify"></div>
     </div>
     <div class="entry op" id="opDecision">
@@ -133,8 +133,8 @@ h2{font-size:15px;margin:0 0 10px}
       <div class="oplist" id="dlist"><div class="note">读取中…</div></div>
       <div class="opsrow">
         <button class="btn2" id="btnDecision" type="button">执行 重跑决策</button>
-        <a class="btn2 ghost" href="/kream.html">去查看 KREAM 行情</a>
-        <a class="btn2 ghost" href="/procurement.html">去查看 采购台账</a>
+        <a class="btn2 ghost" href="kream.html">去查看 KREAM 行情</a>
+        <a class="btn2 ghost" href="procurement.html">去查看 采购台账</a>
       </div>
       <div class="opmsg" id="msgDecision"></div>
     </div>
@@ -144,7 +144,7 @@ h2{font-size:15px;margin:0 0 10px}
       <div class="note">个单件码已生成</div>
       <div class="opsrow">
         <button class="btn2" id="btnErp" type="button">执行 导出 ERP xlsx</button>
-        <a class="btn2 ghost" href="/erp.html">去查看 ERP 导出台账</a>
+        <a class="btn2 ghost" href="erp.html">去查看 ERP 导出台账</a>
       </div>
       <div class="opmsg" id="msgErp"></div>
     </div>

@@ -31,11 +31,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .err{background:#fdf2f1;border:1px solid #f3c9c5;border-radius:10px;padding:10px 12px;color:#8d211a;font-size:13px;margin-top:12px}
 .log{font:12.5px/1.7 ui-monospace,Menlo,monospace;background:#0f1115;color:#d6dde8;border-radius:10px;padding:12px;max-height:220px;overflow:auto;margin-top:12px;white-space:pre-wrap}
 .num{font-size:30px;font-weight:700}
-</style><link rel="stylesheet" href="/ui.css"><script src="/common.js"></script>
-<script src="/r29_auth.js"></script>
+</style><link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
 </head><body>
 <div class="wrap">
-  <div class="top"><h1>采集台 <span style="font-size:13px;color:#7a828c;font-weight:400">①KREAM 行情闸门 ②国内货源采集</span></h1><div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div></div>
+  <div class="top"><h1>采集台 <span style="font-size:13px;color:#7a828c;font-weight:400">①KREAM 行情闸门 ②国内货源采集</span></h1><div id="krnavlinks"><a href="desk.html">工作台</a><a href="flow.html">带我跑</a><a href="collector.html">采集台</a><a href="kream.html">KREAM 行情</a><a href="sources.html">国内货源</a><a href="verify.html">待核验</a><a href="decision.html">采购结论</a><i class="navspacer"></i><a href="procurement.html">采购管理</a><a href="health.html">设置与数据健康</a></div></div>
 
   <a id="kream"></a>
   <div class="card" id="kreamCard">
@@ -44,7 +44,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="bar">
       <button id="kBtn" onclick="kreamNow()">执行 立即采集一次（探测 + 补齐）</button>
       <button class="ghost" onclick="kreamLoad()">刷新状态</button>
-      <a class="btn2" href="/kream.html">去查看 按品牌挑款</a>
+      <a class="btn2" href="kream.html">去查看 按品牌挑款</a>
       <span class="t" style="color:var(--muted);font-size:12px">采集口径由后台守护固定：每日最多 3 次、每次探测成功后补 3 款（SKU 池 50 款），这里不选品牌；按品牌看图挑款请进「KREAM 行情」。</span>
     </div>
     <div class="selbar" id="ksel" style="margin-top:12px">
@@ -171,7 +171,7 @@ async function kreamPoll(){
   if(d.brand||d.category){
     document.getElementById('kmsg').innerHTML=(d.state==='done'
       ? '<div class="hint">按选项采集完成：品牌 '+(d.brand||'全部')+' · 品类 '+(d.category||'全部')+
-        ' · '+(d.rank_top?('销量前 '+d.rank_top):'不限排名')+'。新榜单已进 KREAM 行情（<a href="/kream.html">去看</a>）。</div>'
+        ' · '+(d.rank_top?('销量前 '+d.rank_top):'不限排名')+'。新榜单已进 KREAM 行情（<a href="kream.html">去看</a>）。</div>'
       : '<div class="err">按选项采集失败：'+(d.reason||'未给出原因')+'（失败原因已记留痕，不显示成功）</div>');
     await kreamLoad();return;
   }
