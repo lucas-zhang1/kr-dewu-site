@@ -1,8 +1,14 @@
 {
   "146445": {
     "baseline": "未使用新品",
-    "excluded": [],
-    "kream_age_h": 0.3,
+    "excluded": [
+      {
+        "id": "11253dc895",
+        "platform": "检索记录",
+        "reason": "平台不在六家名单（历史占位记录）"
+      }
+    ],
+    "kream_age_h": 0.4,
     "kream_base_source": "自动采集",
     "kream_fresh": true,
     "kream_fx": 0.0050108,
@@ -15,41 +21,7 @@
     "kream_trade": null,
     "kream_view_age_h": null,
     "kream_viewed_at": null,
-    "matches": [
-      {
-        "actor": "页面操作",
-        "captured_at": "2026-12-29T15:00:00+08:00",
-        "comparable": false,
-        "cond": "",
-        "diff_cny": null,
-        "dom_age_h": 44.8,
-        "dom_new": false,
-        "evidence": "",
-        "id": "11253dc895",
-        "image": null,
-        "kream_trade": null,
-        "missing": [
-          "国内价格",
-          "成色",
-          "国内尺码",
-          "原链接",
-          "证据图"
-        ],
-        "note": "明确记未找到",
-        "platform": "检索记录",
-        "price_cny": null,
-        "product_id": "146445",
-        "size": "",
-        "source": "manual",
-        "state": "CANDIDATE",
-        "title": "现有 48 条闲鱼记录中未找到同款（不代表平台上没有同款）",
-        "updated_at": "2026-12-29T14:33:48",
-        "url": "",
-        "why_not": [
-          "现有国内记录中未找到同款（本轮只检索了库里 48 条闲鱼 OCR 记录，不代表平台上没有；不计价、不算积压）"
-        ]
-      }
-    ],
+    "matches": [],
     "note": "价差只用 KREAM 同尺码成交价 vs 国内未使用新品价，且要求原链接、证据图、24h 内国内价、尺码一致；标价/求购/报价只并列展示。价差为毛价差，未扣成本，不出现「利润」。",
     "ok": true,
     "product_id": "146445"
@@ -57,7 +29,7 @@
   "46020": {
     "baseline": "未使用新品",
     "excluded": [],
-    "kream_age_h": 0.3,
+    "kream_age_h": 0.4,
     "kream_base_source": "人工查看已过期（>24h 或缺证据）",
     "kream_fresh": false,
     "kream_fx": 0.0050108,
@@ -81,7 +53,7 @@
       "updated_at": "2026-12-29T16:06:30",
       "viewed_at": "2026-12-29T16:06:30"
     },
-    "kream_view_age_h": 43.7,
+    "kream_view_age_h": 43.8,
     "kream_viewed_at": "2026-12-29T16:06:30",
     "matches": [
       {
@@ -90,7 +62,7 @@
         "comparable": false,
         "cond": "全新",
         "diff_cny": null,
-        "dom_age_h": 43.4,
+        "dom_age_h": 43.6,
         "dom_new": true,
         "evidence": "cloud_app/images/kream_match/sh_46020_04LU.png",
         "id": "0271e78704",
@@ -132,7 +104,7 @@
         "comparable": false,
         "cond": "全新",
         "diff_cny": null,
-        "dom_age_h": 44.3,
+        "dom_age_h": 44.5,
         "dom_new": true,
         "evidence": "cloud_app/images/kream_match/dw_46020_s1.png",
         "id": "e13400a718",
@@ -179,7 +151,7 @@
         "comparable": false,
         "cond": "全新",
         "diff_cny": null,
-        "dom_age_h": 44.3,
+        "dom_age_h": 44.5,
         "dom_new": true,
         "evidence": "cloud_app/images/kream_match/dw_46020_s1.png",
         "id": "5a4420e1b5",
@@ -226,7 +198,7 @@
         "comparable": false,
         "cond": "90新",
         "diff_cny": null,
-        "dom_age_h": 117.7,
+        "dom_age_h": 117.9,
         "dom_new": false,
         "evidence": "xf_v2_s1.png",
         "id": "dce0c376b1",
@@ -274,7 +246,7 @@
         "comparable": false,
         "cond": "98新",
         "diff_cny": null,
-        "dom_age_h": 117.6,
+        "dom_age_h": 117.8,
         "dom_new": false,
         "evidence": "",
         "id": "42964cc4d7",
@@ -323,8 +295,14 @@
   },
   "46025": {
     "baseline": "未使用新品",
-    "excluded": [],
-    "kream_age_h": 0.3,
+    "excluded": [
+      {
+        "id": "78f4689101",
+        "platform": "检索记录",
+        "reason": "平台不在六家名单（历史占位记录）"
+      }
+    ],
+    "kream_age_h": 0.4,
     "kream_base_source": "自动采集",
     "kream_fresh": true,
     "kream_fx": 0.0050108,
@@ -337,41 +315,7 @@
     "kream_trade": null,
     "kream_view_age_h": null,
     "kream_viewed_at": null,
-    "matches": [
-      {
-        "actor": "页面操作",
-        "captured_at": "2026-12-29T15:00:00+08:00",
-        "comparable": false,
-        "cond": "",
-        "diff_cny": null,
-        "dom_age_h": 44.8,
-        "dom_new": false,
-        "evidence": "",
-        "id": "78f4689101",
-        "image": null,
-        "kream_trade": null,
-        "missing": [
-          "国内价格",
-          "成色",
-          "国内尺码",
-          "原链接",
-          "证据图"
-        ],
-        "note": "明确记未找到",
-        "platform": "检索记录",
-        "price_cny": null,
-        "product_id": "46025",
-        "size": "",
-        "source": "manual",
-        "state": "CANDIDATE",
-        "title": "现有 48 条闲鱼记录中未找到同款（不代表平台上没有同款）",
-        "updated_at": "2026-12-29T14:33:48",
-        "url": "",
-        "why_not": [
-          "现有国内记录中未找到同款（本轮只检索了库里 48 条闲鱼 OCR 记录，不代表平台上没有；不计价、不算积压）"
-        ]
-      }
-    ],
+    "matches": [],
     "note": "价差只用 KREAM 同尺码成交价 vs 国内未使用新品价，且要求原链接、证据图、24h 内国内价、尺码一致；标价/求购/报价只并列展示。价差为毛价差，未扣成本，不出现「利润」。",
     "ok": true,
     "product_id": "46025"
@@ -379,7 +323,7 @@
   "46027": {
     "baseline": "未使用新品",
     "excluded": [],
-    "kream_age_h": 0.3,
+    "kream_age_h": 0.4,
     "kream_base_source": "自动采集",
     "kream_fresh": true,
     "kream_fx": 0.0050108,
@@ -399,7 +343,7 @@
         "comparable": false,
         "cond": "未使用",
         "diff_cny": null,
-        "dom_age_h": 117.7,
+        "dom_age_h": 117.9,
         "dom_new": true,
         "evidence": "xf_v2_s2.png",
         "id": "64f01761a7",
@@ -433,8 +377,14 @@
   },
   "49494": {
     "baseline": "未使用新品",
-    "excluded": [],
-    "kream_age_h": 0.3,
+    "excluded": [
+      {
+        "id": "dd4db47f8a",
+        "platform": "检索记录",
+        "reason": "平台不在六家名单（历史占位记录）"
+      }
+    ],
+    "kream_age_h": 0.4,
     "kream_base_source": "自动采集",
     "kream_fresh": true,
     "kream_fx": 0.0050108,
@@ -447,41 +397,7 @@
     "kream_trade": null,
     "kream_view_age_h": null,
     "kream_viewed_at": null,
-    "matches": [
-      {
-        "actor": "页面操作",
-        "captured_at": "2026-12-29T15:00:00+08:00",
-        "comparable": false,
-        "cond": "",
-        "diff_cny": null,
-        "dom_age_h": 44.8,
-        "dom_new": false,
-        "evidence": "",
-        "id": "dd4db47f8a",
-        "image": null,
-        "kream_trade": null,
-        "missing": [
-          "国内价格",
-          "成色",
-          "国内尺码",
-          "原链接",
-          "证据图"
-        ],
-        "note": "明确记未找到",
-        "platform": "检索记录",
-        "price_cny": null,
-        "product_id": "49494",
-        "size": "",
-        "source": "manual",
-        "state": "CANDIDATE",
-        "title": "现有 48 条闲鱼记录中未找到同款（不代表平台上没有同款）",
-        "updated_at": "2026-12-29T14:33:48",
-        "url": "",
-        "why_not": [
-          "现有国内记录中未找到同款（本轮只检索了库里 48 条闲鱼 OCR 记录，不代表平台上没有；不计价、不算积压）"
-        ]
-      }
-    ],
+    "matches": [],
     "note": "价差只用 KREAM 同尺码成交价 vs 国内未使用新品价，且要求原链接、证据图、24h 内国内价、尺码一致；标价/求购/报价只并列展示。价差为毛价差，未扣成本，不出现「利润」。",
     "ok": true,
     "product_id": "49494"
