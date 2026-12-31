@@ -7,7 +7,7 @@ function imgUrl(p){
   if(!p) return p;
   if(/^https?:\/\//.test(p)) return p;
   var b=location.pathname; b=b.slice(0,b.lastIndexOf('/')+1);
-  return b+String(p).replace(/^\/+/, '')+'?v=20261231f';
+  return b+String(p).replace(/^\/+/, '')+'?v=20261231g';
 }
 </script>
 <script src="static_api.js"></script>
@@ -120,7 +120,7 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
 <div class="wrap">
   <div class="top">
     <div class="brand">KREAM 韩国站行情 <small>真实公开榜单 · 看图 → 按品牌筛 → 同款货源优先级</small></div>
-    <div id="krnavlinks"><a href="desk.html?v=20261231f">工作台</a><a href="flow.html?v=20261231f">带我跑</a><a href="collector.html?v=20261231f">采集台</a><a href="kream.html?v=20261231f">KREAM 行情</a><a href="sources.html?v=20261231f">国内货源</a><a href="verify.html?v=20261231f">待核验</a><a href="decision.html?v=20261231f">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261231f">采购管理</a><a href="health.html?v=20261231f">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="desk.html?v=20261231g">工作台</a><a href="flow.html?v=20261231g">带我跑</a><a href="collector.html?v=20261231g">采集台</a><a href="kream.html?v=20261231g">KREAM 行情</a><a href="sources.html?v=20261231g">国内货源</a><a href="verify.html?v=20261231g">待核验</a><a href="decision.html?v=20261231g">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261231g">采购管理</a><a href="health.html?v=20261231g">设置与数据健康</a></div>
   </div>
 
 
@@ -149,7 +149,7 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
       <div class="cprow"><span class="cplbl">KREAM 细分</span><div class="chips" id="kcCat2Chips"></div></div>
       <div class="note" id="kcBatchHint" style="margin:6px 0 0">可多选：选中几个细分就按顺序跑几批，每批都是真实采集，跑完合并进图墙。</div>
     </div>
-    <div class="note" id="kcStatus" style="margin-top:8px">选好品类、品牌、款数，点「开始采集」。走本机 Chrome 已登录的 KREAM 会话，单次跑完即退出；采不到会写明原因，不伪装成功。</div>
+    <div class="note" id="kcStatus" style="margin-top:8px">选好品类、品牌、款数，点「开始采集」。采集由本机生产台执行，走 ReefAPI 第三方只读通道（不需要韩国节点）；同一时间只跑一个任务，多选品类按顺序排队；采不到会写明原因，不伪装成功。</div>
   </div>
 
   <div class="card">
@@ -182,8 +182,8 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
         <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="onlyImg">只看有图</label>
       </div>
       <div class="bar">
-        <a class="btn" href="collector.html?v=20261231f">去采集台补采</a>
-        <a class="btn" href="decision.html?v=20261231f">看采购结论</a>
+        <a class="btn" href="collector.html?v=20261231g">去采集台补采</a>
+        <a class="btn" href="decision.html?v=20261231g">看采购结论</a>
       </div>
     </div>
     <div class="catpick" id="catPick">
