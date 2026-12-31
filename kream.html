@@ -7,7 +7,7 @@ function imgUrl(p){
   if(!p) return p;
   if(/^https?:\/\//.test(p)) return p;
   var b=location.pathname; b=b.slice(0,b.lastIndexOf('/')+1);
-  return b+String(p).replace(/^\/+/, '')+'?v=20261231a';
+  return b+String(p).replace(/^\/+/, '')+'?v=20261231b';
 }
 </script>
 <script src="static_api.js"></script>
@@ -35,6 +35,18 @@ h2{font-size:15px;margin:0 0 12px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
 .chip{padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:13px;color:var(--ink)}
 .chip.on{background:#eef3ff;border-color:#c7d8ff;color:var(--accent);font-weight:600}
+.chip .n{margin-left:6px;font-size:11px;color:var(--muted);font-weight:400}
+.catbtn{display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border:1px solid #c7d8ff;border-radius:10px;background:#f7faff;color:var(--accent);font-size:13px;cursor:pointer;user-select:none}
+.catbtn:hover{background:#eef3ff}
+.catbtn.on{background:#e8f0ff;border-color:#a9c6ff;font-weight:600}
+.catbtn b{font-weight:600}
+#cat1Chips .chip.on,#cat2Chips .chip.on{background:#0a66d8!important;border-color:#0a66d8!important;color:#fff!important}
+#cat1Chips .chip.on .n,#cat2Chips .chip.on .n{color:#dbe8ff!important}
+.catpick{border:1px solid var(--line);border-radius:12px;padding:6px 12px 10px;margin:10px 0 6px;background:#fcfdff}
+.cprow{display:flex;gap:10px;align-items:flex-start;padding-top:8px}
+.cplbl{flex:0 0 76px;font-size:12px;color:var(--muted);padding-top:7px;white-space:nowrap}
+.cprow .chips{margin:0;gap:6px}
+.cprow .chip{padding:5px 11px;font-size:12.5px}
 .chip .n{color:var(--muted);font-size:11.5px;margin-left:5px}
 input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
@@ -102,7 +114,7 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
 <div class="wrap">
   <div class="top">
     <div class="brand">KREAM 韩国站行情 <small>真实公开榜单 · 看图 → 按品牌筛 → 同款货源优先级</small></div>
-    <div id="krnavlinks"><a href="desk.html?v=20261231a">工作台</a><a href="flow.html?v=20261231a">带我跑</a><a href="collector.html?v=20261231a">采集台</a><a href="kream.html?v=20261231a">KREAM 行情</a><a href="sources.html?v=20261231a">国内货源</a><a href="verify.html?v=20261231a">待核验</a><a href="decision.html?v=20261231a">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261231a">采购管理</a><a href="health.html?v=20261231a">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="desk.html?v=20261231b">工作台</a><a href="flow.html?v=20261231b">带我跑</a><a href="collector.html?v=20261231b">采集台</a><a href="kream.html?v=20261231b">KREAM 行情</a><a href="sources.html?v=20261231b">国内货源</a><a href="verify.html?v=20261231b">待核验</a><a href="decision.html?v=20261231b">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261231b">采购管理</a><a href="health.html?v=20261231b">设置与数据健康</a></div>
   </div>
 
 
@@ -150,8 +162,7 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
     <div class="bar" style="justify-content:space-between">
       <div class="bar">
         <input type="search" id="q" placeholder="搜品牌 / 型号，如 Celine、Triomphe" style="min-width:260px">
-        <select id="cat1" title="KREAM 大类"><option value="">KREAM 大类：全部</option></select>
-        <select id="cat2" title="KREAM 细分品类"><option value="">KREAM 细分：全部</option></select>
+        <span class="catbtn" id="catBtn">KREAM 品类筛选（可多选）<b id="catPickCnt"></b></span>
         <select id="sort">
           <option value="trades">按交易量</option>
           <option value="price_desc">价格从高到低</option>
@@ -161,9 +172,13 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
         <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="onlyImg">只看有图</label>
       </div>
       <div class="bar">
-        <a class="btn" href="collector.html?v=20261231a">去采集台补采</a>
-        <a class="btn" href="decision.html?v=20261231a">看采购结论</a>
+        <a class="btn" href="collector.html?v=20261231b">去采集台补采</a>
+        <a class="btn" href="decision.html?v=20261231b">看采购结论</a>
       </div>
+    </div>
+    <div class="catpick" id="catPick">
+      <div class="cprow"><span class="cplbl">KREAM 大类</span><div class="chips" id="cat1Chips"></div></div>
+      <div class="cprow"><span class="cplbl">KREAM 细分</span><div class="chips" id="cat2Chips"></div></div>
     </div>
     <div class="chips" id="chips"></div>
     <div class="note" id="listMeta" style="margin-bottom:10px">—</div>
@@ -188,7 +203,7 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
 </div></div>
 
 <script>
-var DATA=null, BRAND='', CUR='', SORT='trades', ONLYIMG=false, CAT1='', CAT2='';
+var DATA=null, BRAND='', CUR='', SORT='trades', ONLYIMG=false, CAT1S=[], CAT2S=[];
 /* KREAM 官方品类名（韩文原文）+ 中文对照：筛选与详情一律按 KREAM 口径，不用“包袋”这种合并粗分类 */
 var CATKO={'가방':'包袋','숄더백':'单肩包','백팩':'双肩包','미니백':'迷你包','크로스백':'斜挎包','토트백':'托特包',
  '클러치':'手拿包','더플백':'旅行袋','프리미엄가방':'高奢包袋','기타 가방':'其他包','지갑':'钱包','카드 지갑':'卡包',
@@ -204,23 +219,58 @@ function catGloss(ko){var cn=CATKO[ko];return cn?ko+' · '+cn:ko;}
 function catPath(x){var p=x.kream_category||[];return p.length?p:(x.category?String(x.category).split('/').map(function(s){return s.trim();}):[]);}
 function catOf(x,i){var p=catPath(x);return p[i]||'';}
 
+function catPickCount(){
+  var n=CAT1S.length+CAT2S.length, b=$('catPickCnt');
+  if(b)b.textContent=n?('（已选 '+n+' 项）'):'';
+  var btn=$('catBtn'); if(btn)btn.className='catbtn'+(n?' on':'');
+}
 function renderCatSel(){
   var items=(DATA&&DATA.items)||[];
   var c1={},c2={};
   items.forEach(function(x){
     var p=catPath(x); if(!p.length)return;
     c1[p[0]]=(c1[p[0]]||0)+1;
-    if(p[1]&&(!CAT1||p[0]===CAT1))c2[p[1]]=(c2[p[1]]||0)+1;
+    if(CAT1S.length && CAT1S.indexOf(p[0])<0) return;
+    if(p[1])c2[p[1]]=(c2[p[1]]||0)+1;
   });
-  var s1=$('cat1');
-  s1.innerHTML='<option value="">KREAM 大类：全部（'+items.length+'）</option>'+Object.keys(c1).sort(function(a,b){return c1[b]-c1[a];}).map(function(k){
-    return '<option value="'+k+'"'+(k===CAT1?' selected':'')+'>'+catGloss(k)+'（'+c1[k]+'）</option>';
-  }).join('');
-  var s2=$('cat2');
-  s2.innerHTML='<option value="">KREAM 细分：全部</option>'+Object.keys(c2).sort(function(a,b){return c2[b]-c2[a];}).map(function(k){
-    return '<option value="'+k+'"'+(k===CAT2?' selected':'')+'>'+catGloss(k)+'（'+c2[k]+'）</option>';
-  }).join('');
-  s2.disabled=!Object.keys(c2).length;
+  var b1=$('cat1Chips'); b1.textContent='';
+  var all=el('button','chip'+(CAT1S.length?'':' on'),'全部大类 '+items.length);
+  all.onclick=function(){CAT1S=[];CAT2S=[];renderCatSel();renderList();};
+  b1.appendChild(all);
+  Object.keys(c1).sort(function(a,b){return c1[b]-c1[a];}).forEach(function(k){
+    var c=el('button','chip'+(CAT1S.indexOf(k)>=0?' on':''),catGloss(k));
+    c.appendChild(el('span','n',String(c1[k])));
+    c.onclick=function(){
+      var i=CAT1S.indexOf(k);
+      if(i>=0){CAT1S.splice(i,1);}else{CAT1S.push(k);}
+      // 取消某大类时，把不再属于已选大类范围的细分一并清掉，避免出现“看不见的隐藏条件”
+      CAT2S=CAT2S.filter(function(sub){
+        return items.some(function(x){var p=catPath(x);return p[1]===sub&&CAT1S.indexOf(p[0])>=0;});
+      });
+      renderCatSel();renderList();
+    };
+    b1.appendChild(c);
+  });
+  var b2=$('cat2Chips'); b2.textContent='';
+  var subs=Object.keys(c2).sort(function(a,b){return c2[b]-c2[a];});
+  if(!subs.length){
+    b2.appendChild(el('span','note','先选大类，再按细分品类多选'));
+  }else{
+    var all2=el('button','chip'+(CAT2S.length?'':' on'),'全部细分');
+    all2.onclick=function(){CAT2S=[];renderCatSel();renderList();};
+    b2.appendChild(all2);
+    subs.forEach(function(k){
+      var c=el('button','chip'+(CAT2S.indexOf(k)>=0?' on':''),catGloss(k));
+      c.appendChild(el('span','n',String(c2[k])));
+      c.onclick=function(){
+        var i=CAT2S.indexOf(k);
+        if(i>=0){CAT2S.splice(i,1);}else{CAT2S.push(k);}
+        renderCatSel();renderList();
+      };
+      b2.appendChild(c);
+    });
+  }
+  catPickCount();
 }
 function catText(x){return catPath(x).map(function(k){return catGloss(k);}).join(' / ');}
 function $(id){return document.getElementById(id);}
@@ -314,8 +364,8 @@ function match(x){
   if(BRAND && x.brand!==BRAND)return false;
   if(ONLYIMG && !(x.image_local||x.image_remote))return false;
   var p=catPath(x);
-  if(CAT1 && p[0]!==CAT1)return false;
-  if(CAT2 && p[1]!==CAT2)return false;
+  if(CAT1S.length && CAT1S.indexOf(p[0])<0)return false;
+  if(CAT2S.length && CAT2S.indexOf(p[1])<0)return false;
   if(!CUR)return true;
   var hay=[x.brand,x.title_kr,x.model_en,x.product_id,catText(x)].join(' ').toLowerCase();
   return hay.indexOf(CUR)>=0;
@@ -328,7 +378,10 @@ function renderList(){
   else if(SORT==='price_desc')arr.sort(function(a,b){return (b.price_krw||0)-(a.price_krw||0);});
   else if(SORT==='price_asc')arr.sort(function(a,b){return (a.price_krw||0)-(b.price_krw||0);});
   else arr.sort(function(a,b){return (b.discount_pct||0)-(a.discount_pct||0);});
-  $('listMeta').textContent='共 '+arr.length+' 条'+(CAT1?('｜KREAM 大类 '+catGloss(CAT1)):'')+(CAT2?('｜细分 '+catGloss(CAT2)):'')+(BRAND?('｜品牌 '+BRAND):'')+(CUR?('｜搜索「'+CUR+'」'):'');
+  var catTxt='';
+  if(CAT1S.length)catTxt+='｜KREAM 大类 '+CAT1S.map(catGloss).join(' / ');
+  if(CAT2S.length)catTxt+='｜细分 '+CAT2S.map(catGloss).join(' / ');
+  $('listMeta').textContent='共 '+arr.length+' 条'+catTxt+(BRAND?('｜品牌 '+BRAND):'')+(CUR?('｜搜索「'+CUR+'」'):'');
   $('listEmpty').style.display=arr.length?'none':'block';
   arr.forEach(function(x){
     var card=el('div','p');
@@ -905,8 +958,10 @@ function kcReloadBoard(manual){
 function closeM(){$('modal').className='modal';}
 
 $('q').addEventListener('input',function(){CUR=this.value.trim();renderList();});
-$('cat1').addEventListener('change',function(){CAT1=this.value;CAT2='';renderCatSel();renderList();});
-$('cat2').addEventListener('change',function(){CAT2=this.value;renderList();});
+$('catBtn').addEventListener('click',function(){
+  var p=$('catPick');
+  p.style.display=(p.style.display==='none'||!p.style.display)?'block':'none';
+});
 if($('kcCat1'))$('kcCat1').addEventListener('change',kcFillSub);
 $('sort').addEventListener('change',function(){SORT=this.value;renderList();});
 $('onlyImg').addEventListener('change',function(){ONLYIMG=this.checked;renderList();});
