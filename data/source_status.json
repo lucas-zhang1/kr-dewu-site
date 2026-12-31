@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T23:50:23+08:00",
+  "generated_at": "2027-01-01T00:50:29+08:00",
   "state": "DOWN",
   "reason": "KREAM 源站故障：首页/商品页/搜索页返回 [500, 500, 500]",
   "probe_origin": "GitHub Actions (cloud egress)",
@@ -8,7 +8,7 @@
       "url": "https://kream.co.kr/",
       "code": 500,
       "size": 0,
-      "elapsed": 11.15,
+      "elapsed": 10.86,
       "title": null,
       "error": null
     },
@@ -16,7 +16,7 @@
       "url": "https://kream.co.kr/products/46020",
       "code": 500,
       "size": 0,
-      "elapsed": 10.73,
+      "elapsed": 10.81,
       "title": null,
       "error": null
     },
@@ -24,7 +24,7 @@
       "url": "https://kream.co.kr/search?keyword=celine",
       "code": 500,
       "size": 0,
-      "elapsed": 11.64,
+      "elapsed": 10.8,
       "title": null,
       "error": null
     },
@@ -32,7 +32,7 @@
       "url": "https://api.kream.co.kr/",
       "code": 500,
       "size": 0,
-      "elapsed": 11.35,
+      "elapsed": 11.13,
       "title": null,
       "error": null
     },
@@ -40,7 +40,7 @@
       "url": "https://m.kream.co.kr/",
       "code": 0,
       "size": 0,
-      "elapsed": 0.36,
+      "elapsed": 0.97,
       "title": null,
       "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
     }
