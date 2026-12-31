@@ -7,10 +7,10 @@ function imgUrl(p){
   if(!p) return p;
   if(/^https?:\/\//.test(p)) return p;
   var b=location.pathname; b=b.slice(0,b.lastIndexOf('/')+1);
-  return b+String(p).replace(/^\/+/, '')+'?v=20261230i';
+  return b+String(p).replace(/^\/+/, '')+'?v=20261231a';
 }
 </script>
-<script src="static_api.js?v=20261230g"></script>
+<script src="static_api.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KREAM 行情 · KR-DEWU</title>
@@ -54,6 +54,13 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
 .note{color:var(--muted);font-size:12.5px}
 .note.alert{color:#8a4b00;background:#fff7e6;border:1px solid #f0c987;border-radius:8px;padding:8px 10px;font-size:13px;display:block}
 .note.alert.bad{color:#a4342b;background:#fdf0ef;border-color:#e9b4ae}
+.kb h4{font-size:14px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.kb h4 .sm{font-size:11.5px;color:var(--muted);font-weight:400}
+.ksum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.ksum .kc{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fafbfc}
+.ksum .kc span{display:block;font-size:11px;color:var(--muted)}
+.ksum .kc b{font-size:15px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.ksum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qb{margin-top:16px}
 .qb h4{font-size:13px;margin:0 0 8px;display:flex;gap:8px;align-items:baseline}
 .qb h4 .sm{font-size:11.5px;color:var(--muted);font-weight:400}
@@ -79,31 +86,31 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
 .mbody{display:grid;grid-template-columns:300px 1fr;gap:20px}
 .mbody img{width:100%;border-radius:12px;background:#f6f7f9;object-fit:contain}
 .mrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
-.mrow b{font-weight:600}
+.mrow b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+@media(max-width:900px){
+  .mbody{grid-template-columns:1fr}
+  .mbody img{max-height:260px}
+  .qtab{font-size:12px}
+  .qtab th,.qtab td{padding:5px 4px}
+  .mbox{padding:16px;border-radius:14px}
+}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mbody{grid-template-columns:1fr}.pb .nm{font-size:12.5px}}
 </style>
-<link rel="stylesheet" href="ui.css?v=20261230g"><script src="common.js?v=20261230g"></script>
-<script src="r29_auth.js?v=20261230g"></script>
+<link rel="stylesheet" href="ui.css"><script src="common.js"></script>
+<script src="r29_auth.js"></script>
 </head><body>
 <div class="wrap">
   <div class="top">
     <div class="brand">KREAM 韩国站行情 <small>真实公开榜单 · 看图 → 按品牌筛 → 同款货源优先级</small></div>
-    <div id="krnavlinks"><a href="desk.html?v=20261230">工作台</a><a href="flow.html?v=20261230">带我跑</a><a href="collector.html?v=20261230">采集台</a><a href="kream.html?v=20261230">KREAM 行情</a><a href="sources.html?v=20261230">国内货源</a><a href="verify.html?v=20261230">待核验</a><a href="decision.html?v=20261230">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261230">采购管理</a><a href="health.html?v=20261230">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="desk.html?v=20261231a">工作台</a><a href="flow.html?v=20261231a">带我跑</a><a href="collector.html?v=20261231a">采集台</a><a href="kream.html?v=20261231a">KREAM 行情</a><a href="sources.html?v=20261231a">国内货源</a><a href="verify.html?v=20261231a">待核验</a><a href="decision.html?v=20261231a">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261231a">采购管理</a><a href="health.html?v=20261231a">设置与数据健康</a></div>
   </div>
 
 
   <div class="card" id="kcCard">
     <h2>采集 KREAM 榜单<span style="font-size:12px;color:var(--muted);font-weight:400;margin-left:8px">选品类 / 品牌 / 款数 → 一键抓 → 结果直接进下面图墙</span></h2>
     <div class="bar" style="flex-wrap:wrap;gap:8px">
-      <select id="kcCat" title="品类">
-        <option value="">品类：全部</option>
-        <option value="包袋" selected>包袋</option>
-        <option value="鞋履">鞋履</option>
-        <option value="服饰">服饰</option>
-        <option value="腕表">腕表</option>
-        <option value="配饰">配饰</option>
-        <option value="数码">数码</option>
-      </select>
+      <select id="kcCat1" title="KREAM 大类"><option value="">KREAM 大类：全部</option></select>
+      <select id="kcCat2" title="KREAM 细分品类"><option value="">KREAM 细分：全部</option></select>
       <select id="kcBrand" title="品牌"><option value="">品牌：全部</option></select>
       <select id="kcRank" title="款数">
         <option value="10">销量前 10 款</option>
@@ -143,6 +150,8 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
     <div class="bar" style="justify-content:space-between">
       <div class="bar">
         <input type="search" id="q" placeholder="搜品牌 / 型号，如 Celine、Triomphe" style="min-width:260px">
+        <select id="cat1" title="KREAM 大类"><option value="">KREAM 大类：全部</option></select>
+        <select id="cat2" title="KREAM 细分品类"><option value="">KREAM 细分：全部</option></select>
         <select id="sort">
           <option value="trades">按交易量</option>
           <option value="price_desc">价格从高到低</option>
@@ -152,8 +161,8 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
         <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="onlyImg">只看有图</label>
       </div>
       <div class="bar">
-        <a class="btn" href="collector.html?v=20261230">去采集台补采</a>
-        <a class="btn" href="decision.html?v=20261230">看采购结论</a>
+        <a class="btn" href="collector.html?v=20261231a">去采集台补采</a>
+        <a class="btn" href="decision.html?v=20261231a">看采购结论</a>
       </div>
     </div>
     <div class="chips" id="chips"></div>
@@ -179,7 +188,41 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
 </div></div>
 
 <script>
-var DATA=null, BRAND='', CUR='', SORT='trades', ONLYIMG=false;
+var DATA=null, BRAND='', CUR='', SORT='trades', ONLYIMG=false, CAT1='', CAT2='';
+/* KREAM 官方品类名（韩文原文）+ 中文对照：筛选与详情一律按 KREAM 口径，不用“包袋”这种合并粗分类 */
+var CATKO={'가방':'包袋','숄더백':'单肩包','백팩':'双肩包','미니백':'迷你包','크로스백':'斜挎包','토트백':'托特包',
+ '클러치':'手拿包','더플백':'旅行袋','프리미엄가방':'高奢包袋','기타 가방':'其他包','지갑':'钱包','카드 지갑':'卡包',
+ '반지갑':'短款钱包','장지갑':'长款钱包','체인 지갑':'链条钱包','기타 지갑':'其他钱包','패션잡화':'时尚配饰',
+ '아이웨어':'眼镜','목걸이':'项链','벨트':'腰带','머플러':'围巾','팔찌':'手链','볼캡':'棒球帽','키링':'挂饰',
+ '넥타이':'领带','귀걸이':'耳环','반지':'戒指','기타 주얼리':'其他珠宝','신발':'鞋履','스니커즈':'运动鞋',
+ '샌들/슬리퍼':'凉鞋/拖鞋','플랫':'平底鞋','로퍼':'乐福鞋','더비/레이스업':'德比/系带鞋','힐/펌프스':'高跟/单鞋',
+ '부츠':'靴子','시계':'腕表','프리미엄시계':'高奢腕表','전자 시계':'电子表','가죽 시계':'皮表带表','메탈 시계':'金属表带表',
+ '기타 시계':'其他腕表','아우터':'外套','상의':'上装','하의':'下装','뷰티':'美妆','립 메이크업':'唇妆','테크':'数码',
+ '스마트폰':'手机','스마트워치':'智能手表','케이스':'保护壳','태블릿':'平板','노트북':'笔记本','컬렉터블':'潮玩收藏',
+ '레고':'乐高','베어브릭':'Bearbrick','가전':'家电','캠핑':'露营','가구/리빙':'家居','푸드':'食品','티켓':'门票','금/은':'金银'};
+function catGloss(ko){var cn=CATKO[ko];return cn?ko+' · '+cn:ko;}
+function catPath(x){var p=x.kream_category||[];return p.length?p:(x.category?String(x.category).split('/').map(function(s){return s.trim();}):[]);}
+function catOf(x,i){var p=catPath(x);return p[i]||'';}
+
+function renderCatSel(){
+  var items=(DATA&&DATA.items)||[];
+  var c1={},c2={};
+  items.forEach(function(x){
+    var p=catPath(x); if(!p.length)return;
+    c1[p[0]]=(c1[p[0]]||0)+1;
+    if(p[1]&&(!CAT1||p[0]===CAT1))c2[p[1]]=(c2[p[1]]||0)+1;
+  });
+  var s1=$('cat1');
+  s1.innerHTML='<option value="">KREAM 大类：全部（'+items.length+'）</option>'+Object.keys(c1).sort(function(a,b){return c1[b]-c1[a];}).map(function(k){
+    return '<option value="'+k+'"'+(k===CAT1?' selected':'')+'>'+catGloss(k)+'（'+c1[k]+'）</option>';
+  }).join('');
+  var s2=$('cat2');
+  s2.innerHTML='<option value="">KREAM 细分：全部</option>'+Object.keys(c2).sort(function(a,b){return c2[b]-c2[a];}).map(function(k){
+    return '<option value="'+k+'"'+(k===CAT2?' selected':'')+'>'+catGloss(k)+'（'+c2[k]+'）</option>';
+  }).join('');
+  s2.disabled=!Object.keys(c2).length;
+}
+function catText(x){return catPath(x).map(function(k){return catGloss(k);}).join(' / ');}
 function $(id){return document.getElementById(id);}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 
@@ -270,8 +313,11 @@ function renderChips(){
 function match(x){
   if(BRAND && x.brand!==BRAND)return false;
   if(ONLYIMG && !(x.image_local||x.image_remote))return false;
+  var p=catPath(x);
+  if(CAT1 && p[0]!==CAT1)return false;
+  if(CAT2 && p[1]!==CAT2)return false;
   if(!CUR)return true;
-  var hay=[x.brand,x.title_kr,x.model_en,x.product_id].join(' ').toLowerCase();
+  var hay=[x.brand,x.title_kr,x.model_en,x.product_id,catText(x)].join(' ').toLowerCase();
   return hay.indexOf(CUR)>=0;
 }
 
@@ -282,7 +328,7 @@ function renderList(){
   else if(SORT==='price_desc')arr.sort(function(a,b){return (b.price_krw||0)-(a.price_krw||0);});
   else if(SORT==='price_asc')arr.sort(function(a,b){return (a.price_krw||0)-(b.price_krw||0);});
   else arr.sort(function(a,b){return (b.discount_pct||0)-(a.discount_pct||0);});
-  $('listMeta').textContent='共 '+arr.length+' 条'+(BRAND?('｜品牌 '+BRAND):'')+(CUR?('｜搜索「'+CUR+'」'):'');
+  $('listMeta').textContent='共 '+arr.length+' 条'+(CAT1?('｜KREAM 大类 '+catGloss(CAT1)):'')+(CAT2?('｜细分 '+catGloss(CAT2)):'')+(BRAND?('｜品牌 '+BRAND):'')+(CUR?('｜搜索「'+CUR+'」'):'');
   $('listEmpty').style.display=arr.length?'none':'block';
   arr.forEach(function(x){
     var card=el('div','p');
@@ -442,6 +488,43 @@ function quoteBlocks(x){
   return box;
 }
 
+/* KREAM 商品页原样详情：近期出售（체결）/ 卖家出价（판매 입찰）/ 买家求购（구매 입찰）/ 规格档位
+   数据来自 ReefAPI 只读快照（KREAM 公开商品页可见样本），不是全量订单簿，也不做估值补齐。 */
+function kreamDetail(x){
+  var box=el('div','kb');
+  var m=x.kream_market||{};
+  var head=el('h4',null,'KREAM 商品页详情');
+  head.appendChild(el('span','sm','品类 '+catText(x)+(x.kream_detail_at?('｜快照 '+x.kream_detail_at.replace('T',' ').slice(0,16)):'')));
+  box.appendChild(head);
+  var sum=el('div','ksum');
+  [['最低卖价（최저 판매가）',m.lowest_ask],['最高求购（최고 구매가）',m.highest_bid],
+   ['最近成交（최근 체결가）',m.last_sale_price],['累计成交（누적 거래）',m.total_sales]].forEach(function(p){
+    var c=el('div','kc');
+    c.appendChild(el('span',null,p[0]));
+    c.appendChild(el('b',null,p[1]==null?'—':(p[0].indexOf('累计')>=0?fmt(p[1])+' 笔':fmt(p[1])+' 원')));
+    sum.appendChild(c);
+  });
+  box.appendChild(sum);
+
+  var sales=(x.kream_sales||[]).map(function(r){
+    return [(r.traded_at||'').replace('T',' ').slice(0,16)||'时间未标注', r.size||'—',
+            fmt(r.price)+' 원', r.fast?'快速交付':'普通交付'];
+  });
+  box.appendChild(qblock('近期出售（체결 거래）','KREAM 商品页可见成交行，样本口径',['成交时间','规格','成交价','交付'],sales,'没有可见成交行。'));
+
+  var asks=(x.kream_asks||[]).map(function(a){return [a.size||'—', fmt(a.price)+' 원', a.fast?'快速交付':'普通交付'];});
+  box.appendChild(qblock('卖家出价（판매 입찰）','卖家挂出的在售价格，最低一条即「最低卖价」',['规格','挂价','交付'],asks,'没有可见卖家挂价。'));
+
+  var bids=(x.kream_bids||[]).map(function(b){return [b.size||'—', fmt(b.price)+' 원'];});
+  box.appendChild(qblock('买家求购（구매 입찰）','买家挂出的求购价，最高一条即「最高求购」',['规格','求购价'],bids,'没有可见求购挂价。'));
+
+  var sz=(x.kream_sizes||[]).map(function(z){return [z.size||'—', z.ask==null?'—':fmt(z.ask)+' 원', z.bid==null?'—':fmt(z.bid)+' 원'];});
+  box.appendChild(qblock('规格档位（사이즈별）','按规格的最低价与最高求购，用于判断该规格能否出货',['规格','最低卖价','最高求购'],sz,'没有规格档位数据。'));
+
+  box.appendChild(el('div','note','口径：以上为 KREAM 公开商品页可见快照（只读、不登录、不下单）；成交行是可见样本不是全量；卖家出价与买家求购都不是成交价，实际成交以 KREAM 结算为准。'));
+  return box;
+}
+
 function openM(x){
   $('mTitle').textContent=(x.brand||'')+' '+(x.model_en||x.product_id);
   var ib=$('mImgBox');ib.textContent='';
@@ -455,6 +538,7 @@ function openM(x){
   }
   row('KREAM 编号',x.product_id);
   row('品牌',x.brand||'未识别');
+  row('KREAM 品类',catText(x)||'未标注');
   row('型号（英文名）',x.model_en);
   row('韩文标题',x.title_kr);
   row('标价',fmt(x.price_krw)+' 원');
@@ -486,9 +570,15 @@ function openM(x){
       +'｜在售 '+(((q.used||[]).length)?((q.used||[]).length+' 条'):'未获取');
     var mrow=el('div','mrow');mrow.appendChild(el('span',null,'数据完整度'));mrow.appendChild(el('b',null,mix));rows.appendChild(mrow);
   }
-  var qb=quoteBlocks(x);
-  qb.style.marginTop='16px';
-  rows.appendChild(qb);
+  if((x.kream_sales||[]).length||(x.kream_asks||[]).length||(x.kream_bids||[]).length){
+    var kb=kreamDetail(x);
+    kb.style.marginTop='16px';
+    rows.appendChild(kb);
+  }else{
+    var qb=quoteBlocks(x);
+    qb.style.marginTop='16px';
+    rows.appendChild(qb);
+  }
   var mp=el('div','mpanel');
   mp.id='mpanel';
   // 同款面板横跨整个弹窗（不塞进右侧表格列），否则筛选/录入挤成一条
@@ -497,7 +587,7 @@ function openM(x){
   var mb=document.querySelector('.mbody');
   if(mb){
     var hasImg=!!(x.image_local||x.image_remote);
-    mb.style.gridTemplateColumns=hasImg?'300px 1fr':'1fr';
+    mb.style.gridTemplateColumns=(hasImg&&window.innerWidth>900)?'300px 1fr':'1fr';
     var ib=$('mImgBox'); if(ib) ib.style.display=hasImg?'':'none';
   }
   $('modal').className='modal on';
@@ -710,6 +800,35 @@ function kcFillBrands(){
   sel.dataset.filled='1';
 }
 
+var KCAT=null;
+function kcFillCats(){
+  fetch('data/kream_categories.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    KCAT=d.items||[];
+    var s1=$('kcCat1'); if(!s1)return;
+    s1.innerHTML='<option value="">KREAM 大类：全部</option>'+KCAT.map(function(c){
+      return '<option value="'+c.id+'"'+(c.name==='가방'?' selected':'')+'>'+catGloss(c.name)+'（'+c.id+'）</option>';
+    }).join('');
+    kcFillSub();
+  }).catch(function(){ var s1=$('kcCat1'); if(s1&&!s1.dataset.filled){s1.innerHTML='<option value="">KREAM 大类：全部</option>';} });
+}
+function kcFillSub(){
+  var s2=$('kcCat2'); if(!s2)return;
+  var top=(KCAT||[]).filter(function(c){return c.id===$('kcCat1').value;})[0];
+  if(!top||!top.children||!top.children.length){
+    s2.innerHTML='<option value="">KREAM 细分：'+(top?(top.note?'该类目上游未提供子类，按大类采集':'无子类'):'选大类后可选')+'</option>';
+    s2.disabled=true; return;
+  }
+  s2.disabled=false;
+  s2.innerHTML='<option value="">KREAM 细分：全部</option>'+top.children.map(function(c){
+    return '<option value="'+c.id+'">'+catGloss(c.name)+'（'+c.id+'）</option>';
+  }).join('');
+}
+function kcCatLabel(){
+  var t=(KCAT||[]).filter(function(c){return c.id===$('kcCat1').value;})[0];
+  if(!t)return '';
+  var sub=(t.children||[]).filter(function(c){return c.id===$('kcCat2').value;})[0];
+  return sub?[t.name,sub.name].join(' / '):t.name;
+}
 function kcNote(html,kind){
   var n=$('kcStatus'); if(!n)return;
   n.className='note'+((kind==='warn'||kind==='bad')?' alert'+(kind==='bad'?' bad':''):'');
@@ -720,12 +839,13 @@ function kcStart(){
   var btn=$('kcGo'); if(btn.disabled)return;
   var body=JSON.stringify({
     brand:$('kcBrand').value,
-    category:$('kcCat').value,
+    category:kcCatLabel(),
+    category_id:($('kcCat2').value||$('kcCat1').value||''),
     rank_top:$('kcRank').value,
     detail_limit:$('kcDepth').value
   });
   btn.disabled=true; btn.textContent='采集中…';
-  kcNote('已提交：品牌 '+(($('kcBrand').value)||'全部')+' · 品类 '+(($('kcCat').value)||'全部')+' · '+$('kcRank').options[$('kcRank').selectedIndex].text+'。正在抓取，页面会自动跟进状态。');
+  kcNote('已提交：品牌 '+(($('kcBrand').value)||'全部')+' · KREAM 品类 '+(kcCatLabel()||'全部')+' · '+$('kcRank').options[$('kcRank').selectedIndex].text+'。正在抓取，页面会自动跟进状态。');
   fetch('api/kream_capture',{method:'POST',headers:{'Content-Type':'application/json'},body:body,cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(d){
@@ -777,7 +897,7 @@ function kcReloadBoard(manual){
   fetch('data/kream_board.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
     if(!r.ok)throw new Error('HTTP '+r.status); return r.json();
   }).then(function(d){
-    DATA=d; renderMeta(); renderChips(); renderList(); kcFillBrands();
+    DATA=d; renderMeta(); renderCatSel(); renderChips(); renderList(); kcFillBrands();
     if(manual) kcNote('图墙已刷新：显示最新批次 '+(d.items||[]).length+' 款。','ok');
   }).catch(function(e){ if(manual) kcNote('图墙刷新失败：'+e.message,'bad'); });
 }
@@ -785,6 +905,9 @@ function kcReloadBoard(manual){
 function closeM(){$('modal').className='modal';}
 
 $('q').addEventListener('input',function(){CUR=this.value.trim();renderList();});
+$('cat1').addEventListener('change',function(){CAT1=this.value;CAT2='';renderCatSel();renderList();});
+$('cat2').addEventListener('change',function(){CAT2=this.value;renderList();});
+if($('kcCat1'))$('kcCat1').addEventListener('change',kcFillSub);
 $('sort').addEventListener('change',function(){SORT=this.value;renderList();});
 $('onlyImg').addEventListener('change',function(){ONLYIMG=this.checked;renderList();});
 $('modal').addEventListener('click',function(e){if(e.target===this)closeM();});
@@ -793,7 +916,7 @@ fetch('data/kream_board.json?t='+Date.now(),{cache:'no-store'}).then(function(r)
   if(!r.ok)throw new Error('HTTP '+r.status);
   return r.json();
 }).then(function(d){
-  DATA=d;renderMeta();renderChips();renderList();loadGate();kcFillBrands();
+  DATA=d;renderMeta();renderCatSel();renderChips();renderList();loadGate();kcFillBrands();kcFillCats();
   // 深链：从待核验积压队列点商品编号进来，直接开那一款的详情
   var dp=(new URLSearchParams(location.search).get('pid')||'').trim();
   if(dp){var it=(d.items||[]).filter(function(x){return String(x.product_id)===dp})[0]; if(it)openM(it);}
