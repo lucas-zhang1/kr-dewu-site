@@ -28,7 +28,24 @@ th{color:var(--muted);font-weight:600;background:#fafbfc}
 <div class="wrap">
   <div class="top">
     <div class="brand">设置与数据健康 <small>运维明细 · 不是业务结论，业务看工作台</small></div>
-    <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/buyrec.html?v=20261231k">购买推荐</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
+  </div>
+
+  <div class="card">
+    <h2>访问口令（本机生产台）</h2>
+    <div class="sub">线上发布快照是只读的，不需要口令；只有改数据（采集、录同款、确认、写成本参数）要本机生产台口令，口令以请求头 X-KR-Token 传递。</div>
+    <div id="tkStat" class="sub" style="margin:8px 0 10px">检测中…</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input id="tkIn" type="password" placeholder="粘贴生产台口令" style="min-width:280px">
+      <button class="btn2" id="tkSave">保存到本次会话</button>
+      <button class="btn2" id="tkClear">清除</button>
+      <span id="tkMsg" class="sub"></span>
+    </div>
+    <div class="sub" style="margin-top:10px;line-height:1.8">
+      忘记口令怎么办：口令由本机生产台托管，不在任何网页里，也不写进代码或日志，默认文件是仓库下 <code>.secrets/api_tokens.json</code>（scope 取 PROD/SIM/REPLAY/READ，写操作要 PROD）。在仓库目录执行
+      <code>python3 tools/tokens.py list</code> 列出有效口令的 subject 与权限（只显示口令指纹，不打印口令）；换新口令 <code>python3 tools/tokens.py rotate --subject ops-prod</code>（打印一次新口令、旧口令同时作废）；新增席位 <code>python3 tools/tokens.py add --subject 姓名 --scopes PROD,READ</code>；作废 <code>revoke --token …</code>。
+      鉴权每次请求重读该文件，改完不需要重启服务。口令只存本浏览器会话（sessionStorage），关掉页面即失效，也不会同步到别的设备。
+    </div>
   </div>
 
   <div class="card">
@@ -115,9 +132,12 @@ function emptyRow(tbody,cols,text){
 async function getJSON(url){
   const res=await fetch(url,{headers:{Accept:'application/json'}});
   let body=null, texErr=null;
-  try{ body=await res.json(); }catch(e){ texErr=e.message; }
-  if(!res.ok) { const err=new Error('HTTP '+res.status+(texErr?(' · '+texErr):'')); err.status=res.status; throw err; }
-  if(body===null) { const err=new Error('响应不是 JSON'+(texErr?(' · '+texErr):'')); err.status=res.status; throw err; }
+  try{ body=await res.json(); }catch(e){ texErr=e.message||''; }
+  var html=texErr&&/Unexpected token|<|JSON/.test(texErr);
+  if(!res.ok||body===null){
+    var why=html?('线上为只读发布快照，该接口没有导出快照（发布快照只含行情、商品与同款数据）'):(texErr?(' · '+texErr):'');
+    const err=new Error('HTTP '+res.status+(why?(' · '+why):'')); err.status=res.status; err.snapshot=html; throw err;
+  }
   return body;
 }
 async function load(){
@@ -393,5 +413,24 @@ async function load(){
   }
 }
 load();
+</script>
+<script>
+(function(){
+  function stat(){
+    var t=sessionStorage.getItem('kr_token')||'';
+    var e=document.getElementById('tkStat');
+    e.innerHTML=t?('当前会话已带口令：'+t.slice(0,4)+'…'+t.slice(-4)+'（长度 '+t.length+'）'):'当前会话没有口令：能看只读快照，改数据的按钮会返回 401';
+    e.className='sub';
+  }
+  document.getElementById('tkSave').onclick=function(){
+    var v=document.getElementById('tkIn').value.trim(), m=document.getElementById('tkMsg');
+    if(!v){m.textContent='请先粘贴口令';return;}
+    sessionStorage.setItem('kr_token',v); document.getElementById('tkIn').value=''; m.textContent='已保存到本次会话，刷新本页即生效'; stat();
+  };
+  document.getElementById('tkClear').onclick=function(){
+    sessionStorage.removeItem('kr_token'); document.getElementById('tkMsg').textContent='已清除，改数据的操作将返回 401'; stat();
+  };
+  stat();
+})();
 </script>
 </body></html>
