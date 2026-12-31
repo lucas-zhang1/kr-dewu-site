@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<script src="static_api.js?v=20261230g"></script>
+<script src="static_api.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>设置与数据健康 · KR-DEWU</title>
-<script src="common.js?v=20261230g"></script>
-<script src="r29_auth.js?v=20261230g"></script>
+<script src="/common.js"></script>
+<script src="/r29_auth.js"></script>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--line:#e6e8ec;--ink:#1b1f24;--muted:#7a828c;--accent:#2f6bff;--bad:#d8332a;--ok:#1f9d55;--warn:#c47f00}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Helvetica Neue",sans-serif}
@@ -24,11 +24,11 @@ th{color:var(--muted);font-weight:600;background:#fafbfc}
 .tag.ok{color:var(--ok);border-color:#c6e7d4;background:#f0faf4}
 .tag.warn{color:var(--warn);border-color:#f0dfae;background:#fdf7e7}
 .tag.miss{color:#6b4bb5;border-color:#d8cdef;background:#f5f1fd}
-</style><link rel="stylesheet" href="ui.css?v=20261230g"></head><body>
+</style><link rel="stylesheet" href="/ui.css"></head><body>
 <div class="wrap">
   <div class="top">
     <div class="brand">设置与数据健康 <small>运维明细 · 不是业务结论，业务看工作台</small></div>
-    <div id="krnavlinks"><a href="desk.html?v=20261230g">工作台</a><a href="flow.html?v=20261230g">带我跑</a><a href="collector.html?v=20261230g">采集台</a><a href="kream.html?v=20261230g">KREAM 行情</a><a href="sources.html?v=20261230g">国内货源</a><a href="verify.html?v=20261230g">待核验</a><a href="decision.html?v=20261230g">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261230g">采购管理</a><a href="health.html?v=20261230g">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
   </div>
 
   <div class="card">
@@ -126,10 +126,10 @@ async function load(){
         layersBody=document.querySelector('#layers tbody');
   let h=null;
   try{
-    h=await getJSON('api/health');
+    h=await getJSON('/api/health');
   }catch(err){
-    fail(iso,'api/health',err.status,err.message);
-    fail(alerts,'api/health',err.status,err.message);
+    fail(iso,'/api/health',err.status,err.message);
+    fail(alerts,'/api/health',err.status,err.message);
     emptyRow(layersBody,4,'接口失败，本层不判定（不显示“正常”）');
     document.getElementById('genAt').textContent='读取失败';
     if(err.status===401){
@@ -263,7 +263,7 @@ async function load(){
   /* 2) adapters */
   const adBody=document.querySelector('#adapters tbody');
   try{
-    const a=await getJSON('api/adapters');
+    const a=await getJSON('/api/adapters');
     clear(adBody);
     const list=Array.isArray(a.platforms)?a.platforms:null;
     if(list===null){
@@ -292,7 +292,7 @@ async function load(){
   /* 3) evidence_stats */
   const ev=document.getElementById('evstats');
   try{
-    const e=await getJSON('api/evidence_stats');
+    const e=await getJSON('/api/evidence_stats');
     clear(ev);
     const need=[];
     ['db_rows','disk_files','normal'].forEach(function(kk){ if(!isCount(e[kk])) need.push('evidence_stats.'+kk+'(需非负整数)'); });
@@ -311,13 +311,13 @@ async function load(){
       if(!(e.db_rows>0)) ev.appendChild(div('tag warn','库内无证据记录：对账一致≠有证据，需先采集原图'));
     }
   }catch(err){
-    fail(ev,'api/evidence_stats',err.status,err.message);
+    fail(ev,'/api/evidence_stats',err.status,err.message);
   }
 
   /* 4) params */
   const pb=document.querySelector('#params tbody');
   try{
-    const pr=await getJSON('api/params');
+    const pr=await getJSON('/api/params');
     clear(pb);
     const allArr=Array.isArray(pr.entries)?pr.entries:null;
     var skipped=0;
@@ -372,7 +372,7 @@ async function load(){
         if(!v){ msg.textContent='先填数字'; return; }
         btn.disabled=true; msg.textContent='保存中…';
         try{
-          const r=await fetch('api/params_set',{method:'POST',headers:{'Content-Type':'application/json'},
+          const r=await fetch('/api/params_set',{method:'POST',headers:{'Content-Type':'application/json'},
             body:JSON.stringify({key:inp.dataset.key,state:sel.value,value:v,source:'董事长手填（设置页）',reviewer:'董事长'})});
           const j=await r.json();
           if(j.ok){ msg.textContent='已保存 '+String(j.value!=null?j.value:v); load(); }

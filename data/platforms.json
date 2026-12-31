@@ -1,0 +1,66 @@
+{
+  "updated_at": "2026-12-31",
+  "note": "国内二手平台接入登记：search_tpl 为已实测可打开的搜索深链模板（{kw} 会被替换为品牌+货号关键词）；为 null 表示该平台 Web 搜索深链尚未核验，只能给首页链接 + 复制关键词。state 为数据通道状态，不含任何模拟数据。",
+  "platforms": [
+    {
+      "key": "XIANYU",
+      "name": "闲鱼",
+      "short": "闲鱼",
+      "home": "https://www.goofish.com/",
+      "search_tpl": "https://www.goofish.com/search?q={kw}",
+      "search_verified": "2026-12-31 HTTP 200（SPA 空壳，需登录态才出商品；搜索后跳登录页且页面禁截屏）",
+      "channel": "MOBILE_APP_EXPORT",
+      "state": "NEED_LOGIN"
+    },
+    {
+      "key": "DEWU",
+      "name": "得物",
+      "short": "得物",
+      "home": "https://www.dewu.com/",
+      "search_tpl": "https://www.dewu.com/search?keyword={kw}",
+      "search_verified": "2026-12-31 HTTP 200（SPA 空壳，Web 无商品列表）",
+      "channel": "MOBILE_APP_EXPORT",
+      "state": "WEB_NO_LIST"
+    },
+    {
+      "key": "ZHUANZHUAN",
+      "name": "转转",
+      "short": "转转",
+      "home": "https://www.zhuanzhuan.com/",
+      "search_tpl": null,
+      "search_verified": "2026-12-31 首页 200；/search?keyword= 与 /search/keyword/ 均 404，深链待核验",
+      "channel": "MOBILE_APP_EXPORT",
+      "state": "DEEPLINK_UNVERIFIED"
+    },
+    {
+      "key": "FEN95",
+      "name": "95分",
+      "short": "95分",
+      "home": "https://www.95fenapp.com/",
+      "search_tpl": null,
+      "search_verified": "2026-12-31 首页 200（JS 渲染壳 491KB）；/search 只回 13 字节，深链待核验",
+      "channel": "MOBILE_APP_EXPORT",
+      "state": "DEEPLINK_UNVERIFIED"
+    },
+    {
+      "key": "SHEDANGJIA",
+      "name": "奢当家",
+      "short": "奢当家",
+      "home": "https://www.shedangjia.com/",
+      "search_tpl": null,
+      "search_verified": "2026-12-31 首页 200；/search?keyword= 404；必须登录",
+      "channel": "MOBILE_APP_EXPORT",
+      "state": "NEED_LOGIN"
+    },
+    {
+      "key": "HONGBULIN",
+      "name": "红布林",
+      "short": "红布林",
+      "home": "https://www.hongbulin.com/",
+      "search_tpl": "https://www.hongbulin.com/search?keyword={kw}",
+      "search_verified": "2026-12-31 搜索页 HTTP 200（1.8KB 渲染壳），是否出列表未验证",
+      "channel": "MOBILE_APP_EXPORT",
+      "state": "DEEPLINK_UNVERIFIED"
+    }
+  ]
+}

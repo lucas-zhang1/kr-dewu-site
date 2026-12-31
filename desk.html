@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<script src="static_api.js?v=20261230g"></script>
+<script src="static_api.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>工作台 · KR-DEWU</title>
 <style>
@@ -77,13 +77,13 @@ h2{font-size:15px;margin:0 0 10px}
 .mini{font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid #d7d9de;background:#fff;cursor:pointer}
 .mini:hover{background:#fafafa}
 @media (max-width:640px){.opitem{flex-wrap:wrap}.opitem .t{white-space:normal}}
-</style><link rel="stylesheet" href="ui.css?v=20261230g"><script src="common.js?v=20261230g"></script>
-<script src="r29_auth.js?v=20261230g"></script>
+</style><link rel="stylesheet" href="/ui.css"><script src="/common.js"></script>
+<script src="/r29_auth.js"></script>
 </head><body>
 <div class="wrap">
   <div class="top">
     <div class="brand">KR-DEWU 工作台 <small>中韩二奢 · 采集 → 核验 → 采购结论</small></div>
-    <div id="krnavlinks"><a href="desk.html?v=20261230g">工作台</a><a href="flow.html?v=20261230g">带我跑</a><a href="collector.html?v=20261230g">采集台</a><a href="kream.html?v=20261230g">KREAM 行情</a><a href="sources.html?v=20261230g">国内货源</a><a href="verify.html?v=20261230g">待核验</a><a href="decision.html?v=20261230g">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261230g">采购管理</a><a href="health.html?v=20261230g">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
   </div>
 
   <div class="card" id="heroCard">
@@ -96,11 +96,11 @@ h2{font-size:15px;margin:0 0 10px}
       <div class="points" id="points">
         <div class="point" id="pt1"><div class="pk">采购准入状态</div><div class="pv" id="pt1v">—</div><div class="pn" id="pt1n"></div></div>
         <div class="point" id="pt2"><div class="pk">待核实项</div><div class="pv" id="pt2v">—</div><div class="pn" id="pt2n"></div></div>
-        <div class="point" id="pt3"><div class="pk">建议动作</div><div class="pv" id="pt3v"><a id="pt3a" href="decision.html?v=20261230g" style="color:inherit;text-decoration:none">—</a></div><div class="pn" id="pt3n"></div></div>
+        <div class="point" id="pt3"><div class="pk">建议动作</div><div class="pv" id="pt3v"><a id="pt3a" href="/decision.html" style="color:inherit;text-decoration:none">—</a></div><div class="pn" id="pt3n"></div></div>
       </div>
     </div>
     <div id="healthAlerts" class="note" style="margin-top:12px">读取中…</div>
-    <div class="note" style="margin-top:6px"><a href="health.html?v=20261230g">→ 渠道明细、导入批次与错误行在「设置与数据健康」里看</a></div>
+    <div class="note" style="margin-top:6px"><a href="/health.html">→ 渠道明细、导入批次与错误行在「设置与数据健康」里看</a></div>
   </div>
 
   <div class="big" id="ops">
@@ -112,7 +112,7 @@ h2{font-size:15px;margin:0 0 10px}
         <label class="btn2" for="csvFile">执行 导入 CSV</label>
         <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
         <button class="btn2" id="btnCollect" type="button">执行 截图采集</button>
-        <a class="btn2 ghost" href="collector.html?v=20261230g">去处理 采集台</a>
+        <a class="btn2 ghost" href="/collector.html">去处理 采集台</a>
       </div>
       <div class="oplist" id="plist"><div class="note">读取中…</div></div>
       <div class="note" id="lastImport" style="margin-top:10px">—</div>
@@ -123,7 +123,7 @@ h2{font-size:15px;margin:0 0 10px}
       <div class="num" id="nMatched">—</div>
       <div class="note">已绑定 KREAM 同款 · 优先处理队列（优先级最高 3 项）</div>
       <div class="oplist" id="vlist"><div class="note">读取中…</div></div>
-      <div class="opsrow"><a class="btn2 ghost" href="verify.html?v=20261230g">去处理 全部待核验</a></div>
+      <div class="opsrow"><a class="btn2 ghost" href="/verify.html">去处理 全部待核验</a></div>
       <div class="opmsg" id="msgVerify"></div>
     </div>
     <div class="entry op" id="opDecision">
@@ -133,8 +133,8 @@ h2{font-size:15px;margin:0 0 10px}
       <div class="oplist" id="dlist"><div class="note">读取中…</div></div>
       <div class="opsrow">
         <button class="btn2" id="btnDecision" type="button">执行 重跑决策</button>
-        <a class="btn2 ghost" href="kream.html?v=20261230g">去查看 KREAM 行情</a>
-        <a class="btn2 ghost" href="procurement.html?v=20261230g">去查看 采购台账</a>
+        <a class="btn2 ghost" href="/kream.html">去查看 KREAM 行情</a>
+        <a class="btn2 ghost" href="/procurement.html">去查看 采购台账</a>
       </div>
       <div class="opmsg" id="msgDecision"></div>
     </div>
@@ -144,7 +144,7 @@ h2{font-size:15px;margin:0 0 10px}
       <div class="note">个单件码已生成</div>
       <div class="opsrow">
         <button class="btn2" id="btnErp" type="button">执行 导出 ERP xlsx</button>
-        <a class="btn2 ghost" href="erp.html?v=20261230g">去查看 ERP 导出台账</a>
+        <a class="btn2 ghost" href="/erp.html">去查看 ERP 导出台账</a>
       </div>
       <div class="opmsg" id="msgErp"></div>
     </div>
@@ -170,7 +170,7 @@ h2{font-size:15px;margin:0 0 10px}
 <script>
 async function j(u,o){const r=await fetch(u,o);return r.json()}
 (async()=>{
-  const p=await j('api/phone');
+  const p=await j('/api/phone');
   const phoneEl=document.getElementById('phone');
   phoneEl.textContent='';
   const put=(k,v)=>{const sp=document.createElement('span'); sp.textContent=k+'：'; const b=document.createElement('b'); b.textContent=v; sp.appendChild(b); phoneEl.appendChild(sp);};
@@ -201,12 +201,12 @@ async function j(u,o){const r=await fetch(u,o);return r.json()}
       row.appendChild(mark); row.appendChild(body); listEl.appendChild(row);
     });
   }
-  const pend=await j('api/pending');
+  const pend=await j('/api/pending');
   document.getElementById('nPending').textContent=pend.pending ?? '—';
   document.getElementById('nPendingNote').textContent=(pend.pending??0)+' 条待补证 · 0 条完成业务核验';
-  const ss=await j('api/state_summary');
+  const ss=await j('/api/state_summary');
   document.getElementById('nMatched').textContent=ss.matched ?? 0;
-  const erpInfo=await j('api/erp_info');
+  const erpInfo=await j('/api/erp_info');
   document.getElementById('nErp').textContent=(erpInfo.stats&&erpInfo.stats.item_codes) ?? 0;
   return loadBiz();
 })();
@@ -214,7 +214,7 @@ async function loadBiz(){
   // R30 第二档：首屏一份快照驱动 Hero + 三个状态点 + 异常摘要（同一份 /api/biz_status，不各自取数）
   let bz=null, bizErr='';
   try{
-    const resp = await fetch('api/biz_status');
+    const resp = await fetch('/api/biz_status');
     if(resp.status===401) bizErr='UNAUTHENTICATED';
     else if(resp.status===403) bizErr='FORBIDDEN_SCOPE';
     else{
@@ -300,7 +300,7 @@ async function withBusy(key,btn,fn){
 async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}); return r.json();}
 async function refreshOps(){
   try{
-    const q=await (await fetch('api/review_queue')).json();
+    const q=await (await fetch('/api/review_queue')).json();
     const vl=document.getElementById('vlist'); vl.textContent='';
     const items=(q.items||[]).filter(x=>x.status!=='REJECTED').slice(0,3);
     if(!items.length){const n=document.createElement('div'); n.className='note'; n.textContent='没有待核验货源'; vl.appendChild(n);}
@@ -308,27 +308,27 @@ async function refreshOps(){
       vl.appendChild(row(it.title||it.record_key, it.price_text||('CNY '+it.price),
         [{label:'已售',fn:async(b)=>{await withBusy('sold:'+it.record_key,b,async()=>{
           msg('msgVerify','提交中…');
-          let r; try{ r=await post('api/review',{record_key:it.record_key,action:'sold'}); }
+          let r; try{ r=await post('/api/review',{record_key:it.record_key,action:'sold'}); }
           catch(e){ msg('msgVerify','失败：网络中断或服务未响应',true); return; }
           msg('msgVerify',(r.ok?'已标记已售：':'失败：')+(r.msg||''),!r.ok); refreshOps(); loadBiz();});}},
          {label:'失效',fn:async(b)=>{await withBusy('rej:'+it.record_key,b,async()=>{
           msg('msgVerify','提交中…');
-          let r; try{ r=await post('api/review',{record_key:it.record_key,action:'reject',reason:'页面判定：货源已失效'}); }
+          let r; try{ r=await post('/api/review',{record_key:it.record_key,action:'reject',reason:'页面判定：货源已失效'}); }
           catch(e){ msg('msgVerify','失败：网络中断或服务未响应',true); return; }
           msg('msgVerify',(r.ok?'已标记失效：':'失败：')+(r.msg||''),!r.ok); refreshOps(); loadBiz();});}}]));
     });
     const dl=document.getElementById('dlist'); dl.textContent='';
     const pl=document.getElementById('plist'); pl.textContent='';
-    const pq=await (await fetch('api/review_queue')).json();
+    const pq=await (await fetch('/api/review_queue')).json();
     const pitems=(pq.items||[]).filter(x=>x.status!=='REJECTED').slice(3,6);
     if(!pitems.length){const n=document.createElement('div'); n.className='note'; n.textContent='暂无待补证货源'; pl.appendChild(n);}
     pitems.forEach(it=>{pl.appendChild(row(it.title||it.record_key, it.price_text||('CNY '+it.price),[
-      {label:'去处理 补图',fn:()=>{location.href='sources.html';}}]));});
-    const erp=await (await fetch('api/erp_candidates')).json();
+      {label:'去处理 补图',fn:()=>{location.href='/sources.html';}}]));});
+    const erp=await (await fetch('/api/erp_candidates')).json();
     const rows=(erp.items||[]).slice(0,3);
     if(!rows.length){const n=document.createElement('div'); n.className='note'; n.textContent='还没有决策批次，先重跑决策'; dl.appendChild(n);}
     rows.forEach(it=>{dl.appendChild(row((it.brand?it.brand+' · ':'')+(it.grade_label||it.decision_status||''), 'CNY '+(it.price_cny||0),
-      [{label:'去查看 采购台账',fn:()=>{location.href='procurement.html';}}]));});
+      [{label:'去查看 采购台账',fn:()=>{location.href='/procurement.html';}}]));});
   }catch(e){msg('msgVerify','读取失败：'+(e&&e.message||e),true);}
 }
 document.getElementById('csvFile').addEventListener('change',async(ev)=>{
@@ -338,7 +338,7 @@ document.getElementById('csvFile').addEventListener('change',async(ev)=>{
     msg('msgCollect','导入中…');
     const text=await f.text();
     let r;
-    try{ r=await post('api/source_import_csv',{name:f.name,csv_text:text,reviewer:'工作台页面'}); }
+    try{ r=await post('/api/source_import_csv',{name:f.name,csv_text:text,reviewer:'工作台页面'}); }
     catch(e){ msg('msgCollect','导入失败：网络中断或服务未响应',true); return; }
     if(r.ok){
       msg('msgCollect','导入完成：收 '+(r.accepted??r.inserted??r.count??0)+' 条，拒 '+(r.rejected??0)+' 条'+(r.dry_run?'（试运行，未入库）':''), false);
@@ -354,7 +354,7 @@ document.getElementById('btnCollect').addEventListener('click',async(ev)=>{
   await withBusy('collect',b,async()=>{
     msg('msgCollect','正在提交采集任务…');
     try{
-      const r=await post('api/collect',{platform:'闲鱼',screens:6,reviewer:'工作台页面'});
+      const r=await post('/api/collect',{platform:'闲鱼',screens:6,reviewer:'工作台页面'});
       if(r.ok){
         msg('msgCollect','采集任务已启动（job '+(r.job_id||'')+'），正在执行…',false);
         pollJob(r.job_id,'msgCollect');
@@ -369,7 +369,7 @@ document.getElementById('btnDecision').addEventListener('click',async(ev)=>{
   await withBusy('decision',b,async()=>{
     msg('msgDecision','正在重跑决策…');
     let r;
-    try{ r=await post('api/decision',{}); }
+    try{ r=await post('/api/decision',{}); }
     catch(e){ msg('msgDecision','决策失败：网络中断或服务未响应（旧结论保持原样）',true); return; }
     if(r.ok){ msg('msgDecision','决策完成：批次 '+(r.run_id||''), false); }
     else { msg('msgDecision','决策失败：'+(r.msg||r.error||r.code||'未知原因')+'（旧结论保持原样）', true); }
@@ -382,12 +382,12 @@ document.getElementById('btnErp').addEventListener('click',async(ev)=>{
   await withBusy('erp',b,async()=>{
     msg('msgErp','正在生成 xlsx…');
     let r;
-    try{ r=await post('api/erp_export_confirm',{keys:[],force:false,reviewer:'工作台页面'}); }
+    try{ r=await post('/api/erp_export_confirm',{keys:[],force:false,reviewer:'工作台页面'}); }
     catch(e){ msg('msgErp','生成失败：网络中断或服务未响应',true); return; }
     if(r.ok){
       const f=r.file||r.path||'';
       msg('msgErp','已生成：'+(f||'xlsx 已写入 ERP 导出目录'), false);
-      if(f){ const a=document.createElement('a'); a.href='api/erp_file?name='+encodeURIComponent(f.split('/').pop()); a.textContent=' 下载刚生成的文件'; document.getElementById('msgErp').appendChild(a); }
+      if(f){ const a=document.createElement('a'); a.href='/api/erp_file?name='+encodeURIComponent(f.split('/').pop()); a.textContent=' 下载刚生成的文件'; document.getElementById('msgErp').appendChild(a); }
     }else{ msg('msgErp','生成失败：'+(r.msg||r.error||r.code||'未知原因'), true); }
     refreshOps();
   });
@@ -397,7 +397,7 @@ async function pollJob(jobId,msgId){
   for(let i=0;i<40;i++){
     await new Promise(r=>setTimeout(r,3000));
     try{
-      const jr=await (await fetch('api/job?id='+encodeURIComponent(jobId))).json();
+      const jr=await (await fetch('/api/job?id='+encodeURIComponent(jobId))).json();
       const st=(jr.state||jr.status||'').toLowerCase();
       if(!jr||jr.error){ msg(msgId,'任务查询失败：'+(jr.error||'未知'),true); return; }
       if(st==='done'||st==='succeeded'||st==='success'){
@@ -412,7 +412,7 @@ async function pollJob(jobId,msgId){
   msg(msgId,'采集仍在后台执行，稍后刷新本页查看结果',false);
 }
 refreshOps();
-(async()=>{try{const r=await (await fetch('api/source_batches')).json();
+(async()=>{try{const r=await (await fetch('/api/source_batches')).json();
   const it=(r.items||[])[0]; const el=document.getElementById('lastImport');
   if(it) el.textContent='最近导入：'+it.imported_at.replace('T',' ').slice(0,16)+' · '+(it.file_name||it.entry)+' · 收 '+it.accepted+' / 拒 '+it.rejected;
 }catch(e){}})();

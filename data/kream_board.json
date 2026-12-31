@@ -1,8 +1,8 @@
 {
  "meta": {
-  "source_file": "collector/probes_v2/output/kream_rank_raw_cumulative_17batches_20261231T032405Z.json",
-  "source_count": 183,
-  "batch_count": 17,
+  "source_file": "collector/probes_v2/output/kream_rank_raw_cumulative_18batches_20261231T033221Z.json",
+  "source_count": 186,
+  "batch_count": 18,
   "batches": {
    "20261229_165843+20261230T080136Z": 76,
    "20261230T084503Z": 20,
@@ -20,14 +20,15 @@
    "20261231T030030Z": 10,
    "20261231T031057Z": 3,
    "20261231T032331Z": 4,
-   "20261231T032405Z": 10
+   "20261231T032405Z": 10,
+   "20261231T033221Z": 30
   },
   "snapshot_run": "dec-20261229T023216Z",
   "snapshot_file": "procurement/out/snapshots/dec-20261229T023216Z.json",
-  "generated_at": "2026-12-31T11:25:02+08:00",
+  "generated_at": "2026-12-31T11:32:22+08:00",
   "fx_krw_to_cny": 0.0050108,
   "fx_source": "中国外汇交易中心 2026-12-25 9:15 中间价：1元=199.57韩元",
-  "quote_ready_count": 153,
+  "quote_ready_count": 157,
   "trend_ready_count": 0,
   "history_files": [
    "20261224",
@@ -73,7 +74,7 @@
   "covered_days": null,
   "attempts_today": 294,
   "consecutive_fail": null,
-  "last_batch_at": "2026-12-31 11:25:02",
+  "last_batch_at": "2026-12-31 11:32:21",
   "last_code": "OK",
   "channel": "reefapi"
  },
@@ -6118,16 +6119,16 @@
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 포켓 오거나이저 모노그램 이클립스",
    "model_en": "Louis Vuitton Pocket Organizer Monogram Eclipse",
-   "price_krw": 625000,
-   "price_cny": 3131.75,
+   "price_krw": 620000,
+   "price_cny": 3106.7,
    "discount_pct": null,
-   "trades": 4034,
+   "trades": 4038,
    "reviews": 390,
    "watch": 13000,
    "bid_krw": 588000,
-   "ask_krw": 625000,
-   "last_krw": 620000,
-   "trade_count_krw": 4034,
+   "ask_krw": 620000,
+   "last_krw": 627000,
+   "trade_count_krw": 4038,
    "detail_source": "reefapi_detail",
    "quote_status": "QUOTED",
    "missing_fields": [],
@@ -6145,46 +6146,52 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 625000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 620000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T09:55:22+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261230T095522Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
-      "date": "2026-12-30T07:09:12Z",
-      "price_krw": 620000,
+      "date": "2026-12-31T02:50:09Z",
+      "price_krw": 627000,
       "option": "본품+박스+더스트백",
-      "raw": "{\"price\": 620000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
+      "raw": "{\"price\": 627000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
      },
      {
-      "date": "2026-12-29T14:22:52Z",
-      "price_krw": 620000,
+      "date": "2026-12-31T02:14:27Z",
+      "price_krw": 624000,
       "option": "본품+박스+더스트백",
-      "raw": "{\"price\": 620000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
+      "raw": "{\"price\": 624000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
      },
      {
-      "date": "2026-12-29T09:36:14Z",
-      "price_krw": 617000,
+      "date": "2026-12-31T00:11:32Z",
+      "price_krw": 623000,
       "option": "본품+박스+더스트백",
-      "raw": "{\"price\": 617000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
+      "raw": "{\"price\": 623000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
      },
      {
-      "date": "2026-12-29T06:26:58Z",
-      "price_krw": 616000,
+      "date": "2026-12-30T14:13:44Z",
+      "price_krw": 628000,
       "option": "본품+박스+더스트백",
-      "raw": "{\"price\": 616000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
+      "raw": "{\"price\": 628000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
      },
      {
-      "date": "2026-12-28T12:57:10Z",
-      "price_krw": 594000,
+      "date": "2026-12-30T09:43:10Z",
+      "price_krw": 627000,
       "option": "본품+박스+더스트백",
-      "raw": "{\"price\": 594000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": false, \"traded_at\": \"20"
+      "raw": "{\"price\": 627000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
      }
     ],
     "bid_min_krw": 588000,
@@ -6193,18 +6200,18 @@
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 625000,
+    "ask_krw": 620000,
     "ask_status": null,
-    "last_sale_krw": 620000,
-    "trade_count": 4034,
+    "last_sale_krw": 627000,
+    "trade_count": 4038,
     "used": [],
     "used_lowest_krw": null,
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "카드 지갑"
@@ -6921,7 +6928,7 @@
    "trades": 3505,
    "reviews": 219,
    "watch": 14000,
-   "bid_krw": 491000,
+   "bid_krw": 493000,
    "ask_krw": 529000,
    "last_krw": 538000,
    "trade_count_krw": 3505,
@@ -6942,16 +6949,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 529000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 529000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T09:55:22+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261230T095522Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-29T13:45:35Z",
@@ -6984,8 +6997,8 @@
       "raw": "{\"price\": 535000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": 491000,
-    "bid_max_krw": 491000,
+    "bid_min_krw": 493000,
+    "bid_max_krw": 493000,
     "bid_count": 1,
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
@@ -7000,8 +7013,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "카드 지갑"
@@ -7124,14 +7137,14 @@
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 엔벨로프 비즈니스 카드 홀더 모노그램",
    "model_en": "Louis Vuitton Envelope Business Card Holder Monogram",
-   "price_krw": 492000,
-   "price_cny": 2465.31,
+   "price_krw": 490000,
+   "price_cny": 2455.29,
    "discount_pct": null,
    "trades": 3472,
    "reviews": 254,
    "watch": 15000,
-   "bid_krw": 416000,
-   "ask_krw": 492000,
+   "bid_krw": 421000,
+   "ask_krw": 490000,
    "last_krw": 491000,
    "trade_count_krw": 3472,
    "detail_source": "reefapi_detail",
@@ -7151,16 +7164,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 492000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 490000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T09:55:22+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261230T095522Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-30T01:26:59Z",
@@ -7193,13 +7212,13 @@
       "raw": "{\"price\": 491000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
-    "bid_min_krw": 416000,
-    "bid_max_krw": 416000,
+    "bid_min_krw": 421000,
+    "bid_max_krw": 421000,
     "bid_count": 1,
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 492000,
+    "ask_krw": 490000,
     "ask_status": null,
     "last_sale_krw": 491000,
     "trade_count": 3472,
@@ -7209,8 +7228,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "카드 지갑"
@@ -9945,13 +9964,13 @@
    "price_krw": 370000,
    "price_cny": 1854.0,
    "discount_pct": null,
-   "trades": 2426,
+   "trades": 2427,
    "reviews": 78,
-   "watch": 6801,
+   "watch": 6804,
    "bid_krw": 336000,
    "ask_krw": 370000,
-   "last_krw": 420000,
-   "trade_count_krw": 2426,
+   "last_krw": 370000,
+   "trade_count_krw": 2427,
    "detail_source": "reefapi_detail",
    "quote_status": "QUOTED",
    "missing_fields": [],
@@ -9969,17 +9988,29 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 370000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 370000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T09:55:22+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261230T095522Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
+     {
+      "date": "2026-12-30T10:00:15Z",
+      "price_krw": 370000,
+      "option": "ONE SIZE (쇼핑백 포함)",
+      "raw": "{\"price\": 370000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": false, \"traded_a"
+     },
      {
       "date": "2026-12-30T05:59:42Z",
       "price_krw": 420000,
@@ -10003,12 +10034,6 @@
       "price_krw": 408000,
       "option": "ONE SIZE (쇼핑백 포함)",
       "raw": "{\"price\": 408000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
-     },
-     {
-      "date": "2026-12-23T17:54:54Z",
-      "price_krw": 415000,
-      "option": "ONE SIZE (쇼핑백 포함)",
-      "raw": "{\"price\": 415000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
     "bid_min_krw": 336000,
@@ -10019,16 +10044,16 @@
     "bid_note": null,
     "ask_krw": 370000,
     "ask_status": null,
-    "last_sale_krw": 420000,
-    "trade_count": 2426,
+    "last_sale_krw": 370000,
+    "trade_count": 2427,
     "used": [],
     "used_lowest_krw": null,
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "패션잡화",
     "스카프"
@@ -11669,13 +11694,13 @@
    "price_krw": 775000,
    "price_cny": 3883.37,
    "discount_pct": null,
-   "trades": 1751,
+   "trades": 1754,
    "reviews": 166,
-   "watch": 7890,
-   "bid_krw": 715000,
+   "watch": 7898,
+   "bid_krw": 718000,
    "ask_krw": 775000,
-   "last_krw": 773000,
-   "trade_count_krw": 1751,
+   "last_krw": 788000,
+   "trade_count_krw": 1754,
    "detail_source": "reefapi_detail",
    "quote_status": "QUOTED",
    "missing_fields": [],
@@ -11693,17 +11718,41 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 775000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 775000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T09:55:22+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261230T095522Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
+     {
+      "date": "2026-12-30T16:02:09Z",
+      "price_krw": 788000,
+      "option": "본품+박스+더스트백",
+      "raw": "{\"price\": 788000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
+     },
+     {
+      "date": "2026-12-30T13:38:45Z",
+      "price_krw": 787000,
+      "option": "본품+박스+더스트백",
+      "raw": "{\"price\": 787000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
+     },
+     {
+      "date": "2026-12-30T11:35:13Z",
+      "price_krw": 786000,
+      "option": "본품+박스+더스트백",
+      "raw": "{\"price\": 786000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
+     },
      {
       "date": "2026-12-30T04:02:48Z",
       "price_krw": 773000,
@@ -11715,44 +11764,26 @@
       "price_krw": 772000,
       "option": "본품+박스+더스트백",
       "raw": "{\"price\": 772000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
-     },
-     {
-      "date": "2026-12-29T16:46:03Z",
-      "price_krw": 772000,
-      "option": "본품+박스+더스트백",
-      "raw": "{\"price\": 772000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
-     },
-     {
-      "date": "2026-12-29T06:23:20Z",
-      "price_krw": 768000,
-      "option": "본품+박스+더스트백",
-      "raw": "{\"price\": 768000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
-     },
-     {
-      "date": "2026-12-28T13:48:53Z",
-      "price_krw": 762000,
-      "option": "본품+박스+더스트백",
-      "raw": "{\"price\": 762000, \"size\": \"본품+박스+더스트백\", \"fast_delivery\": true, \"traded_at\": \"202"
      }
     ],
-    "bid_min_krw": 715000,
-    "bid_max_krw": 715000,
+    "bid_min_krw": 718000,
+    "bid_max_krw": 718000,
     "bid_count": 1,
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 775000,
     "ask_status": null,
-    "last_sale_krw": 773000,
-    "trade_count": 1751,
+    "last_sale_krw": 788000,
+    "trade_count": 1754,
     "used": [],
     "used_lowest_krw": null,
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "반지갑"
@@ -13139,7 +13170,7 @@
    "price_cny": 3507.56,
    "discount_pct": null,
    "trades": 1269,
-   "reviews": 28,
+   "reviews": 30,
    "watch": 10000,
    "bid_krw": 655000,
    "ask_krw": 700000,
@@ -13162,16 +13193,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 700000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 700000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T09:55:22+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261230T095522Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-29T14:47:26Z",
@@ -13220,8 +13257,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "패션잡화",
     "팔찌"
@@ -13334,16 +13371,16 @@
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 모노그램 체인 브레이슬릿 실버",
    "model_en": "Louis Vuitton Monogram Chain Bracelet Silver",
-   "price_krw": 798000,
-   "price_cny": 3998.62,
+   "price_krw": 799000,
+   "price_cny": 4003.63,
    "discount_pct": 8,
-   "trades": 1251,
+   "trades": 1252,
    "reviews": 329,
-   "watch": 6532,
+   "watch": 6534,
    "bid_krw": 760000,
-   "ask_krw": 798000,
-   "last_krw": 837000,
-   "trade_count_krw": 1251,
+   "ask_krw": 799000,
+   "last_krw": 798000,
+   "trade_count_krw": 1252,
    "detail_source": "reefapi_detail",
    "quote_status": "QUOTED",
    "missing_fields": [],
@@ -13361,17 +13398,29 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 798000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 799000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T09:55:22+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261230T095522Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
+     {
+      "date": "2026-12-31T02:39:47Z",
+      "price_krw": 798000,
+      "option": "L",
+      "raw": "{\"price\": 798000, \"size\": \"L\", \"fast_delivery\": true, \"traded_at\": \"2026-12-31T0"
+     },
      {
       "date": "2026-12-29T15:05:45Z",
       "price_krw": 837000,
@@ -13395,12 +13444,6 @@
       "price_krw": 789000,
       "option": "M",
       "raw": "{\"price\": 789000, \"size\": \"M\", \"fast_delivery\": true, \"traded_at\": \"2026-12-23T0"
-     },
-     {
-      "date": "2026-12-21T06:35:41Z",
-      "price_krw": 789000,
-      "option": "M",
-      "raw": "{\"price\": 789000, \"size\": \"M\", \"fast_delivery\": true, \"traded_at\": \"2026-12-21T0"
      }
     ],
     "bid_min_krw": 760000,
@@ -13409,18 +13452,18 @@
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 798000,
+    "ask_krw": 799000,
     "ask_status": null,
-    "last_sale_krw": 837000,
-    "trade_count": 1251,
+    "last_sale_krw": 798000,
+    "trade_count": 1252,
     "used": [],
     "used_lowest_krw": null,
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "패션잡화",
     "팔찌"
@@ -14782,13 +14825,13 @@
    "price_krw": 790000,
    "price_cny": 3958.53,
    "discount_pct": null,
-   "trades": 1028,
+   "trades": 1029,
    "reviews": 27,
-   "watch": 7683,
-   "bid_krw": 723000,
+   "watch": 7691,
+   "bid_krw": 726000,
    "ask_krw": 790000,
-   "last_krw": 829000,
-   "trade_count_krw": 1028,
+   "last_krw": 830000,
+   "trade_count_krw": 1029,
    "detail_source": "reefapi_detail",
    "quote_status": "QUOTED",
    "missing_fields": [],
@@ -14806,17 +14849,29 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 790000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 790000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T09:55:22+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261230T095522Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
+     {
+      "date": "2026-12-30T14:21:22Z",
+      "price_krw": 830000,
+      "option": "ONE SIZE (쇼핑백 포함)",
+      "raw": "{\"price\": 830000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
+     },
      {
       "date": "2026-12-30T09:00:24Z",
       "price_krw": 829000,
@@ -14840,32 +14895,26 @@
       "price_krw": 776000,
       "option": "ONE SIZE (쇼핑백 포함)",
       "raw": "{\"price\": 776000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
-     },
-     {
-      "date": "2026-12-26T07:44:55Z",
-      "price_krw": 774000,
-      "option": "ONE SIZE (쇼핑백 포함)",
-      "raw": "{\"price\": 774000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
-    "bid_min_krw": 723000,
-    "bid_max_krw": 723000,
+    "bid_min_krw": 726000,
+    "bid_max_krw": 726000,
     "bid_count": 1,
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
     "ask_krw": 790000,
     "ask_status": null,
-    "last_sale_krw": 829000,
-    "trade_count": 1028,
+    "last_sale_krw": 830000,
+    "trade_count": 1029,
     "used": [],
     "used_lowest_krw": null,
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "패션잡화",
     "머플러"
@@ -16305,16 +16354,16 @@
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 엔벨로프 비즈니스 카드 홀더 모노그램",
    "model_en": "Louis Vuitton Envelope Business Card Holder Monogram",
-   "price_krw": 488000,
-   "price_cny": 2445.27,
+   "price_krw": 480000,
+   "price_cny": 2405.18,
    "discount_pct": null,
-   "trades": 820,
+   "trades": 821,
    "reviews": 124,
-   "watch": 7068,
+   "watch": 7066,
    "bid_krw": 452000,
-   "ask_krw": 488000,
-   "last_krw": 487000,
-   "trade_count_krw": 820,
+   "ask_krw": 480000,
+   "last_krw": 488000,
+   "trade_count_krw": 821,
    "detail_source": "reefapi_detail",
    "quote_status": "QUOTED",
    "missing_fields": [],
@@ -16332,17 +16381,29 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 488000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 480000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
+     {
+      "date": "2026-12-30T11:09:02Z",
+      "price_krw": 488000,
+      "option": "ONE SIZE (쇼핑백 포함)",
+      "raw": "{\"price\": 488000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
+     },
      {
       "date": "2026-12-30T04:16:48Z",
       "price_krw": 487000,
@@ -16366,12 +16427,6 @@
       "price_krw": 494000,
       "option": "ONE SIZE (쇼핑백 포함)",
       "raw": "{\"price\": 494000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
-     },
-     {
-      "date": "2026-12-27T12:14:00Z",
-      "price_krw": 494000,
-      "option": "ONE SIZE (쇼핑백 포함)",
-      "raw": "{\"price\": 494000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
     "bid_min_krw": 452000,
@@ -16380,18 +16435,18 @@
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 488000,
+    "ask_krw": 480000,
     "ask_status": null,
-    "last_sale_krw": 487000,
-    "trade_count": 820,
+    "last_sale_krw": 488000,
+    "trade_count": 821,
     "used": [],
     "used_lowest_krw": null,
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "카드 지갑"
@@ -16509,7 +16564,7 @@
    "discount_pct": null,
    "trades": 798,
    "reviews": 175,
-   "watch": 2933,
+   "watch": 2932,
    "bid_krw": 1750000,
    "ask_krw": 1900000,
    "last_krw": 2059000,
@@ -16531,16 +16586,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 1900000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 1900000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-28T11:38:00Z",
@@ -16589,8 +16650,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "신발",
     "스니커즈"
@@ -17029,6 +17090,11 @@
      "batch": "20261231T032331Z",
      "date": "20261231",
      "price_krw": 1607000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 1607000
     }
    ],
    "history_dates": [
@@ -17038,8 +17104,8 @@
    "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-31T03:23:31+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261231T032331Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-30T15:41:05Z",
@@ -17088,8 +17154,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T032331Z",
-   "collected_at": "2026-12-31T11:23:36+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "가방",
     "기타 가방"
@@ -17587,7 +17653,7 @@
    "discount_pct": null,
    "trades": 751,
    "reviews": 76,
-   "watch": 5731,
+   "watch": 5732,
    "bid_krw": 360000,
    "ask_krw": 370000,
    "last_krw": 416000,
@@ -17609,16 +17675,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 370000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 370000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-23T03:51:46Z",
@@ -17667,8 +17739,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "카드 지갑"
@@ -18571,16 +18643,16 @@
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 로잘리 코인 퍼스 모노그램 로즈 발레린",
    "model_en": "Louis Vuitton Rosalie Coin Purse Monogram Rose Ballerine",
-   "price_krw": 605000,
-   "price_cny": 3031.53,
+   "price_krw": 600000,
+   "price_cny": 3006.48,
    "discount_pct": null,
-   "trades": 691,
+   "trades": 692,
    "reviews": 68,
-   "watch": 9575,
-   "bid_krw": 556000,
-   "ask_krw": 605000,
-   "last_krw": 580000,
-   "trade_count_krw": 691,
+   "watch": 9583,
+   "bid_krw": 558000,
+   "ask_krw": 600000,
+   "last_krw": 605000,
+   "trade_count_krw": 692,
    "detail_source": "reefapi_detail",
    "quote_status": "QUOTED",
    "missing_fields": [],
@@ -18598,17 +18670,29 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 605000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 600000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
+     {
+      "date": "2026-12-31T01:28:04Z",
+      "price_krw": 605000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 605000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
+     },
      {
       "date": "2026-12-27T18:09:56Z",
       "price_krw": 580000,
@@ -18632,32 +18716,26 @@
       "price_krw": 613000,
       "option": "ONE SIZE",
       "raw": "{\"price\": 613000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
-     },
-     {
-      "date": "2026-12-22T04:08:50Z",
-      "price_krw": 613000,
-      "option": "ONE SIZE",
-      "raw": "{\"price\": 613000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": 556000,
-    "bid_max_krw": 556000,
+    "bid_min_krw": 558000,
+    "bid_max_krw": 558000,
     "bid_count": 1,
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 605000,
+    "ask_krw": 600000,
     "ask_status": null,
-    "last_sale_krw": 580000,
-    "trade_count": 691,
+    "last_sale_krw": 605000,
+    "trade_count": 692,
     "used": [],
     "used_lowest_krw": null,
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "기타 지갑"
@@ -19139,6 +19217,11 @@
      "batch": "20261231T032331Z",
      "date": "20261231",
      "price_krw": 1439000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 1439000
     }
    ],
    "history_dates": [
@@ -19147,8 +19230,8 @@
    "history_days": 1,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-31T03:00:30+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261231T030030Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-15T06:39:53Z",
@@ -19197,8 +19280,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T032331Z",
-   "collected_at": "2026-12-31T11:23:36+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "가방",
     "클러치"
@@ -19480,6 +19563,11 @@
      "batch": "20261231T032331Z",
      "date": "20261231",
      "price_krw": 1065000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 1065000
     }
    ],
    "history_dates": [
@@ -19489,8 +19577,8 @@
    "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-31T03:00:30+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261231T030030Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-28T11:58:28Z",
@@ -19539,8 +19627,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T032331Z",
-   "collected_at": "2026-12-31T11:23:36+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "가방",
     "미니백"
@@ -20287,7 +20375,7 @@
    "discount_pct": null,
    "trades": 613,
    "reviews": 161,
-   "watch": 7491,
+   "watch": 7492,
    "bid_krw": 1673000,
    "ask_krw": 1775000,
    "last_krw": 1820000,
@@ -20314,6 +20402,11 @@
      "batch": "20261231T030030Z",
      "date": "20261231",
      "price_krw": 1775000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 1775000
     }
    ],
    "history_dates": [
@@ -20323,8 +20416,8 @@
    "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-31T03:00:30+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261231T030030Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-25T09:28:44Z",
@@ -20373,8 +20466,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T030030Z",
-   "collected_at": "2026-12-31T11:02:19+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "가방",
     "기타 가방"
@@ -21243,16 +21336,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 729000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 729000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-28T06:51:30Z",
@@ -21291,7 +21390,7 @@
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 734000,
+    "ask_krw": 729000,
     "ask_status": null,
     "last_sale_krw": 720000,
     "trade_count": 462,
@@ -21301,8 +21400,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "반지갑"
@@ -21806,14 +21905,14 @@
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 빅토린 월렛 모노그램",
    "model_en": "Louis Vuitton Victorine Wallet Monogram",
-   "price_krw": 798000,
-   "price_cny": 3998.62,
+   "price_krw": 800000,
+   "price_cny": 4008.64,
    "discount_pct": null,
    "trades": 445,
    "reviews": 63,
-   "watch": 5007,
+   "watch": 5012,
    "bid_krw": 754000,
-   "ask_krw": 798000,
+   "ask_krw": 800000,
    "last_krw": 837000,
    "trade_count_krw": 445,
    "detail_source": "reefapi_detail",
@@ -21833,16 +21932,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 798000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 800000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-25T03:19:51Z",
@@ -21881,7 +21986,7 @@
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 798000,
+    "ask_krw": 800000,
     "ask_status": null,
     "last_sale_krw": 837000,
     "trade_count": 445,
@@ -21891,8 +21996,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "반지갑"
@@ -22189,8 +22294,8 @@
    "discount_pct": null,
    "trades": 409,
    "reviews": 23,
-   "watch": 3974,
-   "bid_krw": 710000,
+   "watch": 3978,
+   "bid_krw": 716000,
    "ask_krw": 829000,
    "last_krw": 849000,
    "trade_count_krw": 409,
@@ -22211,16 +22316,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 829000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 829000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-30T06:27:41Z",
@@ -22253,8 +22364,8 @@
       "raw": "{\"price\": 819000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
      }
     ],
-    "bid_min_krw": 710000,
-    "bid_max_krw": 710000,
+    "bid_min_krw": 716000,
+    "bid_max_krw": 716000,
     "bid_count": 1,
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
@@ -22269,8 +22380,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "패션잡화",
     "머플러"
@@ -22654,16 +22765,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 1899000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 1899000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-22T21:26:27Z",
@@ -22712,8 +22829,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "신발",
     "스니커즈"
@@ -23056,14 +23173,14 @@
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 LV 참 카드 홀더 모노그램 로즈 발레린 핑크",
    "model_en": "Louis Vuitton LV Charm Card Holder Monogram Rose Ballerine Pink",
-   "price_krw": 562000,
-   "price_cny": 2816.07,
+   "price_krw": 540000,
+   "price_cny": 2705.83,
    "discount_pct": null,
    "trades": 359,
    "reviews": 54,
-   "watch": 8083,
-   "bid_krw": 505000,
-   "ask_krw": 562000,
+   "watch": 8080,
+   "bid_krw": 506000,
+   "ask_krw": 540000,
    "last_krw": 552000,
    "trade_count_krw": 359,
    "detail_source": "reefapi_detail",
@@ -23083,16 +23200,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 562000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 540000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-30T06:57:48Z",
@@ -23125,13 +23248,13 @@
       "raw": "{\"price\": 594000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": 505000,
-    "bid_max_krw": 505000,
+    "bid_min_krw": 506000,
+    "bid_max_krw": 506000,
     "bid_count": 1,
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 562000,
+    "ask_krw": 540000,
     "ask_status": null,
     "last_sale_krw": 552000,
     "trade_count": 359,
@@ -23141,8 +23264,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "지갑",
     "카드 지갑"
@@ -23506,7 +23629,7 @@
    "reviews": 80,
    "watch": 1899,
    "bid_krw": 1526000,
-   "ask_krw": 1629000,
+   "ask_krw": 1620000,
    "last_krw": 1589000,
    "trade_count_krw": 321,
    "detail_source": "reefapi_detail",
@@ -23531,6 +23654,11 @@
      "batch": "20261231T030030Z",
      "date": "20261231",
      "price_krw": 1620000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 1620000
     }
    ],
    "history_dates": [
@@ -23540,8 +23668,8 @@
    "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-28T12:35:09Z",
@@ -23580,7 +23708,7 @@
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 1629000,
+    "ask_krw": 1620000,
     "ask_status": null,
     "last_sale_krw": 1589000,
     "trade_count": 321,
@@ -23590,8 +23718,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T030030Z",
-   "collected_at": "2026-12-31T11:02:19+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "가방",
     "기타 가방"
@@ -24508,6 +24636,98 @@
    ]
   },
   {
+   "product_id": "100478",
+   "brand": "Louis Vuitton",
+   "title_kr": "(W) 루이비통 에센셜 V 네클리스 골드",
+   "model_en": "(W) Louis Vuitton Essential V Necklace Gold",
+   "price_krw": 690000,
+   "price_cny": 3457.45,
+   "discount_pct": null,
+   "trades": 284,
+   "reviews": 13,
+   "watch": 3872,
+   "bid_krw": 663000,
+   "ask_krw": 690000,
+   "last_krw": 734000,
+   "trade_count_krw": 284,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/100478",
+   "category": "패션잡화 / 목걸이",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjQ0/MDAxNzUzODg4ODA0Njk2.oN8ltp0jAuuyOuDW3KSFUYG5DmAY-bkewvo7V5RLUj8g.H4-Oikq9bHIxDjnsbvr-kTnTeciTmcgXQ_QWyhvCqMUg.PNG/a_0967f3996f524240b9e0ccfa91528e08.png",
+   "history": [
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 690000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
+    "trades": [
+     {
+      "date": "2026-12-28T06:39:52Z",
+      "price_krw": 734000,
+      "option": "ONE SIZE (쇼핑백 포함)",
+      "raw": "{\"price\": 734000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
+     },
+     {
+      "date": "2026-12-22T12:44:37Z",
+      "price_krw": 745000,
+      "option": "ONE SIZE (쇼핑백 포함)",
+      "raw": "{\"price\": 745000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
+     },
+     {
+      "date": "2026-12-21T22:13:39Z",
+      "price_krw": 742000,
+      "option": "ONE SIZE (쇼핑백 포함)",
+      "raw": "{\"price\": 742000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
+     },
+     {
+      "date": "2026-12-21T07:17:38Z",
+      "price_krw": 742000,
+      "option": "ONE SIZE (쇼핑백 포함)",
+      "raw": "{\"price\": 742000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
+     },
+     {
+      "date": "2026-12-17T11:03:15Z",
+      "price_krw": 743000,
+      "option": "ONE SIZE (쇼핑백 포함)",
+      "raw": "{\"price\": 743000, \"size\": \"ONE SIZE (쇼핑백 포함)\", \"fast_delivery\": true, \"traded_at"
+     }
+    ],
+    "bid_min_krw": 663000,
+    "bid_max_krw": 663000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 690000,
+    "ask_status": null,
+    "last_sale_krw": 734000,
+    "trade_count": 284,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
+   "kream_category": [
+    "패션잡화",
+    "목걸이"
+   ]
+  },
+  {
    "product_id": "51070",
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 토일레트리 파우치 26 모노그램",
@@ -25138,17 +25358,13 @@
    "trades": 247,
    "reviews": 35,
    "watch": 1513,
-   "bid_krw": null,
-   "ask_krw": null,
-   "last_krw": null,
-   "trade_count_krw": null,
-   "detail_source": null,
-   "quote_status": "NO_SNAPSHOT",
-   "missing_fields": [
-    "bid_krw",
-    "ask_krw",
-    "last_krw"
-   ],
+   "bid_krw": 1211000,
+   "ask_krw": 1250000,
+   "last_krw": 1380000,
+   "trade_count_krw": 247,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
    "source_url": "https://kream.co.kr/products/55314",
    "category": "가방 / 클러치",
    "image_local": "images/55314.png",
@@ -25158,6 +25374,11 @@
      "batch": "20261231T030030Z",
      "date": "20261231",
      "price_krw": 1250000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 1250000
     }
    ],
    "history_dates": [
@@ -25165,9 +25386,59 @@
    ],
    "history_days": 1,
    "trend_ready": false,
-   "quote": null,
-   "batch": "20261231T030030Z",
-   "collected_at": "2026-12-31T11:02:19+08:00",
+   "quote": {
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
+    "trades": [
+     {
+      "date": "2026-12-30T12:19:24Z",
+      "price_krw": 1380000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 1380000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-12-18T08:31:11Z",
+      "price_krw": 1393000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 1393000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-11-13T04:13:29Z",
+      "price_krw": 1393000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 1393000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-11-12T10:10:43Z",
+      "price_krw": 1390000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 1390000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-10-27T00:27:36Z",
+      "price_krw": 1530000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 1530000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
+     }
+    ],
+    "bid_min_krw": 1211000,
+    "bid_max_krw": 1211000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 1250000,
+    "ask_status": null,
+    "last_sale_krw": 1380000,
+    "trade_count": 247,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "가방",
     "클러치"
@@ -25185,7 +25456,7 @@
    "reviews": 36,
    "watch": 6319,
    "bid_krw": 2501000,
-   "ask_krw": 2750000,
+   "ask_krw": 2795000,
    "last_krw": 2512000,
    "trade_count_krw": 241,
    "detail_source": "reefapi_detail",
@@ -25320,6 +25591,11 @@
      "batch": "20261231T032405Z",
      "date": "20261231",
      "price_krw": 2795000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 2795000
     }
    ],
    "history_dates": [
@@ -25333,8 +25609,8 @@
    "history_days": 6,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-26T09:57:12Z",
@@ -25373,7 +25649,7 @@
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
     "bid_note": null,
-    "ask_krw": 2750000,
+    "ask_krw": 2795000,
     "ask_status": null,
     "last_sale_krw": 2512000,
     "trade_count": 241,
@@ -25383,8 +25659,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T032405Z",
-   "collected_at": "2026-12-31T11:25:02+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "가방",
     "숄더백"
@@ -26106,16 +26382,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 2986000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 2986000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-26T02:19:07Z",
@@ -26164,8 +26446,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "가방",
     "미니백"
@@ -28333,6 +28615,98 @@
    "kream_detail_at": "2026-12-30T09:33:53+00:00"
   },
   {
+   "product_id": "51403",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 팜 스프링스 미니 백팩 모노그램",
+   "model_en": "Louis Vuitton Palm Springs Mini Backpack Monogram",
+   "price_krw": 3550000,
+   "price_cny": 17788.34,
+   "discount_pct": null,
+   "trades": 123,
+   "reviews": 62,
+   "watch": 5295,
+   "bid_krw": 2026000,
+   "ask_krw": 3550000,
+   "last_krw": 3000000,
+   "trade_count_krw": 123,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/51403",
+   "category": "가방 / 백팩",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTI1/MDAxNzUzOTAyMDc5Njcw.o_4AW07ciRXyCd2Zk9-vbU4JUtKbW066RzQHXWHPs80g.GqKHfL-LtqLpaOAt9fK1CAE2LyjmbAheWlM-j5eIt7Yg.PNG/a_3b2991bd12ee4f9f8a4cfb873181d3da.png",
+   "history": [
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 3550000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
+    "trades": [
+     {
+      "date": "2026-12-13T09:09:12Z",
+      "price_krw": 3000000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 3000000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
+     },
+     {
+      "date": "2026-06-19T09:14:50Z",
+      "price_krw": 3350000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 3350000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-06-12T13:48:03Z",
+      "price_krw": 3390000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 3390000, \"size\": \"ONE SIZE\", \"fast_delivery\": false, \"traded_at\": \"202"
+     },
+     {
+      "date": "2026-05-21T00:40:23Z",
+      "price_krw": 3381000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 3381000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
+     },
+     {
+      "date": "2026-05-10T09:03:05Z",
+      "price_krw": 3200000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 3200000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
+     }
+    ],
+    "bid_min_krw": 2026000,
+    "bid_max_krw": 2026000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 3550000,
+    "ask_status": null,
+    "last_sale_krw": 3000000,
+    "trade_count": 123,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
+   "kream_category": [
+    "가방",
+    "백팩"
+   ]
+  },
+  {
    "product_id": "286598",
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 스피디 반둘리에 25 모노그램",
@@ -28343,10 +28717,10 @@
    "trades": 119,
    "reviews": 23,
    "watch": 2707,
-   "bid_krw": 2603000,
+   "bid_krw": 2531000,
    "ask_krw": 2879000,
    "last_krw": 2965000,
-   "trade_count_krw": 118,
+   "trade_count_krw": 119,
    "detail_source": "reefapi_detail",
    "quote_status": "QUOTED",
    "missing_fields": [],
@@ -28369,6 +28743,11 @@
      "batch": "20261231T032405Z",
      "date": "20261231",
      "price_krw": 2879000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 2879000
     }
    ],
    "history_dates": [
@@ -28378,9 +28757,15 @@
    "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
+     {
+      "date": "2026-12-31T02:11:20Z",
+      "price_krw": 2965000,
+      "option": "ONE SIZE",
+      "raw": "{\"price\": 2965000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
+     },
      {
       "date": "2026-12-28T05:30:38Z",
       "price_krw": 2965000,
@@ -28404,16 +28789,10 @@
       "price_krw": 2940000,
       "option": "ONE SIZE",
       "raw": "{\"price\": 2940000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
-     },
-     {
-      "date": "2026-12-19T12:20:12Z",
-      "price_krw": 2883000,
-      "option": "ONE SIZE",
-      "raw": "{\"price\": 2883000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026"
      }
     ],
-    "bid_min_krw": 2603000,
-    "bid_max_krw": 2603000,
+    "bid_min_krw": 2531000,
+    "bid_max_krw": 2531000,
     "bid_count": 1,
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
@@ -28421,15 +28800,15 @@
     "ask_krw": 2879000,
     "ask_status": null,
     "last_sale_krw": 2965000,
-    "trade_count": 118,
+    "trade_count": 119,
     "used": [],
     "used_lowest_krw": null,
     "used_count": null,
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T032405Z",
-   "collected_at": "2026-12-31T11:25:02+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "가방",
     "숄더백"
@@ -28739,8 +29118,8 @@
    "discount_pct": null,
    "trades": 114,
    "reviews": 17,
-   "watch": 1540,
-   "bid_krw": 789000,
+   "watch": 1538,
+   "bid_krw": 803000,
    "ask_krw": 920000,
    "last_krw": 927000,
    "trade_count_krw": 114,
@@ -28761,16 +29140,22 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 920000
+    },
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 920000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-30T17:36:02+08:00",
-    "source_file": "collector/probes_v2/output/kream_probe_direct_20261230T172919Z.json",
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
     "trades": [
      {
       "date": "2026-12-24T09:00:11Z",
@@ -28803,8 +29188,8 @@
       "raw": "{\"price\": 814000, \"size\": \"ONE SIZE\", \"fast_delivery\": true, \"traded_at\": \"2026-"
      }
     ],
-    "bid_min_krw": 789000,
-    "bid_max_krw": 789000,
+    "bid_min_krw": 803000,
+    "bid_max_krw": 803000,
     "bid_count": 1,
     "bid_status": "HIGHEST_BID_ONLY",
     "bid_by_option": null,
@@ -28819,8 +29204,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
    "kream_category": [
     "패션잡화",
     "머플러"
@@ -29154,6 +29539,98 @@
     }
    ],
    "kream_detail_at": "2026-12-30T09:34:06+00:00"
+  },
+  {
+   "product_id": "331036",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 이마지나시옹 100ml",
+   "model_en": "Louis Vuitton Imagination 100ml",
+   "price_krw": 524000,
+   "price_cny": 2625.66,
+   "discount_pct": null,
+   "trades": 111,
+   "reviews": 3,
+   "watch": 1092,
+   "bid_krw": 450000,
+   "ask_krw": 524000,
+   "last_krw": 559000,
+   "trade_count_krw": 111,
+   "detail_source": "reefapi_detail",
+   "quote_status": "QUOTED",
+   "missing_fields": [],
+   "source_url": "https://kream.co.kr/products/331036",
+   "category": "뷰티 / 니치 향수",
+   "image_local": null,
+   "image_remote": "https://kream-phinf.pstatic.net/MjAyNTA3MzBfMTc0/MDAxNzUzODY0NTgxOTkx.qIj_v2m5eoegP3BbN8YB1dFsovDP18mj3f-OISJE-uMg.8_6aNvoJ2S7wVR2NMysfV9YBk6_NaOrS_-hwXQ0GFYMg.PNG/a_26496906d54d46ba986b9df7fe622b43.png",
+   "history": [
+    {
+     "batch": "20261231T033221Z",
+     "date": "20261231",
+     "price_krw": 524000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": {
+    "as_of": "2026-12-31T03:32:21+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T033221Z.json",
+    "trades": [
+     {
+      "date": "2026-12-31T03:12:57Z",
+      "price_krw": 559000,
+      "option": "국내정식발매",
+      "raw": "{\"price\": 559000, \"size\": \"국내정식발매\", \"fast_delivery\": true, \"traded_at\": \"2026-12"
+     },
+     {
+      "date": "2026-12-27T21:21:19Z",
+      "price_krw": 569000,
+      "option": "국내정식발매",
+      "raw": "{\"price\": 569000, \"size\": \"국내정식발매\", \"fast_delivery\": true, \"traded_at\": \"2026-12"
+     },
+     {
+      "date": "2026-12-25T08:37:46Z",
+      "price_krw": 545000,
+      "option": "국내정식발매",
+      "raw": "{\"price\": 545000, \"size\": \"국내정식발매\", \"fast_delivery\": true, \"traded_at\": \"2026-12"
+     },
+     {
+      "date": "2026-12-24T11:09:43Z",
+      "price_krw": 537000,
+      "option": "국내정식발매",
+      "raw": "{\"price\": 537000, \"size\": \"국내정식발매\", \"fast_delivery\": true, \"traded_at\": \"2026-12"
+     },
+     {
+      "date": "2026-12-24T04:25:55Z",
+      "price_krw": 508000,
+      "option": "국내정식발매",
+      "raw": "{\"price\": 508000, \"size\": \"국내정식발매\", \"fast_delivery\": true, \"traded_at\": \"2026-12"
+     }
+    ],
+    "bid_min_krw": 450000,
+    "bid_max_krw": 450000,
+    "bid_count": 1,
+    "bid_status": "HIGHEST_BID_ONLY",
+    "bid_by_option": null,
+    "bid_note": null,
+    "ask_krw": 524000,
+    "ask_status": null,
+    "last_sale_krw": 559000,
+    "trade_count": 111,
+    "used": [],
+    "used_lowest_krw": null,
+    "used_count": null,
+    "retail_price_krw": null,
+    "data_tag": null
+   },
+   "batch": "20261231T033221Z",
+   "collected_at": "2026-12-31T11:32:22+08:00",
+   "kream_category": [
+    "뷰티",
+    "니치 향수"
+   ]
   },
   {
    "product_id": "47216",

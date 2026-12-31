@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<script src="static_api.js?v=20261230g"></script>
+<script src="static_api.js"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -53,9 +53,9 @@ ul.plain{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12px}
 .foot{color:#9ca3af;font-size:11px;text-align:center;margin-top:10px}
 a.link{color:var(--accent);text-decoration:none}
 @media(max-width:720px){.actions{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="ui.css?v=20261230g">
-<script src="common.js?v=20261230g"></script>
-<script src="r29_auth.js?v=20261230g"></script>
+</style><link rel="stylesheet" href="/ui.css">
+<script src="/common.js"></script>
+<script src="/r29_auth.js"></script>
 </head>
 <body>
 <header>
@@ -63,7 +63,7 @@ a.link{color:var(--accent);text-decoration:none}
     <h1>采购中心 <span class="sub">KR-DEWU · 采购决策引擎</span></h1>
     <div class="sub" id="hsub">正在加载决策结果…</div>
   </div>
-  <div class="sub" id="krnavlinks"><a href="desk.html?v=20261230g">工作台</a><a href="flow.html?v=20261230g">带我跑</a><a href="collector.html?v=20261230g">采集台</a><a href="kream.html?v=20261230g">KREAM 行情</a><a href="sources.html?v=20261230g">国内货源</a><a href="verify.html?v=20261230g">待核验</a><a href="decision.html?v=20261230g">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261230g">采购管理</a><a href="health.html?v=20261230g">设置与数据健康</a></div>
+  <div class="sub" id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
   <span class="sub" id="ver" style="display:none">v2026.12.26.p0</span>
 </header>
 
@@ -336,7 +336,7 @@ init();
 async function loadActuals(){
   const box = document.getElementById('actuals');
   try{
-    const r = await fetch('api/actuals_summary').then(x=>x.json());
+    const r = await fetch('/api/actuals_summary').then(x=>x.json());
     if (!r.ok){ box.innerHTML = '<span class="muted">读取失败：'+(r.msg||r.code||'未知')+'</span>'; return; }
     const head = `<div class="small" style="margin-bottom:8px">已结算 <b>${r.actual_count}</b> 笔 · 未成交 <b>${r.without_actual_count}</b> · 记录不完整 <b>${r.incomplete_count}</b> · 实际毛利合计 <b>${r.total_actual_gross_cny==null?'—':'¥'+r.total_actual_gross_cny}</b>（不计未成交与不完整）</div>`;
     if (!r.items.length){ box.innerHTML = head + '<div class="muted">还没有采购任务，自然没有实际收益记录。</div>'; return; }

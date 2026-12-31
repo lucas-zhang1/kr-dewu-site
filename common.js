@@ -1,5 +1,5 @@
 /* KR-DEWU 公共导航（R30-K5：业务 6 项 + 系统 2 项 + 更多，单一维护源）
- * 用法：<head> 引入 <script src="common.js"></script>；顶栏放 <span id="krnavlinks"></span>。
+ * 用法：<head> 引入 <script src="/common.js"></script>；顶栏放 <span id="krnavlinks"></span>。
  * 做三件事：渲染导航（业务项靠左、系统项靠右）、高亮当前页、在页首插入流程位置条。
  * 安全：节点一律用 DOM API 创建，不把任何服务端数据拼进 innerHTML；href 只来自本文件常量。
  * 容错：页面内预留静态兜底链接（同为 8 项、同名同序）；本文件加载失败时兜底仍可用。
@@ -9,6 +9,7 @@
     ["/desk.html", "工作台", "今日采购结论与待办"],
     ["/collector.html", "采集台", "KREAM 行情与国内货源采集（数据入口）"],
     ["/kream.html", "KREAM 行情", "看图选品牌与价格时点"],
+    ["/buyrec.html", "购买推荐", "六平台同款货源与毛价差推荐"],
     ["/sources.html", "国内货源", "货源台账与采集"],
     ["/verify.html", "待核验", "看图→填字段→认同款"],
     ["/decision.html", "采购结论", "四态判定与决策依据"]
@@ -28,6 +29,7 @@
     "/desk.html": ["工作台"],
     "/collector.html": ["工作台", "采集台"],
     "/kream.html": ["工作台", "采集台", "KREAM 行情"],
+    "/buyrec.html": ["工作台", "KREAM 行情", "购买推荐"],
     "/sources.html": ["工作台", "国内货源"],
     "/verify.html": ["工作台", "国内货源", "待核验"],
     "/decision.html": ["工作台", "采购结论"],
@@ -39,7 +41,7 @@
   var HREF_OF = {};
   NAV.concat(LEGACY).forEach(function (i) { HREF_OF[i[1]] = i[0]; });
 
-  var V = "?v=20261230b";
+  var V = "?v=20261231k";
 
   /* 站点可能部署在子目录（GitHub Pages /kr-dewu-site/），链接必须按当前目录前缀拼接，
      否则子目录部署下会打到域名根目录形成 404。 */

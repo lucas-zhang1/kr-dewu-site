@@ -7,7 +7,7 @@ function imgUrl(p){
   if(!p) return p;
   if(/^https?:\/\//.test(p)) return p;
   var b=location.pathname; b=b.slice(0,b.lastIndexOf('/')+1);
-  return b+String(p).replace(/^\/+/, '')+'?v=20261231j';
+  return b+String(p).replace(/^\/+/, '')+'?v=20261230i';
 }
 </script>
 <script src="static_api.js"></script>
@@ -96,7 +96,9 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
 .mform{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .mform input,.mform select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
 .mform input[type=text]{min-width:150px}
-.mrowx{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.mrowx{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 10px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.mrowx.withimg{grid-template-columns:64px minmax(0,1fr)}
+.mrowx .mact{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .mrowx .st{font-size:11.5px;padding:2px 7px;border-radius:999px;background:#f1f3f6;color:#5b6270;white-space:nowrap}
 .mrowx .st.ok{background:#e8f6ee;color:#137a45}
 .mrowx .st.warn{background:#fff4e5;color:#8a5a11}
@@ -121,8 +123,8 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
 </head><body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">KREAM 韩国站行情 <small>真实公开榜单 · 看图 → 按品牌筛 → 同款货源优先级</small><span class="tag" id="buildTag" style="margin-left:10px">版本 20261231j</span></div>
-    <div id="krnavlinks"><a href="desk.html?v=20261231j">工作台</a><a href="flow.html?v=20261231j">带我跑</a><a href="collector.html?v=20261231j">采集台</a><a href="kream.html?v=20261231j">KREAM 行情</a><a href="sources.html?v=20261231j">国内货源</a><a href="verify.html?v=20261231j">待核验</a><a href="decision.html?v=20261231j">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261231j">采购管理</a><a href="health.html?v=20261231j">设置与数据健康</a></div>
+    <div class="brand">KREAM 韩国站行情 <small>真实公开榜单 · 看图 → 按品牌筛 → 同款货源优先级</small><span class="tag" id="buildTag" style="margin-left:10px">版本 20261231k</span></div>
+    <div id="krnavlinks"><a href="desk.html?v=20261230">工作台</a><a href="flow.html?v=20261230">带我跑</a><a href="collector.html?v=20261230">采集台</a><a href="kream.html?v=20261230">KREAM 行情</a><a href="buyrec.html?v=20261231k">购买推荐</a><a href="sources.html?v=20261230">国内货源</a><a href="verify.html?v=20261230">待核验</a><a href="decision.html?v=20261230">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261230">采购管理</a><a href="health.html?v=20261230">设置与数据健康</a></div>
   </div>
 
 
@@ -184,8 +186,8 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
         <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="onlyImg">只看有图</label>
       </div>
       <div class="bar">
-        <a class="btn" href="collector.html?v=20261231j">去采集台补采</a>
-        <a class="btn" href="decision.html?v=20261231j">看采购结论</a>
+        <a class="btn" href="collector.html?v=20261230">去采集台补采</a>
+        <a class="btn" href="decision.html?v=20261230">看采购结论</a>
       </div>
     </div>
     <div class="catpick" id="catPick">
@@ -380,7 +382,7 @@ function match(x){
   if(CAT2S.length && CAT2S.indexOf(p[1])<0)return false;
   if(!CUR)return true;
   var hay=[x.brand,x.title_kr,x.model_en,x.product_id,catText(x)].join(' ').toLowerCase();
-  return hay.indexOf(CUR)>=0;
+  return hay.indexOf(String(CUR).toLowerCase())>=0;
 }
 
 function renderList(){
@@ -586,7 +588,8 @@ function kreamDetail(x){
      empty:'没有可见求购挂价。'},
     {k:'sizes', name:'规格档位', sub:'사이즈별', cols:['规格','最低卖价','最高求购'],
      rows:(x.kream_sizes||[]).map(function(z){return [z.size||'—', z.ask==null?'—':fmt(z.ask)+' 원', z.bid==null?'—':fmt(z.bid)+' 원'];}),
-     empty:'没有规格档位数据。'}
+     empty:'没有规格档位数据。'},
+    {k:'dom', name:'国内货源', sub:'국내 매물', custom:true}
   ];
   var bar=el('div','ktabs');
   var body=el('div','ktabbody');
@@ -594,6 +597,7 @@ function kreamDetail(x){
     bar.querySelectorAll('.ktab').forEach(function(btn,k){btn.className='ktab'+(k===i?' on':'');});
     body.textContent='';
     var t=tabs[i];
+    if(t.custom){ domPanel(body,x); return; }
     if(!t.rows.length){body.appendChild(el('div','note',t.empty));return;}
     var tb=el('table','qtab');
     var th=el('tr');t.cols.forEach(function(c){th.appendChild(el('th',null,c));});tb.appendChild(th);
@@ -604,7 +608,7 @@ function kreamDetail(x){
   }
   tabs.forEach(function(t,i){
     var btn=el('button','ktab',t.name);
-    if(t.rows.length)btn.appendChild(el('b',null,' '+t.rows.length));
+    if(t.rows&&t.rows.length)btn.appendChild(el('b',null,' '+t.rows.length));
     if(t.sub)btn.appendChild(el('span','sm',t.sub));
     btn.onclick=function(){show(i);};
     bar.appendChild(btn);
@@ -615,6 +619,13 @@ function kreamDetail(x){
   var initIdx=0;
   tabs.forEach(function(t,i){ if(want&&t.k===want)initIdx=i; });
   show(initIdx);
+  MF(encodeURIComponent(x.product_id||'')).then(function(d){
+    var n=(d&&d.matches)?d.matches.filter(function(m){return m.state!=='EXCLUDED';}).length:0;
+    var btns=bar.querySelectorAll('.ktab');
+    var last=btns[btns.length-1];
+    if(last&&!last.querySelector('b')){ last.insertBefore(document.createElement('b'), last.querySelector('.sm')); last.querySelector('b').textContent=' '+n; }
+    if(want==='dom'){ show(tabs.length-1); }
+  }).catch(function(){});
 
   box.appendChild(el('div','note','口径：KREAM 公开商品页可见快照（只读、不登录、不下单）；成交为可见样本，非全量；卖家出价与买家求购不是成交价，结算以 KREAM 为准。'));
   return box;
@@ -652,11 +663,7 @@ function openM(x){
     qb.style.marginTop='16px';
     rows.appendChild(qb);
   }
-  var mp=el('div','mpanel');
-  mp.id='mpanel';
-  // 同款面板横跨整个弹窗（不塞进右侧表格列），否则筛选/录入挤成一条
-  document.querySelector('.mbox').appendChild(mp);
-  loadMatch(x);
+  // 国内货源面板已并入第 5 个标签（国内货源/국내 매물），不再挂在弹窗底部
   if(x.source_url){
     var lk=el('div','note');
     lk.style.marginTop='10px';
@@ -676,7 +683,16 @@ function mcls(t){return {CANDIDATE:'',PENDING_EVIDENCE:'warn',CONFIRMED:'ok',EXC
 
 function renderMatchRow(box, m, x, d){
       var r=el('div','mrowx');
-      var left=el('div');left.style.flex='1';left.style.minWidth='0';
+      var srcImg=(m.image_local||m.image_url||'');
+      if(srcImg){
+        var th=document.createElement('img');
+        th.src=/^https?:/.test(srcImg)?srcImg:imgUrl(srcImg);
+        th.alt='国内同款主图';
+        th.style.cssText='width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)';
+        th.onerror=function(){th.style.display='none';r.className='mrowx';};
+        r.appendChild(th);r.className='mrowx withimg';
+      }
+      var left=el('div');left.style.minWidth='0';
       var head=el('div');
       head.appendChild(el('b',null,(m.platform||'')+' '+(m.title||'（无标题）')));
       left.appendChild(head);
@@ -694,7 +710,7 @@ function renderMatchRow(box, m, x, d){
         left.appendChild(w);
       }
       if(m.note){left.appendChild(el('div','note',m.note));}
-      var right=el('div');right.style.display='flex';right.style.gap='6px';right.style.flexWrap='wrap';
+      var right=el('div','mact');
       if(!m.url){
         var ui=document.createElement('input');ui.type='text';ui.placeholder='补原链接（http…）';ui.style.minWidth='150px';
         var ub=el('button','btn','存链接');
@@ -726,12 +742,14 @@ function renderMatchRow(box, m, x, d){
       ex.onclick=function(){fetch('api/match_state',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({id:m.id,state:'EXCLUDED'})}).then(function(){loadMatch(x);});};
       right.appendChild(pe);right.appendChild(ex);
-      r.appendChild(left);r.appendChild(right);
+      left.appendChild(right);
+      r.appendChild(left);
       box.appendChild(r);
 }
 
 /* 数据源：本机生产台走 /api；静态发布（云端站点）自动回落 data/matches.json，保证面板不空 */
 var MATCHES_CACHE=null;
+/* 数据源：本机生产台走 /api；静态发布（云端站点）自动回落 data/matches.json，保证面板不空 */
 function MF(pid){
   return fetch('api/matches?product_id='+pid,{cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
@@ -741,40 +759,55 @@ function MF(pid){
         .then(function(m){ MATCHES_CACHE=m||{}; return MATCHES_CACHE[pid]||{}; });
     });
 }
+var PLATS=[];
+var PLATS_FALLBACK=[{key:'XIANYU',name:'闲鱼'},{key:'DEWU',name:'得物'},{key:'ZHUANZHUAN',name:'转转'},
+  {key:'FEN95',name:'95分'},{key:'SHEDANGJIA',name:'奢当家'},{key:'HONGBULIN',name:'红布林'}];
+fetch('data/platforms.json',{cache:'no-store'}).then(function(r){return r.json()})
+  .then(function(d){PLATS=(d&&d.platforms)||[];}).catch(function(){});
+function platList(){return (PLATS&&PLATS.length)?PLATS:PLATS_FALLBACK;}
+function platOf(name){var L=platList();for(var i=0;i<L.length;i++){if(L[i].name===name||L[i].key===name)return L[i];}return null;}
+var MPF='', MPS='', MPC='';   /* 平台 / 状态 / 成色 点选态 */
+
+function domPanel(body,x){
+  var mp=el('div','mpanel'); mp.id='mpanel'; body.appendChild(mp);
+  loadMatch(x);
+}
+
 function loadMatch(x){
   var box=$('mpanel');
+  if(!box) return;
   box.textContent='';
-  box.appendChild(el('h3',null,'国内同款（基准：未使用新品）'));
-  var note=el('div','note','同款必须人工确认。价差只跟「KREAM 同尺码成交价」比，且要求：已确认同款 + 国内同为未使用新品 + 双方尺码一致 + 国内有原链接与证据图 + 国内价 24h 内。任一项不满足只并列双价，不出价差。候选≠同款。');
-  box.appendChild(note);
-  var kw=(x.brand||'')+' '+(x.model_en||x.title_kr||'');
+  box.appendChild(el('h3',null,'国内货源（基准：未使用新品）'));
+  box.appendChild(el('div','note','数据来源：手机 App 导出（得物/闲鱼/转转/95分/奢当家/红布林 六家，网页端在登录后有遮罩或禁截屏，只作浏览入口，不作数据来源）。同款必须人工确认；价差只跟「KREAM 同尺码成交价」比，且要求：已确认同款 + 国内同为未使用新品 + 双方尺码一致 + 国内有原链接与证据图 + 国内价 24h 内。任一项不满足只并列双价，不出价差。'));
+
+  var kw=(function(){var b=x.brand||'',t=x.model_en||x.title_kr||'';
+    return (t.toLowerCase().indexOf(String(b).toLowerCase())===0)?t:(b?b+' '+t:t);})();
   var bar=el('div','mform');
   var q=document.createElement('input');q.type='text';q.value=kw;q.id='mkq';q.style.minWidth='260px';
   bar.appendChild(q);
   var cp=el('button','btn','复制关键词');cp.onclick=function(){q.select();document.execCommand('copy');};
-  var xy=el('a','btn','去闲鱼搜（网页，人工看）');
-  xy.target='_blank';xy.rel='noopener';xy.href='https://www.goofish.com/search?q='+encodeURIComponent(kw);
-  xy.onclick=function(){xy.href='https://www.goofish.com/search?q='+encodeURIComponent(q.value);};
-  var pz=el('div','note','');
-  var zz=el('button','btn','搜索转转（探针）');
-  zz.onclick=function(){
-    zz.disabled=true;
-    fetch('api/match_probe',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({product_id:x.product_id,keyword:q.value})}).then(function(r){return r.json()}).then(function(d){
-      zz.disabled=false;
-      var kind=d.result_kind||'';
-      var line={FOUND:'转转探针：取到 '+d.total+' 条，已按候选入库 '+d.added+' 条（需人工确认）',
-                EMPTY:'转转探针：平台显示无结果（识别到空结果提示，未造数据）',
-                RISK:'转转探针：风控中止（检测到验证/受限提示，已停止本批次，不绕行）',
-                PARSE_FAIL:'转转探针：解析失败（页面没解析出商品卡，可能改版或未进结果页，不等于平台上没有）',
-                DEVICE_UNAVAILABLE:'转转探针：设备不可用（手机/模拟器未连接或无法截屏）',
-                ERROR:'转转探针：异常'} [kind] || ('转转探针未成功：'+(d.code||''));
-      pz.textContent=line+' '+(d.msg||'');
-      loadMatch(x);
-    });
+  var tpl=el('button','btn','下载手机导出模板（CSV）');
+  tpl.onclick=function(){
+    var head='platform,title,price_cny,condition,size,url,image,product_id,seller,collected_at,note\n';
+    var demo='闲鱼,"Celine 老花水桶包 小号 全新",7580,未使用,小号,https://example.invalid/item/1,/绝对路径或截图文件名,,,,'+new Date().toISOString().slice(0,19)+',\n';
+    var blob=new Blob([head+demo],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='手机App导出模板_'+x.product_id+'.csv';a.click();
   };
-  bar.appendChild(cp);bar.appendChild(xy);bar.appendChild(zz);
-  box.appendChild(bar);box.appendChild(pz);
+  bar.appendChild(cp);bar.appendChild(tpl);
+  box.appendChild(bar);
+
+  var pz=el('div','note','平台入口（仅浏览，不取数）：');
+  platList().forEach(function(p){
+    if(!p.search_tpl) return;
+    var a=document.createElement('a');a.className='btn';a.style.marginRight='6px';
+    a.target='_blank';a.rel='noopener';
+    a.textContent=p.name+'网页搜';
+    a.href=p.search_tpl.replace('{kw}',encodeURIComponent(q.value));
+    a.onclick=function(){a.href=p.search_tpl.replace('{kw}',encodeURIComponent(q.value));};
+    pz.appendChild(a);
+  });
+  box.appendChild(pz);
 
   MF(encodeURIComponent(x.product_id)).then(function(d){
     var kk=el('div','note');
@@ -785,81 +818,119 @@ function loadMatch(x){
     box.appendChild(kk);
     var tr0=d.kream_trade;
     var tt=el('div','note',tr0?('KREAM 同尺码成交价：¥'+fmt(tr0.price_cny)
-        +(tr0.price_krw?('（'+fmt(tr0.price_krw)+' 원，按 1 元≈'+(tr0.fx?(1/tr0.fx).toFixed(2):'—')+' 韩元，'+(tr0.fx_date||'—')+' 中间价换算）'):'')
+        +(tr0.price_krw?('（'+fmt(tr0.price_krw)+' 원，按 1 元≈'+(1/tr0.fx).toFixed(2)+' 韩元，'+(tr0.fx_date||'—')+' 中间价换算）'):'')
         +' ｜ 成色 '+(tr0.cond||'未知')+' ｜ 尺码 '+tr0.size+' ｜ 成交时点 '+tr0.trade_at
         +' ｜ 人工查看 '+(tr0.viewed_at||'无（只能靠自动采集时效）')+' ｜ 证据 '+(tr0.evidence?'✓':'缺')+'（价差只跟它比，且只认新品）')
       :'KREAM 同尺码成交价：未录入。没有它就只能并列双价、不能算价差。');
     box.appendChild(tt);
-    var ks=el('div','mform');
-    var ksz=document.createElement('input');ksz.type='text';ksz.placeholder='成交尺码';ksz.style.width='90px';ksz.value=tr0?tr0.size:'';
-    var kcd=document.createElement('select');['未知','新品','二手'].forEach(function(o){var op=document.createElement('option');op.value=o;op.textContent='成色:'+o;kcd.appendChild(op);});
-    if(tr0&&tr0.cond)kcd.value=tr0.cond;
-    var krw=document.createElement('input');krw.type='text';krw.placeholder='韩元原价(必填)';krw.style.width='130px';krw.value=tr0&&tr0.price_krw?tr0.price_krw:'';
-    var krwHint=el('div','note','人民币由这一行汇率换算，不手填');
-    krwHint.style.alignSelf='center';
-    var kat=document.createElement('input');kat.type='text';kat.placeholder='成交时点 如 2026-12-20';kat.style.width='170px';kat.value=tr0?tr0.trade_at:'';
-    var kvw=document.createElement('input');kvw.type='text';kvw.placeholder='人工查看时间(必填 2026-12-29T14:00)';kvw.style.width='170px';kvw.value=tr0?(tr0.viewed_at||''):'';
-    var kev=document.createElement('input');kev.type='text';kev.placeholder='成交截图/原页（必填）';kev.style.minWidth='160px';kev.value=tr0?(tr0.evidence||''):'';
-    var kb=el('button','btn','保存同尺码成交价');
-    kb.onclick=function(){fetch('api/kream_trade',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({product_id:x.product_id,size:ksz.value.trim(),cond:kcd.value,
-        price_krw:krw.value.trim(),fx:d.kream_fx,fx_date:d.kream_fx_date,
-        trade_at:kat.value.trim(),evidence:kev.value.trim(),viewed_at:kvw.value.trim(),actor:'页面操作'})})
-      .then(function(r){return r.json()}).then(function(res){if(!res.ok)alert(res.msg||res.code);loadMatch(x);});};
-    [ksz,kcd,krw,krwHint,kat,kvw,kev,kb].forEach(function(n){ks.appendChild(n)});box.appendChild(ks);
 
-    // 手工录入（探针不可用时也能干活）
+    /* ===== 平台点选（六家，替代下拉） ===== */
+    var prow=el('div','cprow');
+    prow.appendChild(el('span','cplbl','采购平台'));
+    var pchips=el('div','chips');
+    var counts={};
+    (d.matches||[]).forEach(function(m){counts[m.platform]=(counts[m.platform]||0)+1;});
+    var pall=el('button','chip'+(MPF?'':' on'),'全部 '+((d.matches||[]).length));
+    pall.appendChild(el('span','n',''));
+    pall.onclick=function(){MPF='';draw();};
+    pchips.appendChild(pall);
+    platList().forEach(function(p){
+      var c=el('button','chip'+(MPF===p.name?' on':''),p.name);
+      c.appendChild(el('span','n',counts[p.name]?('('+counts[p.name]+')'):'(0)'));
+      c.onclick=function(){MPF=(MPF===p.name)?'':p.name;draw();};
+      pchips.appendChild(c);
+    });
+    prow.appendChild(pchips);
+    box.appendChild(prow);
+
+    /* ===== 状态 / 成色 点选 + 价格区间 ===== */
+    var frow=el('div','cprow');
+    frow.appendChild(el('span','cplbl','状态'));
+    var schips=el('div','chips');
+    [['','全部'],['CANDIDATE','候选'],['PENDING_EVIDENCE','待补证'],['CONFIRMED','已确认'],['EXCLUDED','已排除']].forEach(function(p){
+      var c=el('button','chip'+(MPS===p[0]?' on':''),p[1]);
+      c.onclick=function(){MPS=(MPS===p[0])?'':p[0];draw();};
+      schips.appendChild(c);
+    });
+    frow.appendChild(schips);
+    var cchips=el('div','chips');
+    [['','全部成色'],['new','未使用新品'],['used','非新品'],['unknown','成色未知']].forEach(function(p){
+      var c=el('button','chip'+(MPC===p[0]?' on':''),p[1]);
+      c.onclick=function(){MPC=(MPC===p[0])?'':p[0];draw();};
+      cchips.appendChild(c);
+    });
+    box.appendChild(frow);
+    var crow=el('div','cprow');
+    crow.appendChild(el('span','cplbl','成色'));
+    crow.appendChild(cchips);
+    box.appendChild(crow);
+
+    var pr=el('div','mform');
+    var fmin=document.createElement('input');fmin.type='text';fmin.placeholder='价格下限(元)';fmin.style.width='110px';
+    var fmax=document.createElement('input');fmax.type='text';fmax.placeholder='价格上限(元)';fmax.style.width='110px';
+    [fmin,fmax].forEach(function(n){n.oninput=function(){draw();};});
+    pr.appendChild(fmin);pr.appendChild(fmax);
+    var cnt=el('div','note','');pr.appendChild(cnt);
+    box.appendChild(pr);
+
+    var listBox=el('div');box.appendChild(listBox);
+
+    /* ===== 手机导入录入 ===== */
     var f=el('div','mform');
-    var sel=document.createElement('select');['闲鱼','转转','得物','其他'].forEach(function(o){var op=document.createElement('option');op.textContent=o;sel.appendChild(op);});
+    var insel='闲鱼';
+    var ischips=el('div','chips');
+    platList().forEach(function(p){
+      var c=el('button','chip'+(p.name===insel?' on':''),p.name);
+      c.onclick=function(){insel=p.name;[].forEach.call(ischips.children,function(n){n.className='chip';});c.className='chip on';};
+      ischips.appendChild(c);
+    });
     var t=document.createElement('input');t.type='text';t.placeholder='国内标题';t.style.minWidth='220px';
-    var pr=document.createElement('input');pr.type='text';pr.placeholder='价格(元)';pr.style.width='100px';
-    var cd=document.createElement('select');['','全新','未使用','95新','90新','未知'].forEach(function(o){var op=document.createElement('option');op.textContent=o||'成色';op.value=o;cd.appendChild(op);});
+    var pc=document.createElement('input');pc.type='text';pc.placeholder='价格(元)';pc.style.width='100px';
+    var cdn=document.createElement('input');cdn.type='text';cdn.placeholder='成色（未使用/95新…）';cdn.style.width='150px';
     var sz=document.createElement('input');sz.type='text';sz.placeholder='尺码';sz.style.width='90px';
-    var u=document.createElement('input');u.type='text';u.placeholder='原链接';u.style.minWidth='240px';
-    var ev=document.createElement('input');ev.type='text';ev.placeholder='证据图/截图（路径或链接）';ev.style.minWidth='200px';
+    var u=document.createElement('input');u.type='text';u.placeholder='原链接';u.style.minWidth='220px';
+    var im=document.createElement('input');im.type='text';im.placeholder='主图（本地路径/图名）';im.style.minWidth='200px';
+    var ev=document.createElement('input');ev.type='text';ev.placeholder='证据图/截图';ev.style.minWidth='160px';
     var add=el('button','btn primary','录为候选');
     add.onclick=function(){
-      if(!t.value.trim()||!pr.value.trim()){alert('标题与价格必填');return;}
+      if(!t.value.trim()||!pc.value.trim()){alert('标题与价格必填');return;}
       fetch('api/match_add',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({product_id:x.product_id,platform:sel.value,title:t.value.trim(),price_cny:pr.value.trim(),
-          cond:cd.value,size:sz.value.trim(),url:u.value.trim(),evidence:ev.value.trim(),source:'manual',actor:'页面操作'})})
+        body:JSON.stringify({product_id:x.product_id,platform:insel,title:t.value.trim(),price_cny:pc.value.trim(),
+          cond:cdn.value.trim(),size:sz.value.trim(),url:u.value.trim(),image:im.value.trim(),
+          evidence:ev.value.trim(),source:'mobile_export',actor:'页面录入'})})
         .then(function(){loadMatch(x);});
     };
-    [sel,t,pr,cd,sz,u,ev,add].forEach(function(n){f.appendChild(n)});
+    f.appendChild(ischips);
+    [t,pc,cdn,sz,u,im,ev,add].forEach(function(n){f.appendChild(n)});
     box.appendChild(f);
+    box.appendChild(el('div','note','手机整批导入：手机导出 CSV 后执行 python3 collector/ingest/mobile_import.py --in 导出文件.csv --platform 闲鱼 （六家都支持），图片会落到站点 images/ 下按商品归档。'));
 
-    // 筛选：只作用于已取回的本地结果，不操控平台控件
-    var fr=el('div','mform');
-    var fp=document.createElement('select');['全部平台','闲鱼','转转','得物','其他'].forEach(function(o){var op=document.createElement('option');op.textContent=o;fp.appendChild(op);});
-    var fs=document.createElement('select');[['','全部状态'],['CANDIDATE','候选'],['PENDING_EVIDENCE','待补证'],['CONFIRMED','已确认同款']].forEach(function(p){var op=document.createElement('option');op.value=p[0];op.textContent=p[1];fs.appendChild(op);});
-    var fc=document.createElement('select');[['','全部成色'],['new','未使用新品'],['used','非新品'],['unknown','成色未知']].forEach(function(p){var op=document.createElement('option');op.value=p[0];op.textContent=p[1];fc.appendChild(op);});
-    var fmin=document.createElement('input');fmin.type='text';fmin.placeholder='价格下限';fmin.style.width='100px';
-    var fmax=document.createElement('input');fmax.type='text';fmax.placeholder='价格上限';fmax.style.width='100px';
-    var cnt=el('div','note','');
-    [fp,fs,fc,fmin,fmax,cnt].forEach(function(n){fr.appendChild(n)});
-    box.appendChild(fr);
-    var listBox=el('div');box.appendChild(listBox);
     var draw=function(){
       listBox.textContent='';
-      var rows=d.matches.filter(function(m){
-        if(fp.value!=='全部平台'&&(m.platform||'')!==fp.value)return false;
-        if(fs.value&&m.state!==fs.value)return false;
-        if(fc.value==='new'&&!m.dom_new)return false;
-        if(fc.value==='used'&&m.dom_new)return false;
-        if(fc.value==='unknown'&&(m.cond||''))return false;
+      var rows=(d.matches||[]).filter(function(m){
+        if(MPF&&(m.platform||'')!==MPF)return false;
+        if(MPS&&m.state!==MPS)return false;
+        if(MPC==='new'&&!m.dom_new)return false;
+        if(MPC==='used'&&m.dom_new)return false;
+        if(MPC==='unknown'&&(m.cond||''))return false;
         if(fmin.value.trim()&&(m.price_cny==null||m.price_cny<parseFloat(fmin.value)))return false;
         if(fmax.value.trim()&&(m.price_cny==null||m.price_cny>parseFloat(fmax.value)))return false;
         return true;
       }).sort(function(a,b){return (a.price_cny==null?1e9:a.price_cny)-(b.price_cny==null?1e9:b.price_cny);});
-      cnt.textContent='筛后 '+rows.length+' / 共 '+d.matches.length+' 条（按价格从低到高）';
-      if(!rows.length){listBox.appendChild(el('div','note',d.matches.length?'当前筛选条件下没有记录，清空条件看全部。':'还没有国内同款记录：用上面「去闲鱼搜」人工找，找到后录进表单；有模拟器时可点「搜索转转（探针）」。'));return;}
+      cnt.textContent='筛后 '+rows.length+' / 共 '+((d.matches||[]).length)+' 条（按价格从低到高）'+(MPF?('｜平台：'+MPF):'');
+      if(!rows.length){
+        listBox.appendChild(el('div','note',(d.matches||[]).length?'当前条件下没有记录，清空条件看全部。':'这件还没有国内货源记录：手机 App 搜到同款后导出 CSV 批量导入，或用下面表单先录一条。网页端只能看（登录遮罩/禁截屏），不作为数据来源。'));
+        return;
+      }
       rows.forEach(function(m){ renderMatchRow(listBox, m, x, d); });
     };
-    [fp,fs,fc,fmin,fmax].forEach(function(n){n.onchange=draw;n.oninput=draw;});
     draw();
+
     if(d.excluded&&d.excluded.length){
-      box.appendChild(el('div','note','已排除 '+d.excluded.length+' 条（默认不再参与比价；重新搜到会重新作为候选出现）。'));
+      box.appendChild(el('div','note','已排除 '+d.excluded.length+' 条（默认不参与比价，重新搜到会重新作为候选出现）。'));
     }
+  }).catch(function(e){
+    box.appendChild(el('div','note','国内货源数据读取失败：'+(e&&e.message?e.message:'未知错误')+'（不补占位数据）'));
   });
 }
 
@@ -1086,7 +1157,7 @@ function kcReloadBoard(manual){
 
 function closeM(){$('modal').className='modal';}
 
-$('q').addEventListener('input',function(){CUR=this.value.trim();renderList();});
+$('q').addEventListener('input',function(){CUR=this.value.trim().toLowerCase();renderList();});
 $('catBtn').addEventListener('click',function(){
   var p=$('catPick');
   p.style.display=(p.style.display==='none'||!p.style.display)?'block':'none';

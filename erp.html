@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<script src="static_api.js?v=20261230g"></script>
+<script src="static_api.js"></script>
 <meta charset="utf-8">
 <title>ERP 导出 · KR-DEWU</title>
 <style>
@@ -36,13 +36,13 @@ tr:hover td{background:#fafbfc}
 .box.warn{border-color:#f0dfae;background:#fdf7e7}
 .a{color:var(--accent)}
 #result table td:not(:last-child){white-space:nowrap}
-</style><link rel="stylesheet" href="ui.css?v=20261230g"><script src="common.js?v=20261230g"></script>
-<script src="r29_auth.js?v=20261230g"></script>
+</style><link rel="stylesheet" href="/ui.css"><script src="/common.js"></script>
+<script src="/r29_auth.js"></script>
 </head><body>
 <div class="wrap">
   <div class="top">
     <div class="brand">采购 → ERP 导出 <small>决策结论 → 二奢进销存「商品档案批量导入」文件</small></div>
-    <div id="krnavlinks"><a href="desk.html?v=20261230g">工作台</a><a href="flow.html?v=20261230g">带我跑</a><a href="collector.html?v=20261230g">采集台</a><a href="kream.html?v=20261230g">KREAM 行情</a><a href="sources.html?v=20261230g">国内货源</a><a href="verify.html?v=20261230g">待核验</a><a href="decision.html?v=20261230g">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261230g">采购管理</a><a href="health.html?v=20261230g">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div>
   </div>
 
   <div class="card">
@@ -163,7 +163,7 @@ function renderHistory(info) {
   const rows = info.recent || [];
   if (!rows.length) { $('#history').textContent = '还没有导出过。'; return; }
   $('#history').innerHTML = `<table><thead><tr><th>单件码</th><th>决策状态</th><th>价格</th><th>导入状态</th><th>ERP 单据号</th><th>批次</th><th>文件</th><th>时间</th></tr></thead><tbody>` +
-    rows.map((r) => `<tr><td class="mono">${esc(r.item_code)}</td><td>${esc(r.decision_status)}</td><td class="mono">${r.purchase_price_cny ?? ''}</td><td><span class="tag ${r.import_status === 'EXPORTED' ? 'warn' : 'ok'}">${esc(r.import_status || 'EXPORTED')}</span></td><td class="mono">${esc(r.erp_doc_no || '—')}</td><td class="mono">${esc(r.integration_id)}</td><td><a class="a" href="api/erp_file?name=${encodeURIComponent((r.file || '').split('/').pop())}">下载</a></td><td class="mono">${esc(r.created_at)}</td></tr>`).join('') +
+    rows.map((r) => `<tr><td class="mono">${esc(r.item_code)}</td><td>${esc(r.decision_status)}</td><td class="mono">${r.purchase_price_cny ?? ''}</td><td><span class="tag ${r.import_status === 'EXPORTED' ? 'warn' : 'ok'}">${esc(r.import_status || 'EXPORTED')}</span></td><td class="mono">${esc(r.erp_doc_no || '—')}</td><td class="mono">${esc(r.integration_id)}</td><td><a class="a" href="/api/erp_file?name=${encodeURIComponent((r.file || '').split('/').pop())}">下载</a></td><td class="mono">${esc(r.created_at)}</td></tr>`).join('') +
     '</tbody></table><div class="note" style="margin-top:8px">导入状态五态 NOT_EXPORTED / EXPORTED / IMPORTED / IMPORT_FAILED / INBOUND_CREATED：只有拿到 ERP 的真实导入结果或单据号才能往前推进，下载文件不等于已导入。</div>';
 }
 
@@ -179,8 +179,8 @@ function renderResult(p, confirmed) {
   }
   if (confirmed && p.ok) {
     html += `<div class="box ok"><b>已生成</b> 批次 <span class="mono">${esc(p.integration_id)}</span> · ${p.rows.length} 行<br>
-      <a class="a" href="api/erp_file?name=${encodeURIComponent((p.xlsx || '').split('/').pop())}">下载 xlsx（给 ERP 批量导入）</a>
-      &nbsp;·&nbsp;<a class="a" href="api/erp_file?name=${encodeURIComponent((p.csv || '').split('/').pop())}">下载 CSV（人工核对）</a><br>
+      <a class="a" href="/api/erp_file?name=${encodeURIComponent((p.xlsx || '').split('/').pop())}">下载 xlsx（给 ERP 批量导入）</a>
+      &nbsp;·&nbsp;<a class="a" href="/api/erp_file?name=${encodeURIComponent((p.csv || '').split('/').pop())}">下载 CSV（人工核对）</a><br>
       <span class="note">单件码：${(p.item_codes || []).map(esc).join('、')}</span></div>`;
   }
 
@@ -206,7 +206,7 @@ function renderResult(p, confirmed) {
 }
 
 async function refresh() {
-  const [c, i] = await Promise.all([J('api/erp_candidates'), J('api/erp_info')]);
+  const [c, i] = await Promise.all([J('/api/erp_candidates'), J('/api/erp_info')]);
   DATA = c; renderStat(c, i); renderTable(c); renderHistory(i);
 }
 
@@ -218,13 +218,13 @@ $('#selNone').onclick = () => { SEL.clear(); renderTable(DATA); };
 
 $('#preview').onclick = async () => {
   if (!SEL.size) { alert('先勾选要导出的货源'); return; }
-  const p = await J('api/erp_export_preview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keys: [...SEL], force: $('#force').checked }) });
+  const p = await J('/api/erp_export_preview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keys: [...SEL], force: $('#force').checked }) });
   renderResult(p, false);
 };
 
 $('#confirm').onclick = async () => {
   if (!SEL.size) { alert('先勾选要导出的货源'); return; }
-  const p = await J('api/erp_export_confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keys: [...SEL], force: $('#force').checked }) });
+  const p = await J('/api/erp_export_confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ keys: [...SEL], force: $('#force').checked }) });
   renderResult(p, true);
   await refresh();
 };

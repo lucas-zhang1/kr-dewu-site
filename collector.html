@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<script src="static_api.js?v=20261230g"></script>
+<script src="static_api.js"></script>
 <meta charset="utf-8">
 <title>货源采集台 · KR-DEWU</title>
 <style>
@@ -31,11 +31,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .err{background:#fdf2f1;border:1px solid #f3c9c5;border-radius:10px;padding:10px 12px;color:#8d211a;font-size:13px;margin-top:12px}
 .log{font:12.5px/1.7 ui-monospace,Menlo,monospace;background:#0f1115;color:#d6dde8;border-radius:10px;padding:12px;max-height:220px;overflow:auto;margin-top:12px;white-space:pre-wrap}
 .num{font-size:30px;font-weight:700}
-</style><link rel="stylesheet" href="ui.css?v=20261230g"><script src="common.js?v=20261230g"></script>
-<script src="r29_auth.js?v=20261230g"></script>
+</style><link rel="stylesheet" href="/ui.css"><script src="/common.js"></script>
+<script src="/r29_auth.js"></script>
 </head><body>
 <div class="wrap">
-  <div class="top"><h1>采集台 <span style="font-size:13px;color:#7a828c;font-weight:400">①KREAM 行情闸门 ②国内货源采集</span></h1><div id="krnavlinks"><a href="desk.html?v=20261230g">工作台</a><a href="flow.html?v=20261230g">带我跑</a><a href="collector.html?v=20261230g">采集台</a><a href="kream.html?v=20261230g">KREAM 行情</a><a href="sources.html?v=20261230g">国内货源</a><a href="verify.html?v=20261230g">待核验</a><a href="decision.html?v=20261230g">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261230g">采购管理</a><a href="health.html?v=20261230g">设置与数据健康</a></div></div>
+  <div class="top"><h1>采集台 <span style="font-size:13px;color:#7a828c;font-weight:400">①KREAM 行情闸门 ②国内货源采集</span></h1><div id="krnavlinks"><a href="/desk.html">工作台</a><a href="/flow.html">带我跑</a><a href="/collector.html">采集台</a><a href="/kream.html">KREAM 行情</a><a href="/sources.html">国内货源</a><a href="/verify.html">待核验</a><a href="/decision.html">采购结论</a><i class="navspacer"></i><a href="/procurement.html">采购管理</a><a href="/health.html">设置与数据健康</a></div></div>
 
   <a id="kream"></a>
   <div class="card" id="kreamCard">
@@ -44,7 +44,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="bar">
       <button id="kBtn" onclick="kreamNow()">执行 立即采集一次（探测 + 补齐）</button>
       <button class="ghost" onclick="kreamLoad()">刷新状态</button>
-      <a class="btn2" href="kream.html?v=20261230g">去查看 按品牌挑款</a>
+      <a class="btn2" href="/kream.html">去查看 按品牌挑款</a>
       <span class="t" style="color:var(--muted);font-size:12px">采集口径由后台守护固定：每日最多 3 次、每次探测成功后补 3 款（SKU 池 50 款），这里不选品牌；按品牌看图挑款请进「KREAM 行情」。</span>
     </div>
     <div class="selbar" id="ksel" style="margin-top:12px">
@@ -89,7 +89,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       关键词 <input type="text" id="kw" value="celine包">
       屏数 <input type="number" id="screens" value="6" min="1" max="20" style="width:90px">
       <button id="go" onclick="start()">开始采集</button>
-      <button class="ghost" onclick="location.href='verify.html'">去核验货源</button>
+      <button class="ghost" onclick="location.href='/verify.html'">去核验货源</button>
     </div>
     <div class="grid" style="margin-top:14px">
       <div class="k"><div class="t">本次新增记录</div><div class="v num" id="rAdded">—</div></div>
@@ -112,7 +112,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 let PHONE={},PLAT='闲鱼',JOB=null,KJOB=null;
 const kBadge=(st)=>st==='FRESH'?'ok':(st==='STALE'?'warn':'bad');
 async function kreamLoad(){
-  const d=await j('api/kream_collect');
+  const d=await j('/api/kream_collect');
   const dOk=d.last_success_at?new Date(d.last_success_at):null;
   const t=dOk?dOk.toLocaleTimeString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'}):'', a=(d.attempt_line||'');
   document.getElementById('kstat').innerHTML=[
@@ -140,7 +140,7 @@ function kreamSel(){
     '。走本机 Chrome 已登录的 KREAM 会话，单次跑完即退出，不常驻。';
 }
 async function kreamOpen(){
-  const r=await j('api/open_kream',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  const r=await j('/api/open_kream',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
   document.getElementById('kmsg').innerHTML=(r.ok?'<div class="hint">':'<div class="err">')+(r.msg||'')+'</div>';
 }
 async function kreamCapture(){
@@ -150,7 +150,7 @@ async function kreamCapture(){
     category:document.getElementById('kc').value,
     rank_top:document.getElementById('kr').value,
     detail_limit:document.getElementById('kd').value});
-  const r=await j('api/kream_capture',{method:'POST',headers:{'Content-Type':'application/json'},body:body});
+  const r=await j('/api/kream_capture',{method:'POST',headers:{'Content-Type':'application/json'},body:body});
   if(!r.ok){btn.disabled=false;document.getElementById('kmsg').innerHTML='<div class="err">提交失败：'+(r.msg||r.error||'')+'</div>';return}
   KJOB=r.job_id;kreamPoll();
 }
@@ -158,20 +158,20 @@ async function kreamNow(){
   const b=document.getElementById('kBtn');
   b.disabled=true; KJOB=null;
   document.getElementById('kmsg').innerHTML='<div class="hint">已提交，正在探测并补齐（最多十几分钟，页面会自动刷新）。失败会如实显示，不会伪装成功。</div>';
-  const r=await j('api/kream_collect_now',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  const r=await j('/api/kream_collect_now',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
   if(!r.ok){b.disabled=false;return}
   KJOB=r.job_id; kreamPoll();
 }
 async function kreamPoll(){
   if(!KJOB)return;
-  const d=await j('api/job?id='+KJOB);
+  const d=await j('/api/job?id='+KJOB);
   if(d.state==='running'||d.state==='queued'){setTimeout(kreamPoll,4000);return}
   document.getElementById('kBtn').disabled=false;
   if(document.getElementById('kcapBtn'))document.getElementById('kcapBtn').disabled=false;
   if(d.brand||d.category){
     document.getElementById('kmsg').innerHTML=(d.state==='done'
       ? '<div class="hint">按选项采集完成：品牌 '+(d.brand||'全部')+' · 品类 '+(d.category||'全部')+
-        ' · '+(d.rank_top?('销量前 '+d.rank_top):'不限排名')+'。新榜单已进 KREAM 行情（<a href="kream.html?v=20261230g">去看</a>）。</div>'
+        ' · '+(d.rank_top?('销量前 '+d.rank_top):'不限排名')+'。新榜单已进 KREAM 行情（<a href="/kream.html">去看</a>）。</div>'
       : '<div class="err">按选项采集失败：'+(d.reason||'未给出原因')+'（失败原因已记留痕，不显示成功）</div>');
     await kreamLoad();return;
   }
@@ -185,7 +185,7 @@ async function kreamPoll(){
 async function j(u,o){const r=await fetch(u,o);return r.json()}
 function chip(label,val,cls){return `<div class="k"><div class="t">${label}</div><div class="v ${cls||''}">${val}</div></div>`}
 async function probe(){
-  PHONE=await j('api/phone');
+  PHONE=await j('/api/phone');
   const g=document.getElementById('phone');
   g.innerHTML=[
     chip('手机连接', PHONE.connected?('已连接 '+(PHONE.model||'')):'未连接', PHONE.connected?'ok':'bad'),
@@ -225,13 +225,13 @@ function renderPlatforms(){
 async function start(){
   const btn=document.getElementById('go');btn.disabled=true;
   document.getElementById('result').innerHTML='';document.getElementById('log').textContent='启动中…';
-  const r=await j('api/collect',{method:'POST',headers:{'Content-Type':'application/json'},
+  const r=await j('/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({platform:PLAT,keyword:document.getElementById('kw').value,screens:+document.getElementById('screens').value})});
   if(!r.ok){document.getElementById('log').textContent='启动失败：'+(r.error||'');btn.disabled=false;return}
   JOB=r.job_id; poll();
 }
 async function poll(){
-  const s=await j('api/job?id='+JOB);
+  const s=await j('/api/job?id='+JOB);
   const lines=[`[${s.state}] ${s.platform||''} ${s.step||''}`];
   if(s.reason) lines.push('原因：'+s.reason);
   if(s.hint) lines.push('下一步：'+s.hint);
@@ -267,7 +267,7 @@ async function preview(){
   if(!f){document.getElementById('impPrev').innerHTML='<div class="err">先选一个 CSV 或截图文件</div>';return}
   const data=await readText(f);
   const body=/csv/i.test(f.name)?{name:f.name,csv_text:data}:{name:f.name,image_b64:data};
-  const r=await j('api/import_preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const r=await j('/api/import_preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!r.ok){IMP=null;document.getElementById('confirmBtn').disabled=true;
     document.getElementById('impPrev').innerHTML=`<div class="err">预览失败（${r.code||''}）：${r.msg||''}</div>`;return}
   IMP=r;document.getElementById('confirmBtn').disabled=false;
@@ -277,7 +277,7 @@ async function preview(){
 }
 async function confirmImport(){
   if(!IMP)return;
-  const r=await j('api/import_confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({import_id:IMP.import_id})});
+  const r=await j('/api/import_confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({import_id:IMP.import_id})});
   document.getElementById('confirmBtn').disabled=true;
   IMP=null;
   document.getElementById('impPrev').innerHTML=r.ok?`<div class="hint">已导入：新增 ${r.added} 条，货源池共 ${r.total_sources} 条；已重跑决策 ${r.run_id}（P4 ${(r.block_counts||{}).SOURCE??''}）。去核验台确认同款。</div>`:`<div class="err">${r.msg||'导入失败'}</div>`;

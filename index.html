@@ -1,162 +1,1970 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script src="static_api.js?v=20261230g"></script>
-
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>KR-DEWU · 中韩二手奢品跨境选品决策平台</title>
-<link rel="stylesheet" href="ui.css?v=20261230g"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KR-DEWU 中韩选品台</title>
+<meta name="krdew-version" content="2026.12.26.r8">
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <style>
-  .hero{padding:40px 0 24px;border-bottom:1px solid var(--line);margin-bottom:22px}
-  .eyebrow{font-size:11px;letter-spacing:.14em;color:#8a929b;text-transform:uppercase}
-  .hero h1{font-size:30px;letter-spacing:-.025em;line-height:1.35;margin:12px 0 10px;font-weight:650}
-  .hero .lede{max-width:780px;color:#5b646d;font-size:14px;line-height:1.85}
-  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-  .meta span{font-size:12px;color:#4b5563;background:#f4f6f8;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-  .sec{margin:26px 0 0}
-  .sec h2{font-size:13px;letter-spacing:.06em;color:#8a929b;text-transform:uppercase;font-weight:600;margin:0 0 12px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-  .kpis .k{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-  .kpis .t{font-size:12px;color:#8a929b}
-  .kpis .v{font-size:22px;font-weight:650;letter-spacing:-.01em;margin-top:8px}
-  .kpis .s{font-size:12px;color:#8a929b;margin-top:6px}
-  .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
-  .cap{border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;background:#fff}
-  .cap b{font-size:15px;letter-spacing:-.01em}
-  .cap p{margin:8px 0 0;font-size:13px;line-height:1.8;color:#5b646d}
-  .cap ul{margin:10px 0 0;padding-left:16px;font-size:12.5px;line-height:1.85;color:#6b747d}
-  .cap .more{display:inline-block;margin-top:14px;font-size:12.5px;color:#2f6fd0;text-decoration:none}
-  .flow2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-  .step{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
-  .step .n{font-size:11px;color:#8a929b;letter-spacing:.1em}
-  .step .h{font-size:14px;font-weight:600;margin:6px 0 4px}
-  .step .d{font-size:12.5px;color:#6b747d;line-height:1.75}
-  .scope{border:1px solid var(--line);border-radius:16px;padding:20px 20px 12px;background:#fff}
-  .scope li{font-size:13px;line-height:1.9;color:#5b646d;margin-bottom:6px}
-  .foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 30px;color:#8a929b;font-size:12px;line-height:1.9}
+:root{--bg:#f6f7f9;--card:#fff;--line:#e5e7eb;--fg:#111827;--muted:#6b7280;--accent:#1d4ed8;--soft:#eff6ff;--warn:#b45309;--warnbg:#fffbeb;--danger:#b91c1c;--ok:#047857}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:7px;padding:7px 12px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.mini{padding:3px 8px;font-size:12px}
+input,select,textarea{border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:var(--card);color:var(--fg);max-width:100%}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:600}header .sub{color:var(--muted);font-size:12px}
+main{display:grid;grid-template-columns:210px 1fr;gap:16px;padding:16px;max-width:1500px;margin:0 auto}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;align-self:start;position:sticky;top:12px}
+nav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:6px;margin-bottom:2px}
+nav button.active{background:var(--soft);color:var(--accent);font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+h2{font-size:15px;margin:0 0 12px;font-weight:600}h3{font-size:13px;margin:18px 0 8px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.kpi .v{font-size:20px;font-weight:600}.kpi .l{color:var(--muted);font-size:12px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:var(--bg);font-weight:600;color:var(--muted);position:sticky;top:0}tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tag.warn{background:var(--warnbg);color:var(--warn);border-color:#fde68a}.tag.ok{background:#ecfdf5;color:var(--ok);border-color:#a7f3d0}.tag.danger{background:#fef2f2;color:var(--danger);border-color:#fecaca}
+.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+.note{background:var(--soft);border:1px solid #bfdbfe;color:#1e40af;border-radius:8px;padding:10px 12px;font-size:12px;margin-bottom:12px}
+.loginbox{max-width:400px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.loginbox label{display:block;margin:10px 0 4px;font-size:12px;color:var(--muted)}.loginbox input{width:100%}
+.err{color:var(--danger);font-size:12px;min-height:18px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;max-height:360px;font-size:11px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal.in{display:flex}.modal .box{background:var(--card);border-radius:10px;padding:18px;max-width:820px;width:100%;max-height:88vh;overflow:auto}
+.muted{color:var(--muted)}.small{font-size:12px}
+table.cardtbl{table-layout:fixed}table.cardtbl th,table.cardtbl td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.cardimg{display:flex;align-items:flex-start;gap:6px;min-width:150px}
+.cardimg img{width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--bg);flex:none}
+.cardalt{display:block;color:var(--muted);font-size:11px;max-width:170px;line-height:1.35}
+/* —— 行情站：卡片网格 —— */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input,.toolbar select{max-width:190px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:auto}
+.seg button{border:0;border-radius:0;background:var(--card);padding:6px 12px;font-size:12px}
+.seg button.on{background:var(--soft);color:var(--accent);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.pcard:hover{border-color:#bfdbfe;box-shadow:0 6px 18px rgba(29,78,216,.10);transform:translateY(-1px)}
+.pcard .ph{height:132px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;isolation:isolate}
+.pcard .ph img{width:100%;height:100%;object-fit:contain;background:#fff;display:block;position:absolute;inset:0;z-index:1}
+.ph0{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(135deg,#f8fafc,#eef2f7)}
+.ph0 span{font-size:32px;font-weight:700;color:#c7d2e0;letter-spacing:1px;line-height:1}
+.ph0 b{font-size:10.5px;color:#94a3b8;letter-spacing:.1em;font-weight:600}
+.ph0 i{font-size:10px;color:#b6c0cd;font-style:normal}
+.pcard .ph .noimg{color:#9ca3af;font-size:11px;text-align:center;padding:0 10px}
+.badge{position:absolute;top:8px;left:8px;padding:2px 7px;border-radius:999px;font-size:10.5px;background:rgba(17,24,39,.72);color:#fff}
+.badge.ok{background:rgba(4,120,87,.86)}
+.badge.warn{background:rgba(180,83,9,.86)}
+.pcard .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:0}
+.pcard .bt{font-weight:600;font-size:13px;line-height:1.35;height:35px;overflow:hidden}
+.pcard .meta{color:var(--muted);font-size:11;margin-top:2px;font-size:11px}
+.price3{display:flex;gap:6px;margin-top:9px}
+.price3>div{flex:1;text-align:center;background:var(--bg);border-radius:7px;padding:5px 2px;min-width:0}
+.price3 .k{font-size:10px;color:var(--muted);white-space:nowrap}
+.price3 .v{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;font-size:11px;color:var(--muted)}
+.cap b{color:var(--ok);font-size:13.5px}
+.cap.pl{margin-top:4px;border-top:1px dashed var(--line);padding-top:5px;font-size:11px}
+.cap.pl b{font-size:12.5px}
+.cap b.ok{color:#047857}
+.cap b.bad{color:#b91c1c}
+.pl-ok{color:#047857}
+.pl-bad{color:#b91c1c}
+.spreadbar{height:4px;border-radius:3px;background:var(--bg);margin-top:8px;position:relative;overflow:hidden}
+.spreadbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#60a5fa,#047857)}
+.spark{width:100%;height:180px;background:var(--bg);border:1px solid var(--line);border-radius:8px;display:block}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin:6px 0 0}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media(max-width:860px){main{grid-template-columns:1fr;padding:10px}nav{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px}nav button{white-space:nowrap;width:auto;margin:0}header{padding:10px}}
+.pcard .star{position:absolute;top:8px;right:8px;z-index:3;width:26px;height:26px;border-radius:50%;border:none;background:rgba(255,255,255,.85);color:#9ca3af;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pcard .star.on{color:#f59e0b}
+.pcard .dim{display:flex;gap:8px;font-size:11px;color:#6b7280;margin-top:6px;flex-wrap:wrap}
+.pcard .dim b{color:#111827;font-weight:600}
+.pcard .off{color:#b91c1c}
+.lbl{font-size:12px;color:#6b7280;display:flex;align-items:center;gap:4px}
+.statusbar{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#6b7280;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin-bottom:10px}
+.statusbar b{color:#111827}
+.statusbar .warn{color:#b45309}
+.dim.d2{border-top:1px dashed var(--line);margin-top:5px;padding-top:5px}
+.dim.d2 b{font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:6px 2px;border-bottom:1px solid #f1f5f9;font-size:13px;color:#6b7280}
+.kv span:last-child{color:#111827;font-weight:500;text-align:right}
+/* 数据新鲜度分级点 */
+.fr{display:inline-flex;align-items:center;gap:4px;font-size:10.5px}
+.fr i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.fr-fresh i{background:#059669}.fr-fresh{color:#047857}
+.fr-aging i{background:#d97706}.fr-aging{color:#b45309}
+.fr-stale i{background:#dc2626}.fr-stale{color:#b91c1c}
+.fr-dead i{background:#7f1d1d}.fr-dead{color:#7f1d1d}
+.fr-none i{background:#d1d5db}.fr-none{color:#9ca3af}
+.pcard .fr{margin-left:6px}
+/* 数据质量面板 */
+.dq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.dq h4{margin:0 0 8px;font-size:12.5px;color:#111827;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.dq h4 span{font-weight:400;color:#9ca3af;font-size:11px}
+.dqgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.dqcell{background:var(--bg);border-radius:7px;padding:7px 9px}
+.dqcell .k{font-size:10.5px;color:#6b7280}
+.dqcell .v{font-size:15px;font-weight:600;color:#111827;font-variant-numeric:tabular-nums;margin-top:2px}
+.dqcell .s{font-size:10.5px;color:#9ca3af;margin-top:1px}
+.dqcell.bad .v{color:#b91c1c}.dqcell.ok .v{color:#047857}.dqcell.mid .v{color:#b45309}
+/* 六态数据标签 */
+.st{font-size:10.5px;border-radius:4px;padding:0 4px;white-space:nowrap}
+.st-zero{background:#ecfdf5;color:#047857}
+.st-na{background:#f3f4f6;color:#6b7280}
+.st-notc{background:#fffbeb;color:#b45309}
+.st-err{background:#fef2f2;color:#b91c1c}
+.st-stale{background:#f5f3ff;color:#6d28d9}
+
+    .jd { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .jd-rec { background: #dcfce7; color: #166534; }
+    .jd-mid { background: #fef9c3; color: #854d0e; }
+    .jd-bad { background: #fee2e2; color: #991b1b; }
+    .jd-na { background: #eef2f7; color: #475569; }
+    .jd-ref { background: #e5e7eb; color: #374151; border: 1px dashed #9ca3af; }
+    .banner{margin:8px 0;padding:9px 12px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px;display:block;line-height:1.7}
+    .banner .bh{font-weight:700;margin-bottom:1px}
+    .banner .bm{font-size:12px;color:#b91c1c;opacity:.92;margin-top:3px}
+    .banner b{font-weight:700}
+    .cap-pause{display:inline-block;font-size:12.5px;font-weight:600;color:#6b7280;background:#f1f5f9;border:1px dashed #cbd5e1;border-radius:6px;padding:2px 7px}
+    .cap-why{margin-top:2px;color:#991b1b;line-height:1.35}
+    .banner3{margin:8px 0;display:block;border-radius:9px;overflow:hidden;border:1px solid #e2e8f0}
+    .banner3 .b3{padding:8px 12px;font-size:13px;line-height:1.65;border-bottom:1px solid #e2e8f0}
+    .banner3 .b3:last-child{border-bottom:none}
+    .banner3 .b3>b:first-child{display:block;font-size:12.5px;letter-spacing:.2px;margin-bottom:2px}
+    .b3-run{background:#fef2f2;color:#991b1b;border-left:4px solid #ef4444}
+    .b3-asset{background:#f8fafc;color:#334155;border-left:4px solid #94a3b8}
+    .b3-decision{background:#fffbeb;color:#92400e;border-left:4px solid #f59e0b}
+    .banner3 .muted{opacity:.85}
+    .gr{display:inline-block;width:17px;height:17px;line-height:17px;text-align:center;border-radius:4px;font-size:11px;font-weight:700}
+    .gr-A{background:#dcfce7;color:#166534}.gr-B{background:#e0f2fe;color:#075985}.gr-C{background:#fef9c3;color:#854d0e}.gr-D{background:#fee2e2;color:#991b1b}
+    .jdline { display: flex; align-items: center; gap: 6px; margin: 4px 0 6px; }
+    .jdwhy { font-size: 11px; color: #6b7280; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .smart { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 12px 0; background: linear-gradient(180deg, #fbfdff, #f6f9fc); }
+    .smart .sh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .smart .sh b { font-size: 15px; }
+    .smart .sc { display: flex; gap: 10px; margin: 10px 0 4px; flex-wrap: wrap; }
+    .smart .si { flex: 1; min-width: 100px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff; }
+    .smart .si b { font-size: 20px; display: block; line-height: 1.1; }
+    .smart .si span { font-size: 12px; color: #6b7280; }
+    .smart .srow { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); font-size: 13px; cursor: pointer; }
+    .smart .srow .mo { font-size: 11px; color: #6b7280; font-family: ui-monospace, monospace; }
+    .smart .srow .rk { width: 18px; height: 18px; border-radius: 50%; background: #e0f2fe; color: #0369a1; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+/* ===== 第二轮改造：交易工作台化 ===== */
+.statusline{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12px;color:#6b7280}
+.statusline b{color:#111827;font-variant-numeric:tabular-nums;font-size:14px}
+.statusline .grow{flex:1}
+.statusline .slg{font-size:11px;color:#94a3b8;border-left:1px solid var(--line);padding-left:10px}
+.statusline .slg b{font-size:14px;color:#111827}
+.auto{margin-top:8px;padding:7px 10px;border-left:2px solid #bfdbfe;background:#f8fbff;font-size:12px;color:#374151;line-height:1.6}
+.auto b{color:#1d4ed8}
+.mini{font-size:11px;color:#9ca3af}
+.dqwrap{margin-top:14px}
+.btnlink{background:none;border:0;color:var(--accent);padding:0 2px;font-size:12px}
+.jdbar{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#fbfdff,#f6f9fc);padding:8px 12px;margin-bottom:8px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px}
+.jdbar .cnt{display:flex;gap:12px;flex-wrap:wrap}
+.jdbar .cnt span{color:#6b7280;font-size:12px}
+.jdbar .cnt b{font-size:17px;font-variant-numeric:tabular-nums;margin-right:3px}
+.jdbar .top1{color:#6b7280;font-size:12px;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toolbar.sticky{position:sticky;top:0;z-index:20;background:var(--card);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.adv{display:none;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;margin-bottom:8px;border:1px dashed var(--line);border-radius:8px;background:#fafafa}
+.adv.on{display:flex}
+.adv .lbl{min-width:auto}
+.pcard .ph{height:112px}
+.capbig{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.capbig .k{font-size:11px;color:#6b7280}
+.capbig b{font-size:17px;color:#047857;font-variant-numeric:tabular-nums}
+.cmpbox{position:absolute;top:8px;left:8px;z-index:4;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:6px;font-size:10.5px;padding:1px 5px;display:flex;align-items:center;gap:3px;cursor:pointer}
+.cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;background:#111827;color:#fff;border-radius:12px;padding:8px 12px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:12px;max-width:96vw}
+.cmpbar .it{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e5e7eb}
+.cmpbar button{background:#374151;border-color:#4b5563;color:#fff;padding:4px 9px;font-size:12px}
+.cmpbar button.p{background:#1d4ed8;border-color:#1d4ed8}
+.modal .box.wide{max-width:1180px;width:96vw;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.ws{display:flex;flex-direction:column;max-height:88vh;min-height:0}
+.wsh{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;z-index:5}
+.wsh .top{display:flex;gap:12px;align-items:flex-start}
+.wsh .thumb{width:74px;height:74px;flex:none;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.wsh .thumb img{width:100%;height:100%;object-fit:contain}
+.wsh .nm{flex:1;min-width:0}
+.wsh .nm .t{font-size:15px;font-weight:600;line-height:1.35;max-height:42px;overflow:hidden}
+.wsh .nm .m{font-size:11.5px;color:#6b7280;margin-top:2px}
+.wsh .core{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.wsh .core .c{background:var(--bg);border-radius:8px;padding:5px 10px;min-width:104px}
+.wsh .core .c .k{font-size:10.5px;color:#6b7280}
+.wsh .core .c .v{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.wsh .core .c.big{background:#ecfdf5}
+    .wsh .core .c.pause{background:#f8fafc;border:1px dashed #cbd5e1}
+    .wsh .core .c.pause .k{color:#94a3b8}
+    .wsh .core .c.pause .v{color:#64748b;font-size:13px;font-weight:600}
+.wsh .core .c.big .v{color:#047857}
+.wtabs{display:flex;gap:0;border-bottom:1px solid var(--line);padding:0 16px;background:#fff;position:sticky;top:0;z-index:4}
+.wtabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:9px 12px;font-size:13px;color:#6b7280}
+.wtabs button.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:600}
+.wbody{padding:14px 16px 22px;overflow:auto;flex:1;min-height:0}
+.spark{height:200px}
+.rangebtn{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;margin-left:8px}
+.rangebtn button{border:0;border-radius:0;padding:3px 9px;font-size:11.5px;background:#fff;color:#6b7280}
+.rangebtn button.on{background:var(--soft);color:var(--accent);font-weight:600}
+.cmptbl td,.cmptbl th{white-space:normal}
+.cmprow1{color:#9ca3af;font-size:10px}
+.sev{margin-left:4px}
+.sev-1{background:#f3f4f6;color:#6b7280;border-color:#e5e7eb}
+.sev-2{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.sev-3{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.sev-4{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:16px;z-index:200;background:#111827;color:#fff;border-radius:9px;padding:9px 16px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s}
+.toast.in{opacity:1}
+.skel{background:linear-gradient(90deg,#f1f5f9 25%,#e6ebf2 37%,#f1f5f9 63%);background-size:400% 100%;animation:sk 1.2s infinite;border-radius:8px}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+table.cardtbl td.tcol1{position:sticky;left:0;background:#fff;z-index:2;box-shadow:1px 0 0 var(--line);width:250px;max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.cardtbl th:first-child{width:250px;white-space:nowrap}
+table.cardtbl td.tcol1 .muted{display:inline;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <div class="top">
-    <div class="brand">KR-DEWU <small>中韩二手奢品 · 跨境选品决策平台</small></div>
-    <div id="krnavlinks">
-      <a href="desk.html?v=20261230">运营总览</a><a href="kream.html?v=20261230">行情与采集</a><a href="sources.html?v=20261230">国内货源</a>
-      <a href="verify.html?v=20261230">同款核验</a><a href="decision.html?v=20261230">采购决策</a><i class="navspacer"></i>
-      <a href="procurement.html?v=20261230">采购执行</a><a href="health.html?v=20261230">参数与治理</a>
-    </div>
-  </div>
 
-  <div class="hero">
-    <div class="eyebrow">Pre-owned Luxury · Cross-border Sourcing</div>
-    <h1>以韩国公开行情为基准，对齐国内货源，输出可复核的采购决策</h1>
-    <div class="lede">
-      平台覆盖「行情采集 — 货源比对 — 同款核验 — 决策输出 — 采购执行」全链路。所有指标均取自真实采集页面与核验记录；
-      缺失字段以「未获取」标注并在决策中降级为条件区间，不以估值或模拟数据填补。
-    </div>
-    <div class="meta"><span>真实采集数据</span><span>只读发布快照</span><span>决策口径可追溯</span><span>成本参数可配置</span></div>
-  </div>
-
-  <div class="sec">
-    <h2>当期数据快照</h2>
-    <div class="kpis">
-      <div class="k"><div class="t">行情批次</div><div class="v" id="sBatch">—</div><div class="s" id="sBatchS">读取中</div></div>
-      <div class="k"><div class="t">榜单款数</div><div class="v" id="sCount">—</div><div class="s">按品类与品牌采集</div></div>
-      <div class="k"><div class="t">主图覆盖</div><div class="v" id="sImg">—</div><div class="s">本地缓存，无图不替代</div></div>
-      <div class="k"><div class="t">国内同款记录</div><div class="v" id="sMatch">—</div><div class="s">经核验进入比价</div></div>
-      <div class="k"><div class="t">报价明细覆盖</div><div class="v" id="sQuote">—</div><div class="s">成交 / 求购 / 挂价</div></div>
-      <div class="k"><div class="t">数据口径</div><div class="v" id="sMode" style="font-size:15px">真实采集</div><div class="s">无补猜、无外推</div></div>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>核心能力</h2>
-    <div class="caps">
-      <div class="cap"><b>行情监测</b>
-        <p>按品类、品牌与款数批量采集韩国站榜单及商品页可见字段，形成可追溯的行情批次。</p>
-        <ul><li>品类 / 品牌 / 款数 / 详情深度可选</li><li>成交、求购、卖一、在售分区呈现</li><li>价格时点与历史覆盖按真实采集日计</li></ul>
-        <a class="more" href="kream.html?v=20261230">进入行情与采集 →</a></div>
-      <div class="cap"><b>国内货源比对</b>
-        <p>汇聚得物、闲鱼、转转等平台货源记录，按品牌、成色、价格区间与来源可信度筛选。</p>
-        <ul><li>仅陈列有据可查的记录</li><li>成色统一按「未使用新品」口径</li><li>支持按价格与来源排序</li></ul>
-        <a class="more" href="sources.html?v=20261230">查看货源池 →</a></div>
-      <div class="cap"><b>同款核验</b>
-        <p>同款按链接、尺码、成色、证据四项要素核验，未通过者仅作候选，不参与价差计算。</p>
-        <ul><li>候选 / 待补证 / 已确认 / 已排除四态</li><li>证据缺失进入待补队列</li><li>核验动作全程留痕</li></ul>
-        <a class="more" href="verify.html?v=20261230">进入核验队列 →</a></div>
-      <div class="cap"><b>采购决策</b>
-        <p>以同尺码成交价为基准，叠加物流、报关、结算与周转参数，输出结论与敏感性区间。</p>
-        <ul><li>价差口径与参数来源公开</li><li>参数不全时输出条件区间，不强行结论</li><li>结论可回溯到原始证据</li></ul>
-        <a class="more" href="decision.html?v=20261230">查看决策输出 →</a></div>
-      <div class="cap"><b>采购执行</b>
-        <p>决策通过后生成采购任务，记录执行状态、金额与凭证，实现单品级闭环。</p>
-        <ul><li>任务状态与责任人可查</li><li>执行过程留痕</li><li>与核验结果联动</li></ul>
-        <a class="more" href="procurement.html?v=20261230">进入采购执行 →</a></div>
-      <div class="cap"><b>参数与治理</b>
-        <p>六项成本参数集中配置，数据健康与采集状态集中监测，口径版本可对应到具体批次。</p>
-        <ul><li>物流、报关、结算与周转参数手填留源</li><li>采集频次与失败码可观测</li><li>参数变更记录可审计</li></ul>
-        <a class="more" href="health.html?v=20261230">进入参数与治理 →</a></div>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>线上可办理事项</h2>
-    <div class="scope">
-      <ul>
-        <li><b>可在线提交：</b>六项成本参数（国内物流、出口报关、国际运费、结算天数、售出天数、目标回报率）。提交后生成变更单，约 1 分钟生效，并回写参数来源与提交时间。</li>
-        <li><b>可在线查阅：</b>行情批次与图墙、国内货源记录、同款核验结果、采购结论、参数完整度与数据源状态。</li>
-        <li><b>仅限本机生产台：</b>新批次采集、同款探测与核验确认、采购任务生成、ERP 导出。这些动作依赖本机浏览器登录态与实时抓取，线上快照不发起。</li>
-        <li><b>变更留痕：</b>线上提交的参数变更以变更单形式记录，来源、时间与提交路径可追溯，不覆盖历史批次。</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>业务链路</h2>
-    <div class="flow2">
-      <div class="step"><div class="n">STEP 01</div><div class="h">行情采集</div><div class="d">选定品类、品牌与款数，采集韩国站榜单与商品详情可见字段，形成批次。</div></div>
-      <div class="step"><div class="n">STEP 02</div><div class="h">单品研判</div><div class="d">依据成交、求购、卖一、在售与历史时点，评估单品价格位置。</div></div>
-      <div class="step"><div class="n">STEP 03</div><div class="h">国内同款</div><div class="d">在国内平台检索同款，按平台、成色与价格条件筛选并核对详情。</div></div>
-      <div class="step"><div class="n">STEP 04</div><div class="h">核验与决策</div><div class="d">同款核验通过后叠加成本参数，输出采购结论与敏感性区间。</div></div>
-      <div class="step"><div class="n">STEP 05</div><div class="h">采购执行</div><div class="d">生成采购任务，记录执行状态与凭证，完成单品闭环。</div></div>
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>数据口径与边界</h2>
-    <div class="scope">
-      <ul>
-        <li><b>价格口径：</b>韩国侧为公开榜单卡片标价（韩元），人民币金额按公开中间价换算，仅作金额参考，不参与采购判断。</li>
-        <li><b>价格类型：</b>成交为成交价，求购为买家挂价，卖一为卖家挂价，三者不混用、不互相替代。</li>
-        <li><b>国内口径：</b>仅采用「未使用新品」且有原链接与证据图的记录；成色不明者不进入价差计算。</li>
-        <li><b>缺失处理：</b>未获取字段标注「未获取」，结论降级为条件区间，不以估值或模拟值填补。</li>
-        <li><b>运行边界：</b>线上为发布快照：数据以最近一次真实采集与核验结果为准；采集、核验确认与采购任务在本机生产台执行；成本参数可在线上提交变更单。</li>
-        <li><b>声明：</b>平台输出为选品与成本参考，不构成投资建议或交易承诺。</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="foot">
-    KR-DEWU Platform · 发布快照由真实采集数据生成｜行情来源：韩国站公开榜单页与商品页可见样本｜
-    口径版本 procurement-engine/p0.2 · rule p0-2-2026-12-26<br>
-    生成时间 <span id="sGen">—</span>
-  </div>
-</div>
+<div id="app"></div>
+<div class="modal" id="modal"><div class="box"><div class="row" style="justify-content:space-between"><h2 id="modalTitle">详情</h2><button onclick="closeModal()">关闭</button></div><div id="modalBody"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
-fetch('data/kream_board.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
-  var items=d.items||[], m=d.meta||{};
-  document.getElementById('sBatch').textContent=(m.source_file||'').split('/').pop().replace('kream_rank_raw_','').replace('.json','')||'—';
-  document.getElementById('sBatchS').textContent=m.generated_at?('生成 '+m.generated_at.slice(5,16).replace('T',' ')):'—';
-  document.getElementById('sGen').textContent=m.generated_at||'—';
-  document.getElementById('sCount').textContent=items.length+' 款';
-  var lo=items.filter(function(x){return x.image_local;}).length;
-  document.getElementById('sImg').textContent=lo+' / '+items.length;
-  document.getElementById('sQuote').textContent=items.filter(function(x){return !!x.quote;}).length+' / '+items.length;
-}).catch(function(e){ document.getElementById('sBatchS').textContent='数据读取失败：'+e.message; });
-fetch('data/matches.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
-  var n=0; Object.keys(d||{}).forEach(function(k){ if(k==='meta')return; var v=d[k]; if(Array.isArray(v)) n+=v.length; else if(v&&v.matches) n+=v.matches.length; });
-  document.getElementById('sMatch').textContent=n? (n+' 条'):'—';
-}).catch(function(){ document.getElementById('sMatch').textContent='—'; });
+const PUBLIC_CONFIG = {
+  endpoint: 'https://kr-dewu-selection.app.workbuddy.host',
+  oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+  publishableKey: 'wbpk_krrLbPONXTTKIzL5jLSZnY_mvFn20sSexG97xaiWObJ2N72aJqXqY50',
+};
+const cloud = WorkBuddyCloud.createWorkBuddyCloud(PUBLIC_CONFIG);
+const BUILD_VERSION = '2026.12.26.r8';
+const TABS = [['kream','行情中心'],['overview','运行总览'],['sourcing','货源中心'],['quality','数据质量中心']];
+let session = null, tab = 'kream', cache = {}, loginMode = 'password';
+/* 采集健康度（由 tools/gen_health.py 从本机 guard.log + 批次文件生成后注入；线上单文件版本同样内联） */
+const HEALTH = /*HEALTH_JSON*/ {"generated_at": "2026-12-29 15:29:57", "last_ok_at": "2026-12-29 15:29:34", "consecutive_fail": 77, "attempts_today": 293, "ok_today": 216, "last_batch": {"file": "kream_rank_20261229_152934.json", "items": 3, "at": "2026-12-29 15:29:34"}, "batches_24h": 56, "target_items": 10, "last_probe_log_at": "15:29:57", "plan": {"generated_at": "2026-12-29 15:29:57", "total_skus": 57, "completeness_pct": 19.3, "covered_today": 0, "target_per_day": 3, "need_collect_count": 57, "freshness_dist": {"fresh": 30, "aging": 0, "stale": 0, "expired": 27}, "next_batch_plan": ["1080908", "1123814", "445290", "178311", "290399", "290425", "395904", "49490", "54611", "559447"], "blocked": null}} /*END_HEALTH*/;
+const esc = v => v === null || v === undefined ? '' : String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dash = v => v === null || v === undefined || v === '' ? '<span class="tag warn">缺失</span>' : esc(v);
+const num = v => v === null || v === undefined || v === '' ? '<span class="tag warn">缺失</span>' : Number(v).toLocaleString('zh-CN');
+const fmt = v => v ? esc(String(v).replace('T',' ').slice(0,19)) : '<span class="tag warn">缺失</span>';
+const val = id => document.getElementById(id)?.value?.trim() || null;
+const isPhone = v => /^1\d{10}$/.test(v);
+const cred = v => isPhone(v) ? { phone: v } : { email: v };
+
+async function q(t, sel='*') {
+  const { data, error } = await cloud.database.from(t).select(sel);
+  if (error) throw new Error(error.message || '云端查询失败');
+  return data || [];
+}
+const TABLES = ['products','price_snapshots','records','evidence_files','capture_runs','tasks','pairs','collections','domestic_sources','match_candidates','profit_results'];
+async function loadAll() {
+  const entries = await Promise.all(TABLES.map(async t => [t, await q(t).catch(() => [])]));
+  cache = Object.fromEntries(entries);
+}
+function table(headers, rows, emptyText='无数据') {
+  if (!rows.length) return '<div class="empty">' + emptyText + '</div>';
+  return '<div class="tablewrap"><table><thead><tr>' + headers.map(h=>'<th>'+h+'</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+}
+function openModal(t, h) {
+  document.getElementById('modalTitle').textContent = t;
+  document.getElementById('modalBody').innerHTML = h;
+  document.getElementById('modal').classList.add('in');
+  const box = document.querySelector('#modal .box');
+  if (box) box.classList.remove('wide');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('in');
+  DT.pk = null;
+  saveUrl({ p: null, dt: null });
+}
+
+function renderLogin() {
+  document.getElementById('app').innerHTML = '<div class="loginbox"><h1>KR-DEWU 中韩选品台</h1><p class="muted small">本机采集 · 云端查看 · 团队共享</p>' +
+    '<label>邮箱或手机号</label><input id="lgId" placeholder="邮箱 / 11位手机号">' +
+    (loginMode === 'password' ? '<label>密码</label><input id="lgPwd" type="password">' : '<label>验证码</label><input id="lgCode" placeholder="6位验证码"><button onclick="sendCode()">获取验证码</button>') +
+    '<div class="row" style="margin:10px 0"><button onclick="loginMode=\'password\';renderLogin()">密码登录</button><button onclick="loginMode=\'otp\';renderLogin()">验证码登录</button></div>' +
+    '<div id="lgErr" class="err"></div><button class="primary" style="width:100%" onclick="submitLogin()">登录</button></div>';
+}
+let pendingOtp = null;
+async function sendCode() {
+  const id = val('lgId'); if (!id) return;
+  const r = await cloud.auth.sendOtp(cred(id));
+  document.getElementById('lgErr').textContent = r.error ? r.error.message : '验证码已发送';
+  if (!r.error) pendingOtp = { ...cred(id), ...r.data };
+}
+async function submitLogin() {
+  const id = val('lgId'), err = document.getElementById('lgErr'); err.textContent = '';
+  try {
+    if (loginMode === 'password') {
+      const r = await cloud.auth.signInWithPassword({ ...cred(id), password: val('lgPwd') });
+      if (r.error) { err.textContent = '账号或密码错误'; return; }
+      session = r.data;
+    } else {
+      const r = await cloud.auth.verifyOtp({ ...pendingOtp, token: val('lgCode') });
+      if (r.error) { err.textContent = r.error.message; return; }
+      session = r.data;
+    }
+    await loadAll(); renderShell();
+  } catch (e) { err.textContent = e?.message || '登录失败'; }
+}
+function renderShell() {
+  document.getElementById('app').innerHTML = '<header><div><h1>KR-DEWU 中韩选品台</h1><div class="sub">面向中国买手的韩国二手奢侈品行情与采购决策台 · 数据每分钟可追溯</div></div>' +
+    '<div class="row" style="margin:0"><span class="mini" title="发布版本标记，用于核对线上与本地是否同一份">v' + BUILD_VERSION + '</span><span class="tag ok">已登录</span><button onclick="refresh()">刷新</button><button onclick="signOut()">退出</button></div></header>' +
+    '<main><nav>' + TABS.map(([k,v]) => '<button class="' + (tab===k?'active':'') + '" onclick="switchTab(\'' + k + '\')">' + v + '</button>').join('') + '</nav><section id="content"></section></main>';
+  renderTab();
+}
+async function refresh() { await loadAll(); renderTab(); }
+async function signOut() { await cloud.auth.signOut(); session = null; cache = {}; renderLogin(); }
+function switchTab(k) { tab = k; document.querySelectorAll('nav button').forEach(b => b.classList.remove('active')); const i = TABS.findIndex(t => t[0] === k); if (i >= 0) document.querySelectorAll('nav button')[i].classList.add('active'); renderTab(); }
+
+// 每个商品取最新一次快照
+function snapHasPrice(s) {
+  return !!s && (Number(s.bid_krw) > 0 || Number(s.ask_krw) > 0 || Number(s.last_sale_krw) > 0);
+}
+/* 每个商品取最新一次「有价格」的快照：同一次采集会写商品层 + 变体层多行，变体行价格为空，
+   若按纯时间去重会把变体行当成最新，导致「有 Bid / 有成交」被误判成未提供 */
+function latestSnap() {
+  const m = {};
+  for (const s of (cache.price_snapshots || [])) {
+    const k = s.product_key;
+    const cur = m[k];
+    if (!cur) { m[k] = s; continue; }
+    const t = String(s.collected_at || ''), ct = String(cur.collected_at || '');
+    const sp = snapHasPrice(s), cp = snapHasPrice(cur);
+    if (t > ct) { if (sp || !cp) m[k] = s; }
+    else if (t === ct && sp && !cp) m[k] = s;
+  }
+  return m;
+}
+const bidOK = s => (s && s.bid_krw !== null && s.bid_krw !== undefined);
+
+async function viewOverview(el) {
+  const rec = cache.records || [], snap = cache.price_snapshots || [], prod = cache.products || [];
+  const runs = (cache.capture_runs || []).slice().sort((a,b)=>String(b.started_at||'').localeCompare(String(a.started_at||'')));
+  const last = runs[0];
+  const ls = latestSnap();
+  const hasBid = Object.values(ls).filter(bidOK).length;
+  const dates = new Set(snap.map(s => String(s.collected_at || '').slice(0,10)).filter(Boolean));
+  const realTasks = (cache.tasks || []).filter(t => t.url && /^https?:/.test(t.url)).length;
+  const pairs = (cache.pairs || []).length;
+  const profit = (cache.profit_results || []).length;
+  el.innerHTML = '<h2>① 运行总览</h2>' +
+    '<div class="note">本阶段目标：KREAM 与得物各 30 款 × 连续 7 天。下面三项硬指标决定「本阶段能否给出买卖结论」。</div>' +
+    '<div class="grid">' +
+      '<div class="kpi"><div class="v">' + prod.length + '</div><div class="l">在库商品</div></div>' +
+      '<div class="kpi"><div class="v">' + hasBid + '</div><div class="l">有真实 Bid 的款</div></div>' +
+      '<div class="kpi"><div class="v">' + dates.size + '</div><div class="l">有快照的交易日数</div></div>' +
+      '<div class="kpi"><div class="v">' + rec.length + '</div><div class="l">采集记录</div></div>' +
+      '<div class="kpi"><div class="v">' + realTasks + '/60</div><div class="l">真实任务 URL</div></div>' +
+      '<div class="kpi"><div class="v">' + pairs + '</div><div class="l">已确认同款配对</div></div>' +
+    '</div>' +
+    '<div class="note">' + (hasBid >= 3 ? '<span class="tag ok">✅ 已能算</span> 有 bid 的款 ≥3，可出保守售价/净利/上限采购价。' : '<span class="tag warn">❌ 卡点</span> 有 bid 的款不足 3 个，利润结论不成立。') +
+      ' ' + (realTasks >= 10 ? '' : '<span class="tag warn">❌ 卡点</span> 任务清单真实 URL 只有 ' + realTasks + ' 条，选品池不成立。') + '</div>' +
+    '<h3>最近一次采集</h3>' + table(['开始时间','平台','采集款数','状态'],
+      last ? ['<tr><td>' + fmt(last.started_at) + '</td><td>' + dash(last.platform) + '</td><td>' + dash(last.item_count ?? last.records_count) + '</td><td>' + dash(last.status) + '</td></tr>'] : [],
+      '还没有采集运行记录') +
+    '<h3>缺口清单（按当前数据实算）</h3>' + table(['项目','现状','门槛'], [
+      '<tr><td>有 Bid 的款</td><td>' + hasBid + '</td><td>≥3</td></tr>',
+      '<tr><td>快照交易日</td><td>' + dates.size + '</td><td>≥7</td></tr>',
+      '<tr><td>任务 URL</td><td>' + realTasks + '</td><td>60</td></tr>',
+      '<tr><td>同款配对</td><td>' + pairs + '</td><td>≥3</td></tr>',
+      '<tr><td>利润结果</td><td>' + profit + '</td><td>≥3</td></tr>',
+    ]);
+}
+
+// 利润参数：与 collector/profit_card.py 同口径，可在页面「利润参数」里改（存本机 localStorage）
+// 来源分级：官方=已核实平台/税率文件；假设=用户尚未给真实数字，先用保守值
+const PROFIT_META = [
+  {k:'fx',      label:'汇率 1 KRW = ¥',     src:'官方',  step:0.0000001, note:'韩国央行中间价 1 元=199.57 韩元（2026-12-25 取）'},
+  {k:'fee',     label:'KREAM 佣金（含VAT）',  src:'官方',  step:0.001,    note:'USED 卖家 6% + VAT = 6.6%（APR 未确认，先按二手口径）'},
+  {k:'duty',    label:'关税',               src:'官方',  step:0.01,     note:'韩国 HS4202 皮革包 8%'},
+  {k:'vat',     label:'进口 VAT',           src:'官方',  step:0.01,     note:'10%'},
+  {k:'outVat',  label:'销项 VAT',           src:'官方',  step:0.01,     note:'10%（售价含税口径）'},
+  {k:'ded',     label:'进口VAT 可抵扣比例',   src:'待核实', step:0.05,     note:'1.0=全抵。必须由进口主体持合法完税凭证才成立，未核实前不要当零成本'},
+  {k:'dom',     label:'国内物流 ¥/件',       src:'假设',  step:1,        note:'用户待给真实数字'},
+  {k:'exp',     label:'出口报关 ¥/件',       src:'假设',  step:1,        note:'用户待给真实数字'},
+  {k:'intl',    label:'国际运费 ¥/件',       src:'假设',  step:1,        note:'用户待给真实数字'},
+  {k:'other',   label:'其他前置 ¥/件',       src:'假设',  step:1,        note:'用户待给真实数字'},
+  {k:'roc',     label:'目标周期回报',        src:'假设',  step:0.01,     note:'15%，用于反解上限采购价'},
+  {k:'ictThr',  label:'个别消费税起征(KRW)', src:'官方',  step:1,        note:'CIF 每件超 200 万韩元'},
+  {k:'ict',     label:'个别消费税',          src:'官方',  step:0.01,     note:'20%'},
+  {k:'edu',     label:'教育税（×个别消费税）', src:'官方',  step:0.01,     note:'30%'},
+];
+const PROFIT_DEFAULT = {fx:0.0050108, fee:0.066, duty:0.08, vat:0.10, ded:1.0, outVat:0.10, vatInc:true,
+  dom:30, exp:50, intl:150, other:50, roc:0.15, ictThr:2000000, ict:0.20, edu:0.30};
+const PROFIT = (function () {
+  const saved = (function () { try { return JSON.parse(localStorage.getItem('krdew_profit') || '{}'); } catch (e) { return {}; } })();
+  const p = Object.assign({}, PROFIT_DEFAULT, saved);
+  for (const m of PROFIT_META) if (typeof p[m.k] !== 'number' || !isFinite(p[m.k])) p[m.k] = PROFIT_DEFAULT[m.k];
+  return p;
+})();
+function saveProfit(patch) {
+  Object.assign(PROFIT, patch);
+  try { localStorage.setItem('krdew_profit', JSON.stringify(PROFIT)); } catch (e) {}
+  renderTab();
+}
+function resetProfit() {
+  Object.assign(PROFIT, PROFIT_DEFAULT);
+  try { localStorage.removeItem('krdew_profit'); } catch (e) {}
+  closeModal(); renderTab();
+}
+function openProfitParams() {
+  const rowsM = PROFIT_META.map(m =>
+    '<tr><td>' + m.label + '</td>' +
+    '<td><input data-pk="' + m.k + '" value="' + PROFIT[m.k] + '" step="' + m.step + '" style="width:110px;text-align:right"></td>' +
+    '<td><span class="tag ' + (m.src === '官方' ? 'ok' : (m.src === '假设' ? 'warn' : 'err')) + '">' + m.src + '</span></td>' +
+    '<td class="small muted">' + m.note + '</td></tr>').join('');
+  openModal('利润参数（可改，存本机）',
+    '<div class="small muted" style="margin-bottom:8px">口径与 <b>collector/profit_card.py</b> 一致；「官方」= 已核实费率/税率，「假设」= 你的真实数字还没给，先用保守值，「待核实」= 需要进口主体与完税凭证才能成立。改完只影响本页测算，不改采集与上传。</div>' +
+    '<div class="tablewrap"><table><thead><tr><th>参数</th><th>当前值</th><th>来源</th><th>说明</th></tr></thead><tbody>' + rowsM + '</tbody></table></div>' +
+    '<div class="row" style="margin-top:10px"><button onclick="(function(){var patch={};document.querySelectorAll(\'[data-pk]\').forEach(function(i){var v=Number(i.value);if(isFinite(v))patch[i.dataset.pk]=v;});saveProfit(patch);closeModal();})()">保存并重算</button>' +
+    '<button onclick="resetProfit()">恢复默认</button></div>');
+}
+function capNet(purchase, rev, p) {
+  const base = purchase + p.intl;
+  const duty = base * p.duty;
+  const cifKrw = p.fx > 0 ? base / p.fx : 0;
+  const ict = cifKrw > p.ictThr ? Math.max(0, (base + duty - p.ictThr * p.fx) * p.ict) : 0;
+  const edu = ict * p.edu;
+  const impVat = (base + duty + ict + edu) * p.vat;
+  const nonDed = impVat * (1 - p.ded);
+  const grossVat = p.vatInc ? rev * p.outVat / (1 + p.outVat) : rev * p.outVat;
+  const outVat = Math.max(0, grossVat - impVat * p.ded);
+  const capital = purchase + p.dom + p.exp + p.intl + duty + nonDed + ict + edu + p.other;
+  return {net: rev - (capital + rev * p.fee + outVat), capital: capital, outVat: outVat};
+}
+// 反解「最高可采购价(CNY)」：外层迭代销项实缴、内层二分采购价（含个别消费税非线性分段）
+function maxPurchase(saleKrw, p) {
+  p = p || PROFIT;
+  const n = Number(saleKrw);
+  if (!(n > 0)) return null;
+  const rev = n * p.fx;
+  let purchase = 0;
+  for (let i = 0; i < 10; i++) {
+    const cur = capNet(purchase, rev, p);
+    const capAllow = (rev * (1 - p.fee) - cur.outVat) / (1 + p.roc);
+    if (capAllow <= 0) return 0;
+    let lo = 0, hi = Math.max(rev * 2, 1000);
+    for (let j = 0; j < 60; j++) {
+      const mid = (lo + hi) / 2;
+      if (capNet(mid, rev, p).capital < capAllow) lo = mid; else hi = mid;
+    }
+    const next = (lo + hi) / 2;
+    if (Math.abs(next - purchase) < 1e-4) { purchase = next; break; }
+    purchase = next;
+  }
+  return purchase;
+}
+const cny = (v, digits) => (v === null || v === undefined) ? '<span class="tag warn">—</span>'
+  : '<b>' + Number(v).toFixed(digits || 0) + '</b>';
+
+const MK = { q:'', brand:'', sort:'score', sort2:'trade', view:'cards', bidOnly:false, minSpread:0, maxCap:'', favOnly:false, purchase:'',
+  /* 第二轮新增：研判结论筛选 / 高级筛选 / 折叠状态 / 表头排序 */
+  jd:'', minTrade:0, maxAge:0, maxCv:0, minCap:'', hasImg:false, advOpen:false, dqOpen:false, topOpen:false, noteOpen:false };
+/* 正向利润：给定假设采购价（元），按 PROFIT 口径算净利与周期回报（GPT 评审第二优先级） */
+function profitOf(r, purchaseCny) {
+  const saleKrw = r.last || r.bid;
+  if (!saleKrw || !purchaseCny) return null;
+  const rev = Number(saleKrw) * PROFIT.fx;
+  const c = capNet(Number(purchaseCny), rev, PROFIT);
+  const upfront = c.capital;   /* 资金占用 = 采购 + 国内物流 + 报关 + 国际运费 + 关税 + 不可抵VAT + 消费税 + 教育税 + 其他 */
+  return { rev, net: c.net, capital: c.capital, outVat: c.outVat,
+    roi: upfront > 0 ? c.net / upfront * 100 : null,
+    days: 44, saleKrw: Number(saleKrw) };
+}
+const FAV_KEY = 'krdewu_fav_v1';
+
+function favs() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch (e) { return []; } }
+const FAVM_KEY = 'krdewu_fav_meta_v1';
+function favMeta() { try { return JSON.parse(localStorage.getItem(FAVM_KEY) || '{}'); } catch (e) { return {}; } }
+function toggleFav(pk, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const a = favs();
+  const i = a.indexOf(pk);
+  const m = favMeta();
+  const sn = (latestSnap() || {})[pk] || {};
+  if (i >= 0) { a.splice(i, 1); delete m[pk]; }
+  else {
+    a.push(pk);
+    /* 观察列表记加入时点价，回来能看出「加入后价格有没有往有利方向走」（GPT 第三轮 TOP4） */
+    const rr = kreamRows().find(x => x.p.product_key === pk);
+    m[pk] = { at: new Date().toISOString(), bid: sn.bid_krw != null ? Number(sn.bid_krw) : null, last: sn.last_sale_krw != null ? Number(sn.last_sale_krw) : null, cap: null,
+      qty: rr && rr.bidQty != null ? rr.bidQty : null, jd: rr ? judgeOf(rr).label : null };
+  }
+  localStorage.setItem(FAV_KEY, JSON.stringify(a));
+  localStorage.setItem(FAVM_KEY, JSON.stringify(m));
+  renderTab();
+}
+
+function recOf(pk) {
+  const rs = cache.records || [];
+  return rs.find(r => r.product_key === pk) || rs.find(r => ('KREAM:' + r.product_id) === pk) || null;
+}
+
+function rawOf(p) {
+  const rec = recOf(p.product_key);
+  return (rec && rec.raw_json) ? rec.raw_json : {};
+}
+
+function kreamRows() {
+  const ls = latestSnap();
+  const fm = favs();
+  return (cache.products || []).filter(p => p.platform === 'KREAM').map(p => {
+    const s = ls[p.product_key] || {};
+    const rec = recOf(p.product_key) || {};
+    const raw = rawOf(p);
+    const bid = bidOK(s) ? Number(s.bid_krw) : null;
+    const ask = s.ask_krw ? Number(s.ask_krw) : null;
+    const last = s.last_sale_krw ? Number(s.last_sale_krw) : null;
+    const retail = raw.retail_price_krw ? Number(raw.retail_price_krw) : (rec.retail_price ? Number(rec.retail_price) : null);
+    const tcount = (raw.trade_count != null) ? Number(raw.trade_count) : (s.trade_count != null ? Number(s.trade_count) : (rec.trade_count ? Number(rec.trade_count) : null));
+    const watch = (raw.likes_card != null) ? Number(raw.likes_card) : (s.watch_count != null ? Number(s.watch_count) : null);
+    const reviews = (raw.reviews_card != null) ? Number(raw.reviews_card) : null;
+    const usedLow = raw.used_lowest_krw ? Number(raw.used_lowest_krw) : null;
+    const chg = raw.price_change && raw.price_change.pct != null ? Number(raw.price_change.pct) : null;
+    const img = p.image_ref || raw.image_url || raw.image || null;
+    const bo = (raw.bid_by_option && typeof raw.bid_by_option === 'object') ? raw.bid_by_option : {};
+    const depth = Object.keys(bo).map(k => ({
+      option: k,
+      min: bo[k] && bo[k].min_krw != null ? Number(bo[k].min_krw) : null,
+      max: bo[k] && bo[k].max_krw != null ? Number(bo[k].max_krw) : null,
+      count: bo[k] && bo[k].count != null ? Number(bo[k].count) : 0
+    })).sort((a, b) => (b.min || 0) - (a.min || 0));
+    const bidQty = depth.reduce((acc, t) => acc + t.count, 0);
+    /* 成交记录去重：同一笔成交被每天重复采集时，不能重复计成多笔（GPT 评审指出的缺陷） */
+    const tAll = Array.isArray(raw.trade_rows) ? raw.trade_rows : [];
+    const tSeen = {};
+    const trs = tAll.filter(t => {
+      const k = String(t.trade_date || '') + '|' + String(t.option_key || '') + '|' + String(t.price_krw == null ? '' : Number(t.price_krw));
+      if (tSeen[k]) return false; tSeen[k] = 1; return true;
+    });
+    const tp = trs.map(t => Number(t.price_krw)).filter(v => v > 0);
+    const tAvg = tp.length ? Math.round(tp.reduce((acc, v) => acc + v, 0) / tp.length) : null;
+    const tSd = tp.length > 1 ? Math.sqrt(tp.reduce((acc, v) => acc + Math.pow(v - tAvg, 2), 0) / tp.length) : null;
+    const cv = (tSd != null && tAvg) ? tSd / tAvg * 100 : null;
+    const tMin = tp.length ? Math.min.apply(null, tp) : null;
+    const tMax = tp.length ? Math.max.apply(null, tp) : null;
+    const latestTrade = trs.map(t => t.trade_date).filter(Boolean).sort().pop() || null;
+    const d7 = latestTrade ? trs.filter(t => t.trade_date && Math.abs((new Date(latestTrade) - new Date(t.trade_date)) / 86400000) <= 6).length : null;
+    const prem = (last && retail) ? (last / retail - 1) * 100 : null;
+    const updatedAt = s.collected_at || p.latest_collected_at;
+    /* 六态：Bid 与 Ask 缺失原因分开标 */
+    const bs = raw.bid_status;
+    const bidState = bid != null ? 'ok' : (bs === 'OK' ? 'err' : (bs ? 'err' : 'notc'));
+    const askState = ask != null ? 'ok' : 'na';
+    const lastState = last != null ? 'ok' : 'na';
+    const fh = fieldAges(p.product_key);
+    return { p, s, rec, raw, bid, ask, last, retail, tcount, watch, reviews, usedLow, chg, img,
+      depth, bidQty, tierN: depth.length, tAvg, tMin, tMax, cv, d7, latestTrade, prem, tradeN: tp.length,
+      tradeNraw: tAll.length, dupN: tAll.length - trs.length, bidState, askState, lastState, fh, fr: freshness(updatedAt),
+      capCons: bid ? maxPurchase(bid) : null,
+      capMid: last ? maxPurchase(last) : null,
+      spread: (ask && bid) ? ask - bid : null,
+      spreadPct: (ask && bid && ask) ? (ask - bid) / ask * 100 : null,
+      fav: fm.indexOf(p.product_key) >= 0,
+      updated: s.collected_at || p.latest_collected_at };
+  });
+}
+
+function judgeOf(r) {
+  /* 智能研判：六个维度分开给分，缺数据的维度不计分并降低置信度，绝不按 0 计。
+     返回 score(0-100，仅在可得维度上归一)、conf(可得权重占比)、label、why(可追溯理由)。 */
+  const dims = [];
+  const add = (name, w, v, why) => dims.push({ name, w, v, why });
+
+  /* 1) 买侧深度 25：Bid 是否存在、比最近成交低多少、挂单厚度 */
+  if (r.bid != null) {
+    const off = (r.last != null && r.last > 0) ? (r.bid / r.last - 1) * 100 : null;
+    let v = 12;
+    if (off != null) v = off <= -15 ? 25 : off <= -8 ? 21 : off <= 0 ? 16 : off <= 8 ? 10 : 6;
+    const depthNote = (r.bidQty || 0) >= 3 ? '，求购挂单 ' + r.bidQty + ' 条/' + r.tierN + ' 档' : '';
+    add('买侧深度', 25, Math.min(25, v), off == null
+      ? '有 Bid 但无成交价可对比' + depthNote
+      : 'Bid 比最近成交' + (off <= 0 ? '低 ' : '高 ') + Math.abs(off).toFixed(1) + '%' + depthNote);
+  } else {
+    add('买侧深度', 25, null, r.bidState === 'err' ? 'Bid 获取异常（非 0）' : '平台未提供 Bid');
+  }
+
+  /* 2) 流动性 20：近 7 日去重成交 + 累计成交 */
+  if (r.d7 != null || r.tcount != null) {
+    let v = 0;
+    if (r.d7 != null) v += r.d7 >= 3 ? 12 : (r.d7 >= 1 ? 7 : 2);
+    if (r.tcount != null) v += r.tcount >= 500 ? 8 : (r.tcount >= 100 ? 5 : 3);
+    const bits = [];
+    if (r.d7 != null) bits.push('近 7 日 ' + r.d7 + ' 笔去重成交');
+    if (r.tcount != null) bits.push('累计成交 ' + r.tcount + ' 笔');
+    add('流动性', 20, Math.min(20, v), bits.join(' · '));
+  } else add('流动性', 20, null, '无成交样本');
+
+  /* 3) 价格稳定性 15：成交样本变异系数，越低越稳 */
+  if (r.cv != null) {
+    add('价格稳定性', 15, r.cv <= 5 ? 15 : (r.cv <= 10 ? 11 : (r.cv <= 20 ? 6 : 2)), '样本波动 ±' + r.cv.toFixed(1) + '%');
+  } else add('价格稳定性', 15, null, '成交样本不足 2 笔');
+
+  /* 4) 买卖价差 15：Ask 与 Bid 的差距 */
+  if (r.spreadPct != null) {
+    add('买卖价差', 15, r.spreadPct >= 15 ? 15 : (r.spreadPct >= 8 ? 11 : (r.spreadPct >= 3 ? 7 : 3)), '价差 ' + r.spreadPct.toFixed(1) + '%');
+  } else add('买卖价差', 15, null, '缺 Ask 或 Bid');
+
+  /* 取必要字段中最差的时间（GPT 第六轮 P0：字段级新鲜度） */
+  const stJ = stateOf(r);
+  const h = stJ.h;
+
+  /* 5) 利润空间 15：保守售价（Bid）下的上限采购 */
+  if (r.capCons != null) {
+    add('利润空间', 15, r.capCons >= 8000 ? 15 : (r.capCons >= 5000 ? 12 : (r.capCons >= 2500 ? 8 : 4)),
+      (h != null && h > 6 ? '当时（' + Math.round(h) + ' 小时前）可出 ¥' : '保守售价下最多出 ¥') + Math.round(r.capCons).toLocaleString('zh-CN') + (h != null && h > 6 ? '（历史值，不可执行）' : ''));
+  } else add('利润空间', 15, null, '无可用售价');
+
+  /* 6) 数据新鲜度 10 */
+  if (h != null) {
+    add('数据新鲜度', 10, h <= 2 ? 10 : (h <= 6 ? 7 : (h <= 24 ? 4 : 0)),
+      '距采集 ' + (h < 1 ? Math.round(h * 60) + ' 分钟' : Math.round(h) + ' 小时'));
+  } else add('数据新鲜度', 10, null, '无采集时间');
+
+  const wSum = dims.reduce((a, d) => a + d.w, 0);
+  const avail = dims.filter(d => d.v != null);
+  const wAvail = avail.reduce((a, d) => a + d.w, 0);
+  const got = avail.reduce((a, d) => a + d.v, 0);
+  const score = wAvail ? Math.round(got / wAvail * 100) : 0;
+  const conf = Math.round(wAvail / wSum * 100);
+  /* 时效闸门（GPT 第三轮 TOP1）：过期数据不得输出可执行的买入结论。
+     0-2h 正常执行；2-6h 标注稍旧；6-24h 降级「历史参考」；>24h「数据失效」。 */
+  let label = '证据不足', cls = 'na', gate = null;
+  if (conf >= 55) {
+    if (h == null) { label = '无采集时间'; cls = 'na'; }
+    else if (h > 24) { label = '数据失效'; cls = 'ref'; gate = '采集已超 ' + Math.round(h) + ' 小时，不用于实时采购决策'; }
+    else if (h > 6) {
+      label = score >= 55 ? '历史参考' : '回避';
+      cls = score >= 55 ? 'ref' : 'bad';
+      gate = '历史参考 · ' + Math.round(h) + ' 小时前采';
+    }
+    else if (h > 2) {
+      label = score >= 55 ? '观察·稍旧' : '回避';
+      cls = score >= 55 ? 'mid' : 'bad';
+      gate = '稍旧 · ' + Math.round(h) + ' 小时前采，需人工确认';
+    }
+    else if (score >= 72) { label = '推荐买入'; cls = 'rec'; }
+    else if (score >= 55) { label = '可观察'; cls = 'mid'; }
+    else { label = '回避'; cls = 'bad'; }
+  }
+  const strong = avail.slice().sort((a, b) => (b.v / b.w) - (a.v / a.w)).slice(0, 2).map(d => d.why);
+  const missing = dims.filter(d => d.v == null)[0];
+  const weakDim = avail.slice().sort((a, b) => (a.v / a.w) - (b.v / b.w))[0];
+  const shortBoard = missing ? ('缺 ' + missing.why) : (weakDim && weakDim.v < weakDim.w * 0.5 ? ('短板 ' + weakDim.why) : null);
+  const why = strong.join(' · ') + (shortBoard ? ' · ' + shortBoard : '') + (gate ? ' · ' + gate : '');
+  return { score, conf, label, cls, dims, why, gate, h };
+}
+/* 字段级采集时间（GPT 第六轮 P0）：从快照表反查 Bid / Ask / 成交各自最近一次出现时间，
+   避免"整体 1 小时、成交却 20 小时"被统一放行 */
+function fieldAges(pk) {
+  const out = { bid: null, ask: null, last: null };
+  const arr = (cache.price_snapshots || []).filter(s => s.product_key === pk);
+  const put = (k, iso) => {
+    const f = freshness(iso);
+    if (f.h == null || !Number.isFinite(f.h) || f.h < 0) return;
+    if (out[k] == null || f.h < out[k]) out[k] = f.h;
+  };
+  for (const s of arr) {
+    if (bidOK(s)) put('bid', s.collected_at);
+    if (s.ask_krw) put('ask', s.collected_at);
+    if (s.last_sale_krw) put('last', s.collected_at);
+  }
+  return out;
+}
+/* 统一数据状态机（GPT 第四轮 TOP1，第六轮 P0/P1 修订）：
+   0-2h FRESH 可执行 / 2-6h AGING 稍旧不可自动推荐 / 6-24h STALE 历史参考 / >24h INVALID 失效
+   决策取必要字段（Bid / Ask / 成交）中最差的时间；时间不可验证一律 INVALID */
+function stateOf(r) {
+  if (!r) return { k: 'INVALID', label: '无数据', h: null, capOk: false, fh: {} };
+  const fh = r.fh || {};
+  const fallback = (r.fr && r.fr.h != null) ? r.fr.h : null;
+  const have = [];
+  if (r.bid != null) have.push(fh.bid != null ? fh.bid : fallback);
+  if (r.ask != null) have.push(fh.ask != null ? fh.ask : fallback);
+  if (r.last != null) have.push(fh.last != null ? fh.last : fallback);
+  const has = have.length;
+  if (r.bidState === 'err' || r.askState === 'err' || r.lastState === 'err') return { k: 'INVALID', label: '字段获取异常', h: null, capOk: false, fh };
+  if (has === 0) {
+    const fb0 = (r.fr && r.fr.h != null && Number.isFinite(r.fr.h) && r.fr.h >= 0) ? r.fr.h : null;
+    if (fb0 == null) return { k: 'INVALID', label: '无可用价格', h: null, capOk: false, fh };
+    if (fb0 > 24) return { k: 'INVALID', label: '数据失效（>24h）· 三项价格均缺', h: fb0, capOk: false, fh };
+    if (fb0 > 6) return { k: 'STALE', label: '过期（' + Math.round(fb0) + 'h）· 三项价格均缺', h: fb0, capOk: false, fh };
+    return { k: 'PARTIAL', label: '三项价格均缺（' + Math.round(fb0) + 'h 前采集）', h: fb0, capOk: false, fh };
+  }
+  const worst = Math.max.apply(null, have);
+  if (!Number.isFinite(worst) || worst < 0) return { k: 'INVALID', label: '采集时间不可验证', h: null, capOk: false, fh };
+  if (worst > 24) return { k: 'INVALID', label: '数据失效（>24h）', h: worst, capOk: false, fh };
+  if (worst > 6) return { k: 'STALE', label: '过期（' + Math.round(worst) + 'h）', h: worst, capOk: false, fh };
+  if (has < 2) return { k: 'PARTIAL', label: '字段不全（' + has + '/3）', h: worst, capOk: false, fh };
+  if (has < 3) return { k: 'PARTIAL', label: '部分字段缺失（' + has + '/3）', h: worst, capOk: false, fh };
+  if (worst > 2) return { k: 'AGING', label: '稍旧（' + Math.round(worst) + 'h，需人工确认）', h: worst, capOk: false, fh };
+  return { k: 'FRESH', label: '可执行', h: worst, capOk: true, fh };
+}
+/* 采购计算权限（GPT 第六轮 P0）：不只看时间，逐项校验字段有效 / 字段新鲜 / 来源可证 / 样本达标 */
+function canCalculate(r) {
+  const st = stateOf(r);
+  if (!st.capOk) return false;
+  if (![r.bid, r.ask, r.last].every(v => v == null || (Number.isFinite(Number(v)) && Number(v) > 0))) return false;
+  if (!r.updated) return false;
+  if ((r.tradeN || 0) < 1) return false;
+  return true;
+}
+/* 证据等级 A/B/C/D —— 等级代表证据质量，不只是字段数量（GPT 第六轮 P1） */
+function gradeOf(r) {
+  const st = stateOf(r);
+  const has = [r.bid != null, r.ask != null, r.last != null].filter(Boolean).length;
+  const tN = r.tradeN || 0;
+  if (st.k === 'INVALID' || st.k === 'STALE') return { g: 'D', why: '数据过期或失效，只能看历史' };
+  if (st.k === 'AGING') return { g: 'B', why: '数据稍旧（2-6h），不作可执行' };
+  if (has === 3 && tN >= 3 && (r.d7 || 0) >= 1 && r.cv != null) return { g: 'A', why: '三档价齐 + 去重成交 ≥3 且近 7 日仍有成交' };
+  if (has === 3 && tN >= 3) return { g: 'B', why: '成交样本全在 7 日以前，时效不足' };
+  if (has === 3) return { g: 'B', why: '三档价齐但成交样本 <3' };
+  if (has === 2) return { g: 'B', why: '缺 1 项关键价' };
+  return { g: 'C', why: '关键价缺 2 项以上' };
+}
+function capCell(r, big) {
+  const st = stateOf(r), ok = canCalculate(r);
+  if (r.capCons == null) return big ? '—' : '<span class="st st-na">无可用售价</span>';
+  const val = '¥' + Math.round(r.capCons).toLocaleString('zh-CN');
+  if (!ok) {
+    return '<span class="cap-pause">暂停计算</span>' + (big ? '' :
+      ' <span class="mini">历史 Bid 上限 ' + val + ' · ' + esc(String(r.updated || '').replace('T', ' ').slice(11, 16) || '无时间') + '</span>');
+  }
+  return big ? val : '<b class="pl-ok">' + val + '</b>';
+}
+/* 卡片「查看数据源状态 →」跳到三层状态条第①层（GPT 第六轮 B 项：让买手知道是链路断了，不是单款旧） */
+function scrollToBanner() {
+  const b = document.querySelector('.banner3, .banner');
+  if (b && b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return false;
+}
+function buyScore(r) { return judgeOf(r).score; }
+
+function pidOfR(r) {
+  return (r && r.p) ? (r.p.product_id || String(r.p.product_key || '').split(':')[1] || '') : '';
+}
+function hasImgOf(r) {
+  return !!(typeof IMG_MAP !== 'undefined' && pidOfR(r) && IMG_MAP[pidOfR(r)]) || !!(r && r.img) || !!(r && r.p && r.p.image_ref);
+}
+function mkFilter(rows) {
+  let out = rows.slice();
+  const q = String(MK.q || '').trim().toLowerCase();
+  if (q) out = out.filter(r => [r.p.model_code, r.p.title_kr, r.p.title_en, r.p.brand, r.p.product_id, r.p.product_key].join(' ').toLowerCase().includes(q));
+  if (MK.brand) out = out.filter(r => (r.p.brand || '') === MK.brand);
+  if (MK.bidOnly) out = out.filter(r => r.bid);
+  if (MK.jd) out = out.filter(r => judgeOf(r).cls === MK.jd);
+  if (MK.minSpread) out = out.filter(r => (r.spreadPct == null ? -1 : r.spreadPct) >= MK.minSpread);
+  if (String(MK.maxCap).trim() !== '') { const mc = Number(MK.maxCap); if (!isNaN(mc) && mc > 0) out = out.filter(r => r.capCons != null && r.capCons <= mc); }
+  if (String(MK.minCap).trim() !== '') { const mn = Number(MK.minCap); if (!isNaN(mn) && mn > 0) out = out.filter(r => r.capCons != null && r.capCons >= mn); }
+  if (MK.minTrade) out = out.filter(r => (r.tradeN || 0) >= MK.minTrade);
+  if (MK.maxAge) out = out.filter(r => r.fr && r.fr.h != null && r.fr.h <= MK.maxAge);
+  if (MK.maxCv) out = out.filter(r => r.cv != null && r.cv <= MK.maxCv);
+  if (MK.hasImg) out = out.filter(hasImgOf);
+  if (MK.favOnly) out = out.filter(r => r.fav);
+  const scored = out.map(r => { const j = judgeOf(r); return Object.assign({}, r, { score: j.score, jd: j }); });
+  const sorters = {
+    score: (a, b) => b.score - a.score,
+    edge: (a, b) => (b.spreadPct == null ? -999 : b.spreadPct) - (a.spreadPct == null ? -999 : a.spreadPct),
+    cap: (a, b) => (b.capCons == null ? -1 : b.capCons) - (a.capCons == null ? -1 : a.capCons),
+    fresh: (a, b) => String(b.updated || '').localeCompare(String(a.updated || '')),
+    bid: (a, b) => (b.bid == null ? -1 : b.bid) - (a.bid == null ? -1 : a.bid),
+    trade: (a, b) => (b.tcount == null ? -1 : b.tcount) - (a.tcount == null ? -1 : a.tcount),
+    d7: (a, b) => (b.d7 == null ? -1 : b.d7) - (a.d7 == null ? -1 : a.d7),
+    depth: (a, b) => (b.bidQty || 0) - (a.bidQty || 0),
+    cv: (a, b) => (a.cv == null ? 999 : a.cv) - (b.cv == null ? 999 : b.cv),
+    profit: (a, b) => {
+      const P = Number(MK.purchase);
+      if (!P) return 0;
+      const x = profitOf(a, P), y = profitOf(b, P);
+      return (y ? y.net : -1e9) - (x ? x.net : -1e9);
+    },
+    roi: (a, b) => {
+      const P = Number(MK.purchase);
+      if (!P) return 0;
+      const x = profitOf(a, P), y = profitOf(b, P);
+      return (y && y.roi != null ? y.roi : -1e9) - (x && x.roi != null ? x.roi : -1e9);
+    }
+  };
+  const primary = sorters[MK.sort] || sorters.score;
+  const second = MK.sort2 && MK.sort2 !== MK.sort ? sorters[MK.sort2] : null;
+  return scored.sort((a, b) => primary(a, b) || (second ? second(a, b) : 0));
+}
+
+const IMG_MAP = {
+  "114689": "https://kream-phinf.pstatic.net/MjAyNjEwMjNfMTI1/MDAxNzkyNzM2NjI0MzM5.mX4MMP_E4R_ImY9BP2WTAFGwARsZKfEwwGg70i5nWKog.SfHOGSYjBZ1uEXcQ4MCrzsiGe9miqtPKPJF2gN3wNHgg.PNG/a_6051b24e6b1d437c8fcb2b5c0c5305f5.png?cors=w_production_984444",
+  "136084": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjQ3/MDAxNzUzODg4NzcxMzI1.7jXSqjkzqIhPXfqO41d9Z2h8PkpyvnLm-mCnf3vXBdkg.lEjhOsdVoxX-gwpQa81FaVTIYmDB7WwpG9T54yctwqQg.PNG/a_cb9c1f5062c74931af7177547228cb90.png?cors=w_production_984444",
+  "145624": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfNjMg/MDAxNzUzOTA1NTU3NDI2.hXRwsxFfqsw2z4zJm1IM-nBHzey4EFJV-psLQT4lZeUg.Umj0dJtp6MhUUeTfbDcx70ral65snG_yFakFerscmuQg.PNG/a_ad8bae4427e449989968513805fade1f.png?cors=w_production_984444",
+  "146443": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjgx/MDAxNzUzOTAyMjgyMzI3.hfEoIwuPbA_jjIZV5nfoHQf7lSHceZDnGHxhdfUvotog.hG5J8qBGw5rQqo-CkLHzI3RV7KwpgnIAIz9eAj3x65gg.PNG/a_5b5cc1bc014f485d829a91d0cad18260.png?cors=w_production_984444",
+  "146445": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjY1/MDAxNzUzOTAzODY4OTI3.heExjjlkQlbV9wpkRnIO6vJ_D6feS5R5PticIC60_T0g.aJF4ASLyM_5z_aNDHzkcILpzE1KIhd3Ty-eE9Wnwkg0g.PNG/a_6d030c90f1cc42ceaf5af5fa2a4dd664.png?cors=w_production_984444",
+  "178311": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTkz/MDAxNzUzOTAyODc1NzU0.uGt1kzH4zXmvx_RboT4UmScxBXsw60B0wzQufxEsuYcg.WO2Wjmq0HYeNux621QC-3ihQIA8NSOMNkTcFk4tC8zQg.PNG/a_aaa3bdd7a1444e3392286b19d60e97b6.png?cors=w_production_984444",
+  "190590": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjQ1/MDAxNzUzOTA2OTU5NzYw.Fv9h2eYftJxilGQNvOvC2IodJdSZrkeoz_ZcbuJ2kBkg.MRVtM2scEOB9Y8OcOdn0YzC-3KR0hpClzQFwydud7g4g.PNG/a_53b2d67a4eb04ac8a903fd5f03fce576.png?cors=w_production_984444",
+  "196880": "https://kream-phinf.pstatic.net/MjAyNjA4MjVfMjEy/MDAxNzg3NjQ1Nzg5NDg3.C0lPhvXsTlwzwJLYp9lD90g9CvkIexGW-HwN3eFMjVIg.vmQz2ktl4IsKqOae52nGhgrFaHYX_WnXsqpiorruj5Qg.PNG/a_580dada978a74c77ad3a4a55299d25e2.png?cors=w_production_984444",
+  "246868": "https://kream-phinf.pstatic.net/MjAyNTAzMDdfMjgw/MDAxNzQxMzM4ODEyNDc2.S5xfyI6_UuHf76oLCSjVCRqgteCM-OFMzg7BzSwJD-4g.7GeoAl9oASZWh8stFIzKZJCGtqrTqCRIUPCFVK0uEUUg.PNG/a_f2ea8dd654cc4854a1188bcee53fa89d.png?cors=w_production_984444",
+  "249182": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjg0/MDAxNzUzOTA0OTkxMDI3.ZrE10Iiiqh2je7RBB_bHDGFmBdkS9Oh4o4Yih-06hGYg.69o76jeCTNDHBhJdo4TwoM9zkPGmjmMir1d9C-gSJ94g.PNG/a_32f9c90f53864fd08d1f8bf827450a05.png?cors=w_production_984444",
+  "290399": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTU3/MDAxNzUzOTA3OTk2OTMy.xVd5j15oZseYa0YYza0JrVdFa0hfLiRqnqWctFe0e0kg.uJZu0pXVBoeOksY9DqmVikVkMH5GX4XOxHLe_C_vGn0g.PNG/a_83d62e0520804cfcb92a3d65a804b31c.png?cors=w_production_984444",
+  "290425": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfOTMg/MDAxNzUzOTA3MjA2NDA1.cZ0mZ2HKsZmfYJyPgCACe4EM8K4TamYhli4WFyjPpycg.ityMUOPrixg4ezj_9tebl0aI4FFkQo1U09z3IzusxwIg.PNG/a_c3880ebafa6341dda6728ca0eadb1ba3.png?cors=w_production_984444",
+  "349988": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTgw/MDAxNzUzOTA3ODUzNDEy.ezTNmnaJPSoE4QadmnthAjaj3eGFN-wwmk16xQmHx9Ig.nKrZ0X6aWIC0asBf0OxgsADrwFeB4cDCzaYJCRQpZyYg.PNG/a_522adc46c4094a449d7a784ac4600cc1.png?cors=w_production_984444",
+  "36784": "https://kream-phinf.pstatic.net/MjAyNTA3MzBfMTc3/MDAxNzUzODY2NDI3OTcy.oin7QBwlB6SzBD5ao8x4nBIZ1Rn93i9hLvCcODcz84gg.G0B6PluaI8tPFv_VAqfKn4tOEuseGyn_3czuUNoQLiwg.PNG/a_dea5ae4885404a7181f60551e333b959.png?cors=w_production_984444",
+  "375693": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTgx/MDAxNzUzOTE1NzI3MjQ3.FFZ0bkTPhjE--GKP31UkSO7BaIpnJm6xGqwFoXNwEcgg.PRIN5FVQZ3p8LK-_2aGzqCJn_pmu9GByyjkCJlUKg5wg.PNG/a_6975291d0f8844efad2de858ebf0f673.png?cors=w_production_984444",
+  "386887": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfNTUg/MDAxNzUzODg5MTk1Mzk4.19QwrYzKS5LOIzz5oe40hn7OEqJcAiUPLIAjfbqTZG4g.nIIeHZRVO2Dy31L2eC-XV41bTR4whcfDLjo34w2vcmQg.PNG/a_f8375de2d74b480e963212d2c554c3ca.png?cors=w_production_984444",
+  "395904": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTMw/MDAxNzUzOTA4MTM0NjM5.EKoDUxQ761e6wdIuKP0CaAi4xa78QU4YWOxROGqPnsgg.6lfrENqE_27MUBnvhuxlfuZxsTouo8E2QIx1UjQvmCwg.PNG/a_eda33a7bb9894336a3e65b95553ac508.png?cors=w_production_984444",
+  "445315": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTQz/MDAxNzUzODk2MDQ5MjQ4.evwK_eeSSOl7FAHB26xpDlUX8AQ6fajiabl2qjPmzdUg.sxG-ZbXOiPZ1H8hQtXL44D23M3BrMg8AYEx6e7HZ5qwg.PNG/a_e4f2eb7412914c8b8b5f62fed697625c.png?cors=w_production_984444",
+  "46016": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjIz/MDAxNzUzOTA2Nzk4NDE2.YNVUUhV7aHs5gOcL6PTyJCVqv-fKtNIhiFJ7t9dCgMgg.SvAPLObIZx0jhYcu3eRv8BmO526QMzrpOJueOUwjweIg.PNG/a_8b18cc03608f4080a22fdf55af3f5045.png?cors=w_production_984444",
+  "46018": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTc4/MDAxNzUzOTAwNzQ4MzQ1.MuveKhEmsdjjSOazZonC-Bgs7WcRk0Bw79wVTzmKvx0g.PMgcOzzqleSH_s9eanR2eotOjVACFmsfX9jxMU3OMM0g.PNG/a_b572ecc2b4da4e14a50e42211ea9f9c4.png?cors=w_production_984444",
+  "46020": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTQ2/MDAxNzUzOTAyMjcyODY4.HLleUZ-GHYP-gAdLkBkuUC8w6CxerzXQTeMyvqwSnIsg.2cXOwSJcRN6HvrTGUCJfHYfMg8xNgyVoftLF4Z8bcU8g.PNG/a_314fde06eaf64e7283334ad33ccf2bc7.png?cors=w_production_984444",
+  "46023": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTUy/MDAxNzUzOTA2MjE1MTE2._GHPXWqLcfH0Mzspi6sMjrXb-Ap_aIyFiTDeUoxDTGMg.NMAatyzvFmvsaMhPm79Zdkr8w-l9PwzSKQcHRU_R9S8g.PNG/a_6e6756c248d345769098e6baac868bab.png?cors=w_production_984444",
+  "46025": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfOSAg/MDAxNzUzOTAxMTQxOTgw.-v268cCy0HUBCILtMjXwUxx2xLEgJgDL-TBG-cHL08Qg.j_agn1cgE1tG2szjLy5vGbgdlsTGfP6URTQKbhin9osg.PNG/a_c5434aa16ea14ccc9b7018d74e2da5b0.png?cors=w_production_984444",
+  "46027": "https://kream-phinf.pstatic.net/MjAyNTA4MTlfMjU0/MDAxNzU1NTg4NTM2NTE0.8VyJvafelfy8nLdNdQTeXs2EiSNUbQ17XZzbWlPa3ucg.OcCUB1wNaUGnRvpwjVYrw2NOq-baqVwwHsB1aA2EJCog.PNG/a_ea0a23d04eb649bba26e5fd6086d3f2a.png?cors=w_production_984444",
+  "465439": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfNDgg/MDAxNzUzOTA2MDU3OTk2.OIPbuCD_wKnIUVsSvANKH8fZkv6WbWmI3vGeh7F7-xkg.uSd2uLOaUqd5c7Aa49JAVw-0cXEoFiE8H0JoS7brzxYg.PNG/a_b73bc189c9fc41b29b35d08e27e0ef96.png?cors=w_production_984444",
+  "49489": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjU4/MDAxNzUzOTA1NTU3ODYy.vet5qhMC3KYM8THFTRXJ-JNiXTX0QM7pVY2KywCD6UYg.Hf5iWAF-ZF2bvDET682i8_-veBBH-tgJBupxp4lmPhAg.PNG/a_aba6f028eb5d466e8969ab9d5553372e.png?cors=w_production_984444",
+  "49490": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfODMg/MDAxNzUzOTA1NTE1MDEz._uyXryV8ade8monI6FlpFgx1tYNLJhnZz5nCXtTCAoAg.dtRfF6h1pKO1N-0PKJA812ML6QVXbtXIv0k_RSBXq4kg.PNG/a_e8481d2fa30d4235b7ea4d035eb91f76.png?cors=w_production_984444",
+  "49493": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfNDUg/MDAxNzUzOTAwOTQ1Nzk5._xKUiir8-EVIFbk0dUuo-Vd4e32haT0M85ml6EVSxsog.61N3wLQwNMYay-jPcMzIrHPAWbudUND-xgNkFcx39zsg.PNG/a_c7c9eb62dbb24e938a884b2477971829.png?cors=w_production_984444",
+  "49494": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjA1/MDAxNzUzOTAwMzkzMTk1.lK5gZFrb6UKNec3sj35u2yL0E_u7glH-K5u58r8ISHYg.d6-apk9W4c0BPKMSA5dzQ3ic8W1vi66RkgT003fMTk8g.PNG/a_34ecf7d805c94bc4b51dff5616506de3.png?cors=w_production_984444",
+  "49566": "https://kream-phinf.pstatic.net/MjAyNTA3MzBfMTU5/MDAxNzUzODY5MDk4OTAy.9UYlGpOKLq1xFLHXxw8bN-vvD7zswob392oU2zqRlEkg.3H73_nSJC52uz8k7tlZHdiC1OviEeXsLRhd0_g-1EUcg.PNG/a_7716f95801d74c77abe25cbad65547f1.png?cors=w_production_984444",
+  "49567": "https://kream-phinf.pstatic.net/MjAyNTA3MzBfMjc2/MDAxNzUzODY5MzQxMTIz.7csLfUR2fa6J1busNcxjxLIasVZ62npkcb0pohHAC4Mg.fnt3xeI6GvksVQp0FYFkAEtE2GLfdnghrjTVb-6qfTUg.PNG/a_0afd03ab58624fa08a51356e5d72b5b6.png?cors=w_production_984444",
+  "49848": "https://kream-phinf.pstatic.net/MjAyNTA4MTlfODEg/MDAxNzU1NTg5MDI5NzA5.N5aCC_dhGznZqeKbhHx8xPDci5ZQY-W6AXRZYmKcgDAg.cHOD8Ney0IrJYoE35dJi8HwTaPXwtHRKPTTpzTqNlzAg.PNG/a_e4692ff142c44fc69ad20e90102e522c.png?cors=w_production_984444",
+  "50524": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTcg/MDAxNzUzOTAxMzgyMzA0.UjhqLoO8-sx5No8Bhe3_j8ozQH9SCfym6MDcFjgHYjcg.ug5NxZQssgIrGv7zhAoHVu69ApFcEoYgpjcMDyTQ7_wg.PNG/a_6f335be527da46c6891dab1c5758ecab.png?cors=w_production_984444",
+  "50525": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTk0/MDAxNzUzOTAwNjQ1MTY4.MLXByXKHmIsaomCjHCYGWg2zP6DORCuFuGWtxCLgqGEg.I9Uhg5p6rCBBseHpsjWcrelpLxo0Rma5VvEQ8i8nNL0g.PNG/a_b67acedd757642eab0141639829b090b.png?cors=w_production_984444",
+  "526431": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfNzMg/MDAxNzUzOTAzNTMxNjcz.hqna1DLgX0ZzYo30O8YeHY0boECFti6hhmffHv_tNtAg.o1Fp9NEGSTW1Lb6MY0UtdbtHNb8OfFBH4geeiNyP1N8g.PNG/a_49979fd742eb4bc7b1b43550a1dd8bff.png?cors=w_production_984444",
+  "526450": "https://kream-phinf.pstatic.net/MjAyNTA1MjhfMTg5/MDAxNzQ4NDIzMjgxNTEx.msc37R9U_ftlPbxfb1Z1hwJ9gsBsZaNqKxE1IR8tjKEg.VTHm7MjwlBAT9d9jHmtOcer2JEyW7HNwb2hHUqz0cpEg.PNG/a_c1e5df8ae69d4e7b97645b4dbd2580c1.png?cors=w_production_984444",
+  "54611": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMjEy/MDAxNzUzOTAzMDM0ODg2.hSc2W15qf_Hx5W2TX5qTqY_lkntRZ154pEG8iMTqn0Mg.NSVSQoEX8AnApDpWnCLSNIuxnA6I2DyH-A1Qunnfr-gg.PNG/a_21b540195fa64d9ea92a17bfa657a880.png?cors=w_production_984444",
+  "559447": "https://kream-phinf.pstatic.net/MjAyNTA3MThfNDMg/MDAxNzUyODI3Mjg2MTg1.i9pQJzxcRlNCMLvQA1VxF_ipKQMVjRqTCNpU1fIzQlgg.yZgZEpZTH3vhHrQNoy8dGIZ1uD6CbiTzd9bjz6wYv5cg.PNG/a_5c446147ecae4f4b902ef4ab9dfd983f.png?cors=w_production_984444",
+  "58877": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfMTE5/MDAxNzUzOTA0NDgxOTAz.bqAwQ4ojsOd3-7Gov5IpU1IrUvTueyktyuUOkgVRBWMg.JmlppzxWzPQtbyFHfNNlxRH2agEhBQsWswMLZnjgM6Ug.PNG/a_0043f0b9eccb4c079761c180a604fed5.png?cors=w_production_984444",
+  "599558": "https://kream-phinf.pstatic.net/MjAyNjAzMjNfMTU4/MDAxNzc0MjQzNzE4Nzc2.dcD-kTo8t7fMybZL0RT5ve93iUGzEM9DrzxN9CUstOsg.DPep8MqOnR4c4sCXrAO8-YlRVhIwv2NacVjDZ3zDBkog.PNG/a_1b780dea8a0442838c565540be73d5c4.png?cors=w_production_984444",
+  "690589": "https://kream-phinf.pstatic.net/MjAyNTExMTdfMjEz/MDAxNzYzMzQ4Mzc0ODQ1.tdtQ4SLFPxrVGBFywxFhh12mXoPzg5dvqtitH_ztTLMg.ZD87R9KnqOk_i8MswGqry1zoep0KxMcYD11FQv7-65wg.PNG/a_ce06cf82e5834eddbc6984f3d14488aa.png?cors=w_production_984444",
+  "745674": "https://kream-phinf.pstatic.net/MjAyNTEyMjZfMjI2/MDAxNzY2NzMzMTU4OTEx.Paz7AjxrR9Z45fvUbids57BRV935YD6F1sw12cIfKXog.UYEOR-N-0-fno0CXJ1TzzsFPMJFC9-fYQt8Hg75gZ_Yg.PNG/a_d0d2319272594ad5b6a9ddbb853ed52a.png?cors=w_production_984444",
+  "77449": "https://kream-phinf.pstatic.net/MjAyNTA3MzFfODMg/MDAxNzUzODg5NTQ4NTM4.arQQq_N2X_eT6Xfiv94f8mdm7RCuEXqvrIjcUvTyKvog.p0NwS18aU1pvkQqGgBIdLWuwxH4nS5FipkyEG2-Y7M8g.PNG/a_81932545c8704328acfe035eb347681c.png?cors=w_production_984444",
+  "892464": "https://kream-phinf.pstatic.net/MjAyNjA0MjNfMjM4/MDAxNzc2OTA5NzA4MjUx.BHhtvTfPdylSCwVBd11BEwZsM80Od31BuUcNNXxGj7Eg.lxf3KMe7DFLEg7jV-FSYoYn0db2Yaz-yRjOUB5gLMEsg.PNG/a_edfb003553064a86b90e593dbc64eafc.png?cors=w_production_984444",
+  "893814": "https://kream-phinf.pstatic.net/MjAyNjA0MjNfMjQz/MDAxNzc2OTM0MzMzMjcz.3wZK-bUWbl5uAxr8agPm4ad4ajlOoFy0UBGRz8BwuHog.IrLtrStm-hD9ohGvowFRNL430aOWePOYKAJ_4uyNlvog.PNG/a_27d31c39fad9430b835c65f609e0945e.png?cors=w_production_984444"
+};
+const IMG_PROXY = (u, w) => {
+  if (!u) return null;
+  const t = String(u);
+  const m = t.match(/^https?:\/\/(kream-phinf\.pstatic\.net\/.+)$/);
+  if (!m) return t;
+  return 'https://wsrv.nl/?url=' + encodeURIComponent(m[1]) + '&w=' + (w || 420) + '&output=webp&q=82';
+};
+function imgTag(r, big) {
+  const pid = r.p.product_id || String(r.p.product_key || '').split(':')[1] || '';
+  const remote = IMG_PROXY((typeof IMG_MAP !== 'undefined' && IMG_MAP[pid]) || r.img, big ? 900 : 420);
+  const local = pid ? ('images/' + pid + (big ? '_big' : '') + '.webp') : '';
+  const src = local || remote;
+  if (!src) return '';
+  const fb = remote && local
+    ? ' data-remote="' + esc(remote) + '" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.dataset.remote}else{this.remove()}"'
+    : ' onerror="this.remove()"';
+  return '<img src="' + esc(src) + '"' + (big ? ' fetchpriority="high" decoding="async"' : ' loading="lazy"') + ' referrerpolicy="no-referrer"' + fb + '>';
+}
+/* ===== 数据新鲜度（GPT 评审要求的 data_freshness 分级）=====
+   0-2h 新鲜 / 2-6h 稍旧 / 6-24h 过期 / >24h 不可用于实时采购决策
+   阈值是业务约定，不是平台官方标准 */
+function freshness(atIso) {
+  if (!atIso) return { h: null, cls: 'fr-none', txt: '无采集时间', short: '无时间' };
+  const t = new Date(String(atIso).replace(' ', 'T')).getTime();
+  if (isNaN(t)) return { h: null, cls: 'fr-none', txt: '时间无效', short: '无效' };
+  const h = (Date.now() - t) / 3600000;
+  if (h <= 2) return { h, cls: 'fr-fresh', txt: '新鲜（≤2h）', short: '新鲜' };
+  if (h <= 6) return { h, cls: 'fr-aging', txt: '稍旧（2-6h）', short: '稍旧' };
+  if (h <= 24) return { h, cls: 'fr-stale', txt: '过期（6-24h）', short: '过期' };
+  return { h, cls: 'fr-dead', txt: '已超 24h，不可用于实时采购决策', short: '超24h' };
+}
+function frTag(atIso) {
+  const f = freshness(atIso);
+  const hh = f.h == null ? '' : (f.h < 1 ? Math.max(1, Math.round(f.h * 60)) + '分钟' : Math.round(f.h) + '小时');
+  return '<span class="fr ' + f.cls + '" title="' + esc(f.txt) + '"><i></i>' + (hh ? hh + '前·' : '') + esc(f.short) + '</span>';
+}
+/* ===== 六态数据标签（区分 真实零 / 平台未提供 / 未采集 / 异常 / 过期）===== */
+function stateTag(kind, text) {
+  const m = { zero: ['st-zero', text || '0（确认为零）'], na: ['st-na', text || '—（平台未提供）'],
+    notc: ['st-notc', text || '未采集'], err: ['st-err', text || '获取异常'], stale: ['st-stale', text || '已过期'] };
+  const v = m[kind] || m.na;
+  return '<span class="st ' + v[0] + '">' + esc(v[1]) + '</span>';
+}
+const kfmt = v => (v == null || v === '') ? '—' : Number(v).toLocaleString('zh-CN');
+const kwan = v => (v == null) ? '—' : (v >= 10000 ? (v / 10000).toFixed(v >= 100000 ? 0 : 1) + '万' : String(v));
+
+function priceCard(r) {
+  const j = r.jd || judgeOf(r);
+  const tag = imgTag(r, false);
+  const ph = '<div class="ph0"><span>' + esc(String(r.p.brand || 'K').slice(0, 1)) + '</span><b>' + esc(String(r.p.brand || 'KREAM').toUpperCase()) + '</b><i>暂无图</i></div>' + tag;
+  const badge = r.bid ? '<span class="badge ok" style="top:auto;bottom:8px;left:8px">有 Bid</span>' : '<span class="badge warn" style="top:auto;bottom:8px;left:8px">无 Bid</span>';
+  const star = '<button class="star' + (r.fav ? ' on' : '') + '" onclick="toggleFav(\'' + esc(r.p.product_key) + '\', event)">' + (r.fav ? '★' : '☆') + '</button>';
+  const cmpOn = CMP.indexOf(r.p.product_key) >= 0;
+  const cmp = '<label class="cmpbox" onclick="event.stopPropagation()"><input type="checkbox" ' + (cmpOn ? 'checked' : '') +
+    ' onchange="toggleCmp(\'' + esc(r.p.product_key) + '\',this.checked)">对比</label>';
+  const capTxt = r.capCons == null ? '—' : '¥' + Math.round(r.capCons).toLocaleString('zh-CN');
+  const sp = r.spreadPct == null ? '—' : r.spreadPct.toFixed(1) + '%';
+  const w = r.spreadPct == null ? 0 : Math.max(0, Math.min(100, r.spreadPct / 30 * 100));
+  const offPct = (r.retail && r.bid) ? (r.bid / r.retail * 100).toFixed(0) + '%' : null;
+  const chgHtml = (r.chg == null || Math.abs(r.chg) < 0.05) ? '' : ' <span class="' + (r.chg >= 0 ? 'off' : '') + '">' + (r.chg >= 0 ? '↑' : '↓') + Math.abs(r.chg).toFixed(1) + '%</span>';
+  return '<div class="pcard" onclick="openKreamDetail(\'' + esc(r.p.product_key) + '\')">' +
+    '<div class="ph">' + ph + badge + star + cmp + '</div>' +
+    '<div class="bd">' +
+      '<div class="bt" title="' + esc(r.p.title_kr || r.p.title_en || '') + '">' + esc(r.p.title_kr || r.p.title_en || r.p.model_code || '未命名') + '</div>' +
+      '<div class="meta">' + esc(r.p.brand || '') + ' · ' + esc(r.p.model_code || r.p.product_id || '') +
+        (function (g) { return ' <span class="gr gr-' + g.g + '" title="证据等级：' + esc(g.why) + '">' + g.g + '</span>'; })(gradeOf(r)) + '</div>' +
+      '<div class="jdline"><span class="jd jd-' + j.cls + '">' + j.label + (j.conf < 55 ? ' ' + j.conf + '%' : (j.cls === 'ref' ? ' 历史分 ' + j.score : ' ' + j.score)) + '</span>' + frTag(r.updated) + '</div>' +
+      '<div class="jdwhy">' + esc(String(j.why || '').slice(0, 62)) + '</div>' +
+      '<div class="price3">' +
+        '<div><div class="k">求购 Bid</div><div class="v">' + (r.bid != null ? kfmt(r.bid) : (r.bidState === 'notc' ? '<span class="st st-notc">未采集</span>' : '<span class="st st-na">未提供</span>')) + '</div></div>' +
+        '<div><div class="k">最近成交</div><div class="v">' + kfmt(r.last) + '</div></div>' +
+        '<div><div class="k">出售 Ask</div><div class="v">' + (r.ask != null ? kfmt(r.ask) : '<span class="st st-na">未提供</span>') + '</div></div>' +
+      '</div>' +
+      '<div class="spreadbar"><i style="width:' + w + '%"></i></div>' +
+      '<div class="capbig"><div style="max-width:58%"><div class="k">上限采购 · 保守售价</div>' +
+        (canCalculate(r) ? '<b>' + capTxt + '</b>'
+          : (r.capCons == null ? '<span class="st st-na">无可用售价</span>'
+            : '<div><span class="cap-pause">暂停计算</span></div><div class="mini">历史 Bid 上限 ' + capTxt + ' · ' + esc(String(r.updated || '').replace('T', ' ').slice(11, 16)) + '</div>'
+              + '<div class="mini cap-why">原因：实时数据源连接异常（' + esc(stateOf(r).label) + '），不能用于采购决策 · <a href="#" class="btnlink" onclick="event.stopPropagation();scrollToBanner()">查看数据源状态 →</a></div>')) + '</div>' +
+        '<div style="text-align:right;white-space:nowrap"><div class="k">价差 ' + sp + '</div>' +
+        (r.spreadPct == null ? '' : '<div class="mini">' + (r.chg == null || Math.abs(r.chg) < 0.05 ? '较上次无变化' : '较上次 ' + (r.chg >= 0 ? '↑' : '↓') + Math.abs(r.chg).toFixed(1) + '%') + '</div>') +
+        '<div class="mini">7 日 ' + (r.d7 == null ? '—' : r.d7 + ' 笔') + ' · 波动 ' + (r.cv == null ? '—' : '±' + r.cv.toFixed(1) + '%') + '</div></div></div>' +
+      (function () {
+        const pf = MK.purchase && String(MK.purchase).trim() !== '' ? profitOf(r, Number(MK.purchase)) : null;
+        if (!pf) return '';
+        const cls = pf.net >= 0 ? 'ok' : 'bad';
+        return '<div class="cap pl"><span>按 ¥' + Math.round(Number(MK.purchase)).toLocaleString('zh-CN') + ' 采购</span>' +
+          '<span>净利 <b class="' + cls + '">' + (pf.net >= 0 ? '+' : '') + Math.round(pf.net).toLocaleString('zh-CN') + '</b>' +
+          ' · 回报 <b class="' + cls + '">' + (pf.roi == null ? '—' : pf.roi.toFixed(1) + '%') + '</b></span></div>';
+      })() +
+      '<div class="dim">' +
+        '<span>挂单 ' + (r.bidQty ? '<b>' + r.bidQty + '</b>/' + r.tierN + ' 档' : '—') + '</span>' +
+        (r.watch != null ? '<span>关注 <b>' + kwan(r.watch) + '</b></span>' : '') +
+        (r.retail != null ? '<span>零售 ' + kfmt(r.retail) + (offPct ? '（Bid 占 <b>' + offPct + '</b>）' : '') + '</span>' : '') +
+      '</div>' +
+    '</div></div>';
+}
+
+/* ===== 行情图表：时间轴等比例 + 阶梯线（Bid/Ask 是报价）+ 成交点 + 范围切换 ===== */
+function tsOf(s) {
+  const t = new Date(String(s.collected_at || '').replace(' ', 'T')).getTime();
+  return isNaN(t) ? null : t;
+}
+/* 同一次采集会写入多行（商品层 + 变体层），变体行价格为空；按采集时刻合并，只留有价格的时刻 */
+function dedupeSnaps(list) {
+  const g = new Map();
+  for (const s of (list || [])) {
+    const k = String(s.collected_at || '').slice(0, 19);
+    if (!k) continue;
+    const b = Number(s.bid_krw) || null, a = Number(s.ask_krw) || null, l = Number(s.last_sale_krw) || null;
+    const cur = g.get(k);
+    if (!cur) { g.set(k, { collected_at: s.collected_at, bid_krw: b, ask_krw: a, last_sale_krw: l, trade_count: s.trade_count, watch_count: s.watch_count }); continue; }
+    cur.bid_krw = (cur.bid_krw && b) ? Math.min(cur.bid_krw, b) : (cur.bid_krw || b);
+    cur.ask_krw = (cur.ask_krw && a) ? Math.min(cur.ask_krw, a) : (cur.ask_krw || a);
+    cur.last_sale_krw = cur.last_sale_krw || l;
+  }
+  return [...g.values()].filter(x => x.bid_krw || x.ask_krw || x.last_sale_krw)
+    .sort((a, b) => String(a.collected_at).localeCompare(String(b.collected_at)));
+}
+function snapIn(snaps, range) {
+  const clean = dedupeSnaps(snaps);
+  if (!range || range === 'all') return clean;
+  const days = Number(range), now = Date.now();
+  return clean.filter(s => { const t = tsOf(s); return t != null && (now - t) <= days * 86400000; });
+}
+function niceStep(x) {
+  if (!(x > 0)) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(x)));
+  const f = x / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+function smartSpark(snaps, trades) {
+  if (!snaps || !snaps.length) return '<div class="empty">还没有价格点：本款暂无可用快照，采集到之后这里会出曲线</div>';
+  const ts = snaps.map(tsOf);
+  const t0 = Math.min.apply(null, ts.filter(Boolean));
+  const tn = Math.max.apply(null, ts.filter(Boolean));
+  const bid = snaps.map(s => s.bid_krw ? Number(s.bid_krw) : null);
+  const ask = snaps.map(s => s.ask_krw ? Number(s.ask_krw) : null);
+  const last = snaps.map(s => s.last_sale_krw ? Number(s.last_sale_krw) : null);
+  const n = snaps.length;
+  const W = 1200, H = 300, PL = 82, PR = 22, PT = 16, PB = 36;
+  const all = bid.concat(ask, last).filter(v => v != null && v > 0);
+  let min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+  if (min === max) { min = min * 0.96; max = max * 1.04; }
+  const step = niceStep(Math.max((max - min) / 4, 1000));
+  min = Math.floor((min - step * 0.4) / step) * step;
+  max = Math.ceil((max + step * 0.4) / step) * step;
+  const span = (tn - t0) || 1;
+  const X = i => PL + (W - PL - PR) * (n > 1 ? (ts[i] - t0) / span : 0.5);
+  const Y = v => PT + (H - PT - PB) * (1 - (v - min) / (max - min));
+  let g = '';
+  for (let v = min; v <= max + 1; v += step) {
+    const yy = Y(v);
+    if (yy < PT - 1 || yy > H - PB + 1) continue;
+    g += '<line x1="' + PL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + yy.toFixed(1) + '" stroke="#eef1f5"/>' +
+      '<text x="10" y="' + (yy + 4).toFixed(1) + '" font-size="11" fill="#9ca3af">' + Math.round(v).toLocaleString('zh-CN') + '</text>';
+  }
+  const stepLine = (data, color, name) => {
+    const pts = [];
+    let prev = null;
+    data.forEach((v, i) => {
+      if (v == null) { prev = null; return; }
+      if (prev != null) pts.push([X(i), Y(prev)]);
+      pts.push([X(i), Y(v)]);
+      prev = v;
+    });
+    if (!pts.length) return '';
+    const poly = pts.length > 1 ? '<polyline fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" points="' +
+      pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') + '"/>' : '';
+    return poly + data.map((v, i) => v == null ? '' :
+      '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.6" fill="' + color + '"><title>' + name + ' ' + Math.round(v).toLocaleString('zh-CN') + '</title></circle>').join('');
+  };
+  const tradePts = (trades || []).map(t => {
+    const d = new Date(String(t.trade_date || '').replace(' ', 'T')).getTime();
+    const p = Number(t.price_krw);
+    if (isNaN(d) || !(p > 0) || d < t0 - 86400000 || d > tn + 86400000) return null;
+    const x = PL + (W - PL - PR) * Math.min(1, Math.max(0, (d - t0) / span));
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + Y(p).toFixed(1) + '" r="3.6" fill="#1d4ed8" opacity=".9"><title>成交 ' + Math.round(p).toLocaleString('zh-CN') + ' · ' + esc(String(t.trade_date || '')) + '</title></circle>';
+  }).filter(Boolean).join('');
+  const fmtT = t => { const d = new Date(t); const mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0'), hh = String(d.getHours()).padStart(2, '0'), mi = String(d.getMinutes()).padStart(2, '0'); return mm + '-' + dd + ' ' + hh + ':' + mi; };
+  const picks = n >= 3 ? [0, Math.floor(n / 2), n - 1] : Array.from({ length: n }, (_, i) => i);
+  const tl = picks.map(i => '<text x="' + X(i).toFixed(0) + '" y="' + (H - 10) + '" font-size="10.5" fill="#9ca3af" text-anchor="' +
+    (i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle')) + '">' + esc(fmtT(ts[i])) + '</text>').join('');
+  const zeroTag = (data, color, name) => data.every(v => v == null) ? '' : '<span><i style="background:' + color + '"></i>' + name + '</span>';
+  return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' + g +
+    stepLine(bid, '#047857', 'Bid') + stepLine(ask, '#b45309', 'Ask') + tradePts + tl + '</svg>' +
+    '<div class="legend">' + zeroTag(bid, '#047857', '求购 Bid（阶梯，报价非成交）') + zeroTag(ask, '#b45309', '出售 Ask（阶梯，报价非成交）') +
+    '<span><i style="background:#1d4ed8"></i>成交点（页面可见样本）</span><span>共 ' + n + ' 个采集时点</span>' +
+    '<span style="margin-left:auto">来源 KREAM 公开页 · 未做插值，缺测时不连线</span></div>';
+}
+
+/* 成交价格分布：只按页面可见的成交样本分箱，样本不足就明说 */
+function volDistSvg(trades) {
+  const rows = (trades || []).filter(t => t && Number(t.price_krw) > 0);
+  if (rows.length < 2) return '<div class="empty" style="padding:16px">成交样本不足 2 笔，无法画价格分布（不补假数据）</div>';
+  /* 样本 <10 笔：直方图会造出「统计专业感」的假象，改为逐笔点图（GPT 第三轮 §C 第二处） */
+  if (rows.length < 10) {
+    const list = rows.slice().sort((a, b) => Number(b.price_krw) - Number(a.price_krw));
+    const lo = Math.min.apply(null, list.map(t => Number(t.price_krw)));
+    const hi = Math.max.apply(null, list.map(t => Number(t.price_krw)));
+    const BW = 1000, BH = 96;
+    const px = v => 24 + (BW - 60) * ((v - lo) / Math.max(1, hi - lo));
+    const nP = list.length;
+    let hiI = 0, loI = 0;
+    list.forEach((t, i) => {
+      if (Number(t.price_krw) > Number(list[hiI].price_krw)) hiI = i;
+      if (Number(t.price_krw) < Number(list[loI].price_krw)) loI = i;
+    });
+    const keyI = new Set([0, nP - 1, hiI, loI]);
+    const pts = list.map((t, i) => {
+      const y = 18 + i * ((BH - 34) / Math.max(1, nP - 1));
+      const cx = px(Number(t.price_krw)).toFixed(1);
+      const lab = '<text x="' + (px(Number(t.price_krw)) + 6).toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" font-size="9.5" fill="#6b7280">' +
+        (Number(t.price_krw) / 10000).toFixed(0) + '万 · ' + esc(String(t.trade_date || '').slice(5)) + '</text>';
+      return '<g><title>' + (Number(t.price_krw) / 10000).toFixed(1) + ' 万韩元 · ' + esc(String(t.trade_date || '').slice(0, 10)) + ' · ' + esc(String(t.option_raw || '—').slice(0, 20)) + '</title>' +
+        '<circle cx="' + cx + '" cy="' + y.toFixed(1) + '" r="' + (keyI.has(i) ? 3.6 : 2.8) + '" fill="' + (keyI.has(i) ? '#1d4ed8' : '#93c5fd') + '"/></g>' +
+        (keyI.has(i) ? lab : '');
+    }).join('');
+    return '<svg class="spark" style="height:110px" viewBox="0 0 ' + BW + ' ' + BH + '" preserveAspectRatio="none">' + pts + '</svg>' +
+      '<div class="legend"><span><i style="background:#1d4ed8"></i>逐笔成交（' + rows.length + ' 笔，样本 &lt;10 用点图不用直方图；默认只标首末与极值，其余悬停查看）</span>' +
+      '<span>区间 ' + (lo / 10000).toFixed(0) + '–' + (hi / 10000).toFixed(0) + ' 万韩元 · 不含未成交挂单</span></div>';
+  }
+  const vals = rows.map(t => Number(t.price_krw)).sort((a, b) => a - b);
+  const min = vals[0], max = vals[vals.length - 1];
+  const bins = 5;
+  const wSpan = Math.max(1, (max - min) / bins);
+  const bucket = Array.from({ length: bins }, () => 0);
+  vals.forEach(v => { const i = Math.min(bins - 1, Math.floor((v - min) / wSpan)); bucket[i]++; });
+  const maxC = Math.max.apply(null, bucket);
+  const BW = 1000, BH = 150, PL = 8, PB = 26;
+  const bw = (BW - PL * 2) / bins;
+  const bars = bucket.map((c, i) => {
+    const h = maxC ? (BH - PB - 12) * (c / maxC) : 0;
+    const x = PL + i * bw + 6, y = BH - PB - h;
+    const lo = Math.round(min + i * wSpan), hi = Math.round(min + (i + 1) * wSpan);
+    return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw - 12).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="#bfdbfe"/>' +
+      '<text x="' + (x + (bw - 12) / 2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" font-size="11" fill="#1d4ed8" text-anchor="middle">' + c + '</text>' +
+      '<text x="' + (x + (bw - 12) / 2).toFixed(1) + '" y="' + (BH - 8) + '" font-size="10" fill="#9ca3af" text-anchor="middle">' + (lo / 10000).toFixed(0) + '-' + (hi / 10000).toFixed(0) + '万</text>';
+  }).join('');
+  return '<svg class="spark" style="height:160px" viewBox="0 0 ' + BW + ' ' + BH + '" preserveAspectRatio="none">' + bars + '</svg>' +
+    '<div class="legend"><span><i style="background:#bfdbfe"></i>成交价格区间（单位万韩元）</span><span>' + rows.length + ' 笔页面可见成交样本</span></div>';
+}
+/* 求购深度：按规格档位的挂单数横向条形，只用真实 count */
+function depthBarsSvg(depth) {
+  const rows = (depth || []).filter(d => d && d.count != null);
+  if (!rows.length) return '<div class="empty" style="padding:16px">本次没有取到求购档位（未采集，不填 0）</div>';
+  const maxC = Math.max.apply(null, rows.map(d => Number(d.count) || 0)) || 1;
+  return '<div>' + rows.map(d => {
+    const p = Math.max(4, (Number(d.count) || 0) / maxC * 100);
+    return '<div style="margin:6px 0"><div class="small" style="display:flex;justify-content:space-between;gap:10px">' +
+      '<span>' + esc(d.option || '—') + ' <span class="muted">' + kfmt(d.min) + '~' + kfmt(d.max) + '</span></span><b>' + d.count + ' 条</b></div>' +
+      '<div class="spreadbar" style="height:8px"><i style="width:' + p.toFixed(1) + '%;background:linear-gradient(90deg,#a7f3d0,#047857)"></i></div></div>';
+  }).join('') + '</div>';
+}
+
+/* ===== 商品详情：专业分析工作区（固定头 + 五个 Tab + 深链）===== */
+let DT = { pk: null, tab: 'chart', range: 'all' };
+function setDT(tab, range) {
+  if (tab) DT.tab = tab;
+  if (range) DT.range = range;
+  openKreamDetail(DT.pk, DT.tab);
+}
+function openKreamDetail(pk, tabOverride) {
+  const r = kreamRows().find(x => x.p.product_key === pk);
+  if (!r) return;
+  DT.pk = pk;
+  if (tabOverride) DT.tab = tabOverride;
+  const j = judgeOf(r);
+  const snapsAll = dedupeSnaps((cache.price_snapshots || []).filter(s => s.product_key === pk));
+  const trades = Array.isArray(r.raw.trade_rows) ? r.raw.trade_rows : [];
+  const rangeOf = { '1': '1D', '7': '7D', '30': '30D', '90': '90D', all: '全部' };
+  const snaps = snapIn(snapsAll, DT.range);
+  const tspan = (function () {
+    const ts = snapsAll.map(s => new Date(String(s.collected_at || '').replace(' ', 'T')).getTime()).filter(x => !isNaN(x));
+    if (!ts.length) return { days: 0, cls: 'err', txt: '无历史：不能判趋势' };
+    const days = (Math.max.apply(null, ts) - Math.min.apply(null, ts)) / 86400000;
+    if (days >= 30) return { days, cls: 'ok', txt: '历史 ≥30 天：可判趋势' };
+    if (days >= 7) return { days, cls: 'warn', txt: '历史 7–30 天：趋势仅初步' };
+    return { days, cls: 'err', txt: '历史 <7 天：不能判趋势' };
+  })();
+  const bigTag = imgTag(r, true).replace('<img ', '<img style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;position:static" ');
+  const core = [
+    ['求购 Bid', r.bid != null ? kfmt(r.bid) : (r.bidState === 'notc' ? '<span class="st st-notc">未采集</span>' : '<span class="st st-na">未提供</span>'), ''],
+    ['最近成交', kfmt(r.last), ''],
+    ['出售 Ask', r.ask != null ? kfmt(r.ask) : '<span class="st st-na">未提供</span>', ''],
+    ['上限采购', r.capCons == null ? '—' : capCell(r, true), canCalculate(r) ? 'big' : 'pause']
+  ].map(c => '<div class="c ' + c[2] + '"><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div></div>').join('');
+  const head = '<div class="wsh"><div class="top">' +
+    '<div class="thumb">' + (bigTag || '<div class="ph0" style="position:static"><b>' + esc(String(r.p.brand || 'KREAM').toUpperCase()) + '</b><i>暂无图</i></div>') + '</div>' +
+    '<div class="nm"><div class="t">' + esc(r.p.title_kr || r.p.model_code || '商品详情') + '</div>' +
+      '<div class="m">' + esc(r.p.brand || '') + ' · ' + esc(r.p.model_code || r.p.product_id || '') + ' · <span class="jd jd-' + j.cls + '">' + j.label +
+        (j.cls === 'ref' ? ' · 历史分 ' + j.score + '（不可执行）' : (j.conf < 55 ? ' 置信度 ' + j.conf + '%' : ' ' + j.score + ' 分')) + '</span> <span class="gr gr-' + gradeOf(r).g + '" title="证据等级">' + gradeOf(r).g + '</span> ' + frTag(r.updated) + '</div>' +
+      '<div class="m" style="margin-top:3px;color:#6b7280">' + esc(String(j.why || '').slice(0, 120)) + '</div></div>' +
+    '<div style="display:flex;gap:6px;flex-direction:column;flex:none">' +
+      '<button class="mini" onclick="toggleFav(\'' + esc(pk) + '\', event)">' + (r.fav ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+      (r.p.product_url ? '<a class="mini" style="text-align:center;border:1px solid var(--line);border-radius:7px;padding:3px 8px" href="' + esc(r.p.product_url) + '" target="_blank" rel="noopener">KREAM ↗</a>' : '') +
+      '<button class="mini" onclick="closeModal()">关闭</button></div>' +
+    '</div><div class="core">' + core + '</div></div>';
+  const tabs = [['chart', '行情分析'], ['book', '订单簿'], ['calc', '采购测算'], ['trades', '成交记录'], ['data', '商品数据']];
+  const tabbar = '<div class="wtabs">' + tabs.map(t => '<button class="' + (DT.tab === t[0] ? 'on' : '') +
+    '" onclick="setDT(\'' + t[0] + '\')">' + t[1] + '</button>').join('') + '</div>';
+  let body = '';
+  if (DT.tab === 'chart') {
+    const rngBtns = Object.keys(rangeOf).map(k => '<button class="' + (DT.range === k ? 'on' : '') + '" onclick="setDT(null,\'' + k + '\')">' + rangeOf[k] + '</button>').join('');
+    body = '<div class="row" style="justify-content:space-between"><div class="small muted">' +
+        '共 ' + snapsAll.length + ' 个时点 · 跨度 ' + tspan.days.toFixed(1) + ' 天 <span class="tag ' + tspan.cls + '">' + tspan.txt + '</span></div>' +
+        '<div class="rangebtn">' + rngBtns + '</div></div>' +
+      (snaps.length ? smartSpark(snaps, trades) : '<div class="empty">该时间范围内没有价格点' +
+        (DT.range !== 'all' ? '（该区间不可用：历史只有 ' + tspan.days.toFixed(1) + ' 天）' : '') + '</div>') +
+      '<div class="auto">' + (function () {
+        const n = snaps.length, dd = tspan.days;
+        const parts = [];
+        parts.push('本款可用 <b>' + n + '</b> 个采集时点、跨度 <b>' + dd.toFixed(1) + '</b> 天；采集按批次进行、<b>间隔不连续</b>，图上平直的线段只表示两次采集之间没取到新值，<b>不代表价格全天稳定</b>，空白段是未采集，不等于没有变化。');
+        if (n < 7 || dd < 7) parts.push('样本不足以判断趋势，' + (dd < 7 ? '历史不足 7 天不判趋势（GPT 硬门槛）' : '时点少于 7 个不做趋势判断') + '。');
+        if (trades.length && trades.length < 10) parts.push('成交样本仅 <b>' + trades.length + '</b> 笔，只作参考，不据此判断市场深度。');
+        if (trades.length >= 10) parts.push('成交样本 <b>' + trades.length + '</b> 笔，可看区间与离散度，仍不代表全量成交。');
+        return parts.join(' ');
+      })() + '</div>' +
+      '<h3>成交价格分布</h3>' + volDistSvg(trades) +
+      '<h3>关键读数</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">' +
+        '<div class="kpi"><div class="l">样本均价</div><div class="v" style="font-size:16px">' + kfmt(r.tAvg) + '</div></div>' +
+        '<div class="kpi"><div class="l">样本区间</div><div class="v" style="font-size:13px">' + kfmt(r.tMin) + ' ~ ' + kfmt(r.tMax) + '</div></div>' +
+        '<div class="kpi"><div class="l">样本波动</div><div class="v" style="font-size:16px">' + (r.cv == null ? '—' : '±' + r.cv.toFixed(1) + '%') + '</div></div>' +
+        '<div class="kpi"><div class="l">近 7 日去重成交</div><div class="v" style="font-size:16px">' + (r.d7 == null ? '—' : r.d7 + ' 笔') + '</div></div>' +
+        '<div class="kpi"><div class="l">买卖价差</div><div class="v" style="font-size:16px">' + (r.spreadPct == null ? '—' : r.spreadPct.toFixed(1) + '%') + '</div></div>' +
+      '</div>' +
+      '<div class="auto">' + (function () {
+        const g = gradeOf(r).g, st = stateOf(r), fh = st.fh || {};
+        const fmtA = v => v == null ? '未知' : (v < 1 ? Math.round(v * 60) + ' 分钟' : Math.round(v) + ' 小时');
+        const L = ['<b>规则结论</b>（证据 ' + g + ' 级 / 数据 ' + st.label + '）'];
+        L.push('字段采集时间：Bid ' + fmtA(fh.bid) + '前 · Ask ' + fmtA(fh.ask) + '前 · 成交 ' + fmtA(fh.last) + '前（采购判断按其中最差一项，不按整体时间）。');
+        if (!canCalculate(r)) L.push('当前<b>不给出可执行采购上限</b>：数据过期、字段缺失或采集时间不可验证，历史值仅供回看。');
+        else L.push('当前可执行采购上限见「采购测算」Tab，按保守口径（最低求购价）计算。');
+        if (r.tradeN == null || r.tradeN < 3) L.push('成交样本不足 3 笔，流动性结论不可靠。');
+        if (r.spreadPct != null && r.spreadPct >= 15) L.push('买卖价差 ' + r.spreadPct.toFixed(1) + '%，高于二手包常见区间，注意是否有隐藏瑕疵或规格差异。');
+        if (r.cv != null && r.cv >= 8) L.push('样本波动 ±' + r.cv.toFixed(1) + '%，价格不稳，宜挂单等待而非追价。');
+        if (r.depth && r.depth.length === 0) L.push('本次未取到求购档位，深度未知，不填 0。');
+        return L.join(' ');
+      })() + '</div>' +
+      '<div class="small muted">口径：Bid 是买家挂出的最高求购价（非成交）；Ask 是最低出售价；成交样本来自 KREAM 页面可见成交记录（每款最多 6 笔），按「成交日 + 规格 + 价格」去重，是样本口径不是全量。历史不足 7 天时不判趋势。</div>';
+  } else if (DT.tab === 'book') {
+    const vars = Array.isArray(r.raw.variants) ? r.raw.variants : [];
+    const varRows = vars.map(v => '<tr><td title="' + esc(v.option_key || v.variant_key || '') + '">' + esc(String(v.option_key || v.variant_key || '').slice(0, 26)) + '</td><td>' + kfmt(v.bid_krw) + '</td><td>' + kfmt(v.last_sale_krw) + '</td><td>' + kfmt(v.ask_krw) + '</td></tr>').join('');
+    const depthRows = (r.depth || []).map(d => '<tr><td title="' + esc(d.option) + '">' + esc(String(d.option || '').slice(0, 26)) + '</td><td>' + kfmt(d.min) + '</td><td>' + kfmt(d.max) + '</td><td><b>' + d.count + '</b></td></tr>').join('');
+    body = '<h3>求购深度（Bid 挂单）</h3>' + depthBarsSvg(r.depth) +
+      (depthRows ? '<div class="tablewrap" style="margin-top:10px"><table class="cardtbl"><thead><tr><th>规格</th><th>最低求购</th><th>最高求购</th><th>挂单数</th></tr></thead><tbody>' + depthRows + '</tbody></table></div>' : '') +
+      (varRows ? '<h3>按规格的价格</h3><div class="tablewrap"><table class="cardtbl"><thead><tr><th>规格</th><th>求购</th><th>成交</th><th>出售</th></tr></thead><tbody>' + varRows + '</tbody></table></div>' : '') +
+      '<div class="small muted" style="margin-top:8px">出售侧（Ask）挂单数量 KREAM 页面未暴露，只给最低出售价，因此标 — 而不填 0；没有 Ask 深度就不会画 Ask 侧深度图（只画实际取得的一侧，不推断市场总深度）。</div>';
+  } else if (DT.tab === 'calc') {
+    const tiers = [
+      ['保守（最低求购价）', r.bid, r.capCons],
+      ['中性（最近成交）', r.last, r.capMid],
+      ['乐观（最高求购价）', r.raw.bid_max_krw, r.raw.bid_max_krw ? maxPurchase(Number(r.raw.bid_max_krw)) : null]
+    ].map(t => '<tr><td>' + t[0] + '</td><td>' + kfmt(t[1]) + '</td><td>' + (t[2] == null ? '—' : '¥' + Math.round(t[2]).toLocaleString('zh-CN')) + '</td></tr>').join('');
+    const P = Number(MK.purchase);
+    const prof = (function () {
+      if (!MK.purchase || isNaN(P) || P <= 0) return '<div class="empty" style="padding:16px">工具栏填写「假设采购价」后，这里出净利与周期回报（当前为空）</div>';
+      const tP = [['保守（最低求购价）', r.bid], ['中性（最近成交）', r.last], ['乐观（最高求购价）', r.raw.bid_max_krw ? Number(r.raw.bid_max_krw) : null]];
+      const rows = tP.map(t => {
+        const x = profitOf({ last: t[1], bid: t[1] }, P);
+        if (!x) return '<tr><td>' + t[0] + '</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>';
+        const allc = x.capital + x.rev * PROFIT.fee + x.outVat;
+        return '<tr><td>' + t[0] + '</td><td>' + kfmt(t[1]) + '</td><td>' + Math.round(x.rev).toLocaleString('zh-CN') + '</td><td>' +
+          Math.round(allc).toLocaleString('zh-CN') + '</td><td><b class="' + (x.net >= 0 ? 'pl-ok' : 'pl-bad') + '">' + (x.net >= 0 ? '+' : '') +
+          Math.round(x.net).toLocaleString('zh-CN') + '</b></td><td><b class="' + (x.net >= 0 ? 'pl-ok' : 'pl-bad') + '">' +
+          (x.roi == null ? '—' : (x.roi >= 0 ? '+' : '') + x.roi.toFixed(1) + '%') + '</b></td></tr>';
+      }).join('');
+      return '<div class="tablewrap"><table class="cardtbl"><thead><tr><th>售价口径</th><th>售价(KRW)</th><th>收入(元)</th><th>全部成本(元)</th><th>净利(元)</th><th>周期回报</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<div class="small muted" style="margin-top:6px">假设采购价 ¥' + Math.round(P).toLocaleString('zh-CN') + '（手动假设，不代表真实国内成交价）；资金占用 44 天。</div>';
+    })();
+    body = '<h3>三档售价 → 最多出价</h3><div class="tablewrap"><table class="cardtbl"><thead><tr><th>口径</th><th>售价(韩元)</th><th>最多出价</th></tr></thead><tbody>' + tiers + '</tbody></table></div>' +
+      '<h3>利润测算</h3>' + prof +
+      '<div class="small muted" style="margin-top:10px">税费口径：KREAM 二手佣金 ' + (PROFIT.fee * 100).toFixed(1) + '%、关税 ' + (PROFIT.duty * 100).toFixed(0) + '%、进口/销项 VAT ' + (PROFIT.vat * 100).toFixed(0) + '%（抵扣比例 ' + (PROFIT.ded * 100).toFixed(0) + '%）、CIF 超 ' + Math.round(PROFIT.ictThr).toLocaleString('zh-CN') + ' 韩元加征个别消费税 ' + (PROFIT.ict * 100).toFixed(0) + '% + 教育税 ' + (PROFIT.edu * 100).toFixed(0) + '%、汇率 1 元=' + (1 / PROFIT.fx).toFixed(2) + ' 韩元；国内物流 ' + PROFIT.dom + ' / 出口报关 ' + PROFIT.exp + ' / 国际运费 ' + PROFIT.intl + ' / 其他 ' + PROFIT.other + '，售出 30 天 + 结算 14 天。可在工具栏「利润参数」修改。</div>';
+  } else if (DT.tab === 'trades') {
+    const all = trades.slice().sort((a, b) => String(b.trade_date || '').localeCompare(String(a.trade_date || '')));
+    body = '<div class="row" style="gap:18px;font-size:12px" class="muted">' +
+        '<span class="muted">可见 ' + all.length + ' 条 · 去重后 ' + (r.tradeN || 0) + ' 笔 · 剔除重复 ' + (r.dupN || 0) + ' 条</span>' +
+        '<span class="muted">最近成交日 ' + esc(r.latestTrade || '—') + '</span></div>' +
+      (all.length ? '<div class="tablewrap" style="max-height:440px"><table class="cardtbl"><thead><tr><th>成交日</th><th>规格</th><th>成交价(KRW)</th><th>原始行</th></tr></thead><tbody>' +
+        all.map(t => '<tr><td>' + esc(t.trade_date || '—') + '</td><td>' + esc(t.option_key || '') + '</td><td>' + kfmt(t.price_krw) + '</td><td class="muted" style="white-space:normal">' + esc(String(t.raw_row || '').slice(0, 60)) + '</td></tr>').join('') +
+        '</tbody></table></div>' : '<div class="empty">本款没有页面可见成交记录（平台未提供或未采集，不填 0）</div>') +
+      '<div class="small muted" style="margin-top:8px">去重规则：同一笔成交被多日重复采集时按「成交日 + 规格 + 价格」去重，近 7 日与样本统计都用去重结果；页面可见样本不等于全量成交。</div>';
+  } else {
+    const infoRows = [
+      ['成交总量', kfmt(r.tcount)], ['关注数', kfmt(r.watch)], ['评论数', kfmt(r.reviews)],
+      ['官方零售价', kfmt(r.retail)], ['二手最低价', kfmt(r.usedLow)],
+      ['近次涨跌', r.chg == null ? '—' : (r.chg >= 0 ? '+' : '') + r.chg.toFixed(1) + '%'],
+      ['Bid 状态', (r.raw && r.raw.bid_status === 'OK') ? '正常（有求购档位）' : (r.raw && r.raw.bid_status ? esc(String(r.raw.bid_status)) : (r.bid ? '有求购值' : '未采集'))],
+      ['采集时间', String(r.updated || '').replace('T', ' ').slice(0, 16)],
+      ['商品链接', r.p.product_url ? '<a href="' + esc(r.p.product_url) + '" target="_blank" rel="noopener">KREAM 页面 ↗</a>' : '—']
+    ].map(x => '<div class="kv"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>').join('');
+    /* 字段级审计：每个数字回答「是什么 / 何时采的 / 从哪来」（GPT 第四轮 TOP3） */
+    const srtA = snapsAll.slice().sort((a, b) => String(a.collected_at || '').localeCompare(String(b.collected_at || '')));
+    const fSnap = srtA[0] || {}, lSnap = srtA[srtA.length - 1] || {};
+    const atTxt = String(r.updated || '').replace('T', ' ').slice(0, 16) || '无时间';
+    const provenance = lSnap.evidence_key || lSnap.source_channel || lSnap.collector_version
+      ? [lSnap.source_channel || 'KREAM 公开页', lSnap.collector_version ? '采集器 ' + lSnap.collector_version : '', lSnap.evidence_key ? '证据 ' + String(lSnap.evidence_key).slice(0, 18) : ''].filter(Boolean).join(' · ')
+      : 'KREAM 公开页（该批次未写证据键）';
+    const fieldRows = [
+      ['求购 Bid', r.bid != null ? kfmt(r.bid) : (r.bidState === 'notc' ? '未采集' : '平台未提供'), atTxt, 'KREAM 商品页 · 求购区最低价（全规格）'],
+      ['出售 Ask', r.ask != null ? kfmt(r.ask) : '平台未提供/未采集', atTxt, 'KREAM 商品页 · 出售区最低价'],
+      ['最近成交', r.last != null ? kfmt(r.last) : '无记录', atTxt, 'KREAM 商品页 · 最近成交区块'],
+      ['求购挂单', r.bidQty != null ? r.bidQty + ' 条 / ' + r.tierN + ' 档' : '本次未取到', atTxt, 'KREAM 求购档位（按规格聚合）'],
+      ['成交样本', (r.tradeN || 0) + ' 笔去重（原始 ' + (r.tradeNraw || 0) + ' 条）', atTxt, 'KREAM 成交记录列表（每款最多 6 条可见）'],
+      ['关注数', r.watch != null ? kfmt(r.watch) : '未采集', atTxt, 'KREAM 商品页'],
+      ['官方零售价', r.retail != null ? kfmt(r.retail) : '未采集', atTxt, 'KREAM 新品标价'],
+    ].map(x => '<tr><td>' + esc(x[0]) + '</td><td style="white-space:nowrap"><b>' + esc(String(x[1])) + '</b></td><td style="white-space:nowrap" class="muted">' + esc(x[2]) + '</td><td class="muted" style="white-space:normal">' + esc(x[3]) + '</td></tr>').join('');
+    body = '<h3>商品数据</h3>' + infoRows +
+      '<h3>字段级来源审计（这张表是验收依据，不是装饰）</h3>' +
+      '<div class="tablewrap"><table class="cardtbl"><thead><tr><th>字段</th><th>当前值</th><th>最近成功采集</th><th>来源与口径</th></tr></thead><tbody>' + fieldRows + '</tbody></table></div>' +
+      '<div class="small muted" style="margin-top:6px">同一次采集写入整行，因此各字段的采集时间相同；' +
+      '证据通道：' + esc(provenance) + '。任何字段缺失都标「未采集 / 平台未提供」，不回落 0。</div>' +
+      '<h3>数据状态与证据</h3><div class="kv"><span>价格时点数</span><span>' + snapsAll.length + '（历史 ' + tspan.days.toFixed(1) + ' 天）</span></div>' +
+      '<div class="kv"><span>首个 / 最新时点</span><span>' + esc(String(fSnap.collected_at || '').replace('T', ' ').slice(0, 16) || '—') + ' → ' + esc(String(lSnap.collected_at || '').replace('T', ' ').slice(0, 16) || '—') + '</span></div>' +
+      '<div class="kv"><span>成交样本</span><span>' + (r.tradeN || 0) + ' 笔去重（原始 ' + (r.tradeNraw || 0) + ' 条）</span></div>' +
+      '<div class="kv"><span>求购挂单</span><span>' + (r.bidQty ? r.bidQty + ' 条 / ' + r.tierN + ' 档' : stateTag('na', '—（本次未取到）')) + '</span></div>' +
+      '<div class="kv"><span>数据新鲜度</span><span>' + esc(r.fr.txt) + '</span></div>' +
+      '<div class="kv"><span>图片</span><span>' + (hasImgOf(r) ? '已入库（本机 webp 优先，远端 wsrv 代理回落）' : stateTag('na', '—（无图，显示品牌占位）')) + '</span></div>';
+  }
+  openModal(r.p.title_kr || r.p.model_code || '商品详情', '<div class="ws">' + head + tabbar + '<div class="wbody">' + body + '</div></div>');
+  const box = document.querySelector('#modal .box');
+  if (box) { box.classList.add('wide'); }
+  try { history.replaceState(null, '', buildUrl({ p: pk, dt: DT.tab })); } catch (e) {}
+}/* ===== 对比、Toast、URL 深链、方案保存、键盘快捷键 ===== */
+let CMP = (function () { try { const a = JSON.parse(localStorage.getItem('krdew_cmp') || '[]'); return Array.isArray(a) ? a.slice(0, 5) : []; } catch (e) { return []; } })();
+function cmpSave() { try { localStorage.setItem('krdew_cmp', JSON.stringify(CMP)); } catch (e) {} }
+function toggleCmp(pk, on) {
+  const i = CMP.indexOf(pk);
+  if (on && i < 0) {
+    if (CMP.length >= 5) { toast('对比栏最多 5 款，先移除一款'); return; }
+    CMP.push(pk);
+  } else if (!on && i >= 0) CMP.splice(i, 1);
+  cmpSave();
+  refreshList();
+  toast('对比栏 ' + CMP.length + '/5');
+}
+function cmpBarHtml() {
+  if (!CMP.length) return '';
+  const rows = kreamRows();
+  const names = CMP.map(k => {
+    const r = rows.find(x => x.p.product_key === k);
+    return '<span class="it">' + esc(r ? (r.p.model_code || k) : k) + '</span>';
+  }).join('');
+  return '<div class="cmpbar"><span>已选 ' + CMP.length + '/5</span>' + names +
+    '<button class="p" onclick="openCompare()">开始对比</button>' +
+    '<button onclick="exportCompare()">导出对比</button>' +
+    '<button onclick="CMP=[];cmpSave();renderTab()">清空</button></div>';
+}
+function openCompare() {
+  const rows = kreamRows();
+  const picked = CMP.map(k => rows.find(x => x.p.product_key === k)).filter(Boolean).map(r => Object.assign({}, r, { jd: judgeOf(r) }));
+  if (!picked.length) { toast('先勾选要对比的商品'); return; }
+  const P = Number(MK.purchase);
+  const line = (label, f, cls) => '<tr><td class="muted">' + label + '</td>' + picked.map(r => '<td class="' + (cls || '') + '">' + f(r) + '</td>').join('') + '</tr>';
+  const v = x => x == null ? '<span class="st st-na">未提供</span>' : kfmt(x);
+  const body = [
+    line('研判', r => '<span class="jd jd-' + r.jd.cls + '">' + r.jd.label + (r.jd.conf < 55 ? ' ' + r.jd.conf + '%' : ' ' + r.jd.score) + '</span>'),
+    line('求购 Bid', r => v(r.bid)),
+    line('最近成交', r => v(r.last)),
+    line('出售 Ask', r => v(r.ask)),
+    line('价差', r => r.spreadPct == null ? '—' : r.spreadPct.toFixed(1) + '%'),
+    line('上限采购（保守）', r => capCell(r, false)),
+    line('上限采购（中性）', r => r.capMid == null ? '—' : '¥' + Math.round(r.capMid).toLocaleString('zh-CN')),
+    line('7 日去重成交', r => r.d7 == null ? '—' : r.d7 + ' 笔'),
+    line('成交样本', r => (r.tradeN || 0) + ' 笔'),
+    line('价格时点 / 历史跨度', r => {
+      const sp = dedupeSnaps((cache.price_snapshots || []).filter(x => x.product_key === r.p.product_key));
+      if (!sp.length) return '<span class="st st-na">无快照</span>';
+      const t0 = tsOf(sp[0]), tn = tsOf(sp[sp.length - 1]);
+      const days = (tn - t0) / 86400000;
+      return sp.length + ' 点 / ' + days.toFixed(1) + ' 天' + (days < 7 ? ' <span class="tag err">短期观察</span>' : '');
+    }),
+    line('资金效率（上限采购/44天回报）', r => capCell(r, false)),
+    line('样本波动', r => r.cv == null ? '—' : '±' + r.cv.toFixed(1) + '%'),
+    line('求购挂单', r => r.bidQty ? r.bidQty + ' 条 / ' + r.tierN + ' 档' : '<span class="st st-na">未提供</span>'),
+    line('数据年龄', r => frTag(r.updated)),
+    line('净利（假设采购 ¥' + (P ? Math.round(P).toLocaleString('zh-CN') : '未填') + '）', r => {
+      if (!P) return '<span class="muted">未填采购价</span>';
+      const x = profitOf(r, P);
+      return x ? '<b class="' + (x.net >= 0 ? 'pl-ok' : 'pl-bad') + '">' + (x.net >= 0 ? '+' : '') + Math.round(x.net).toLocaleString('zh-CN') + '</b>' : '—';
+    }),
+    line('周期回报', r => {
+      if (!P) return '<span class="muted">未填采购价</span>';
+      const x = profitOf(r, P);
+      return x ? '<b class="' + (x.net >= 0 ? 'pl-ok' : 'pl-bad') + '">' + (x.roi == null ? '—' : (x.roi >= 0 ? '+' : '') + x.roi.toFixed(1) + '%') + '</b>' : '—';
+    })
+  ].join('');
+  const ths = picked.map(r => '<th>' + esc((r.p.model_code || '') + ' · ' + (r.p.title_kr || '').slice(0, 16)) + '</th>').join('');
+  openModal('商品对比（' + picked.length + ' 款）', '<div class="tablewrap"><table class="cmptbl"><thead><tr><th>指标</th>' + ths + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="small muted" style="margin-top:8px">缺失字段显示「未提供」，不参与比较也不按 0 计算；净利/回报只在填了假设采购价时计算。</div>' +
+    '<div class="row" style="margin-top:10px"><button onclick="exportCompare()">导出对比 CSV</button></div>');
+  const box = document.querySelector('#modal .box');
+  if (box) box.classList.add('wide');
+}
+function exportCompare() {
+  const rows = kreamRows();
+  const picked = CMP.map(k => rows.find(x => x.p.product_key === k)).filter(Boolean).map(r => Object.assign({}, r, { jd: judgeOf(r) }));
+  if (!picked.length) { toast('先勾选要对比的商品'); return; }
+  const P = Number(MK.purchase);
+  const head = ['product_key', '款号', '标题', '研判结论', '研判分', '置信度', 'Bid(KRW)', '最近成交(KRW)', 'Ask(KRW)', '价差%', '上限采购保守(元)', '上限采购中性(元)', '7日去重成交', '成交样本', '波动%', '求购挂单', '数据新鲜度', '假设采购价(元)', '净利(元)', '周期回报%'];
+  const body = picked.map(r => {
+    const x = P ? profitOf(r, P) : null;
+    return [r.p.product_key, r.p.model_code || '', '"' + String(r.p.title_kr || '').replace(/"/g, '""') + '"', r.jd.label, r.jd.score, r.jd.conf,
+      r.bid == null ? '' : r.bid, r.last == null ? '' : r.last, r.ask == null ? '' : r.ask, r.spreadPct == null ? '' : r.spreadPct.toFixed(2),
+      r.capCons == null ? '' : Math.round(r.capCons), r.capMid == null ? '' : Math.round(r.capMid), r.d7 == null ? '' : r.d7,
+      r.tradeN || 0, r.cv == null ? '' : r.cv.toFixed(2), r.bidQty || '', r.fr.short, P || '', x ? Math.round(x.net) : '', x && x.roi != null ? x.roi.toFixed(1) : ''
+    ].join(',');
+  }).join('\n');
+  const blob = new Blob(['\ufeff' + head.join(',') + '\n' + body], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kream_compare_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('对比 CSV 已导出');
+}
+function toast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg;
+  t.classList.add('in');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove('in'), 1800);
+}
+function buildUrl(extra) {
+  const u = new URLSearchParams();
+  u.set('tab', tab);
+  if (MK.q) u.set('q', MK.q);
+  if (MK.brand) u.set('brand', MK.brand);
+  if (MK.jd) u.set('jd', MK.jd);
+  if (MK.sort && MK.sort !== 'score') u.set('sort', MK.sort);
+  if (MK.sort2 && MK.sort2 !== 'trade') u.set('sort2', MK.sort2);
+  if (MK.view === 'table') u.set('view', 'table');
+  if (MK.bidOnly) u.set('bid', '1');
+  if (MK.favOnly) u.set('fav', '1');
+  if (MK.hasImg) u.set('img', '1');
+  if (MK.minSpread) u.set('sp', MK.minSpread);
+  if (MK.minTrade) u.set('tr', MK.minTrade);
+  if (MK.maxAge) u.set('age', MK.maxAge);
+  if (MK.maxCv) u.set('cv', MK.maxCv);
+  if (String(MK.maxCap).trim()) u.set('capmax', MK.maxCap);
+  if (String(MK.minCap).trim()) u.set('capmin', MK.minCap);
+  if (extra) Object.keys(extra).forEach(k => { const v = extra[k]; if (v === null || v === undefined || v === '') u.delete(k); else u.set(k, v); });
+  return location.pathname + '?' + u.toString();
+}
+function saveUrl(extra) {
+  try { history.replaceState(null, '', buildUrl(extra)); } catch (e) {}
+}
+function savePreset() {
+  try {
+    localStorage.setItem('krdew_preset', JSON.stringify({ q: MK.q, brand: MK.brand, jd: MK.jd, sort: MK.sort, sort2: MK.sort2, bidOnly: MK.bidOnly, favOnly: MK.favOnly, hasImg: MK.hasImg, minSpread: MK.minSpread, minTrade: MK.minTrade, maxAge: MK.maxAge, maxCv: MK.maxCv, maxCap: MK.maxCap, minCap: MK.minCap, purchase: MK.purchase, at: new Date().toISOString().slice(0, 16) }));
+    toast('当前筛选方案已保存到本机');
+  } catch (e) { toast('保存失败：浏览器禁用了本地存储'); }
+}
+function loadPreset() {
+  try {
+    const p = JSON.parse(localStorage.getItem('krdew_preset') || 'null');
+    if (!p) { toast('还没有保存过方案'); return; }
+    Object.keys(p).forEach(k => { if (k !== 'at' && k in MK) MK[k] = p[k]; });
+    renderTab();
+    toast('已套用 ' + p.at + ' 保存的方案');
+  } catch (e) { toast('套用失败'); }
+}
+function initFromUrl() {
+  try {
+    const u = new URLSearchParams(location.search);
+    const t = u.get('tab');
+    if (t && TABS.some(x => x[0] === t)) tab = t;
+    if (u.get('q')) MK.q = u.get('q');
+    if (u.get('brand')) MK.brand = u.get('brand');
+    if (u.get('jd')) MK.jd = u.get('jd');
+    if (u.get('sort')) MK.sort = u.get('sort');
+    if (u.get('sort2')) MK.sort2 = u.get('sort2');
+    if (u.get('view') === 'table') MK.view = 'table';
+    if (u.get('bid') === '1') MK.bidOnly = true;
+    if (u.get('fav') === '1') MK.favOnly = true;
+    if (u.get('img') === '1') MK.hasImg = true;
+    if (Number(u.get('sp'))) MK.minSpread = Number(u.get('sp'));
+    if (Number(u.get('tr'))) MK.minTrade = Number(u.get('tr'));
+    if (Number(u.get('age'))) MK.maxAge = Number(u.get('age'));
+    if (Number(u.get('cv'))) MK.maxCv = Number(u.get('cv'));
+    if (u.get('capmax')) MK.maxCap = u.get('capmax');
+    if (u.get('capmin')) MK.minCap = u.get('capmin');
+    DT.pendingPk = u.get('p') || null;
+    if (u.get('dt')) DT.tab = u.get('dt');
+  } catch (e) {}
+}
+function initKeys() {
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+    if (e.key === '/' && !typing) {
+      const q = document.getElementById('mkQ');
+      if (q) { e.preventDefault(); q.focus(); q.select(); }
+      return;
+    }
+    if (e.key === 'Escape') { if (document.getElementById('modal').classList.contains('in')) closeModal(); return; }
+    if (typing) return;
+    if (e.key === 'g' || e.key === 'G') { MK.view = MK.view === 'cards' ? 'table' : 'cards'; renderTab(); toast('切换为' + (MK.view === 'cards' ? '卡片' : '表格')); }
+    if (e.key === 'r' || e.key === 'R') { renderTab(); toast('已刷新'); }
+  });
+}
+function exportCsv() {
+  const list = mkFilter(kreamRows());
+  const head = ['product_key', '商品链接', '款号', '标题', '品牌', 'Bid(KRW)', '出售Ask(KRW)', '最近成交(KRW)', '零售(KRW)', '价差率%', '数据状态', '证据等级', '上限采购可执行', '上限采购(元)', '历史上限采购(元)', '成交总量', '关注', 'Bid挂单数', '挂单档位', '近7日成交(去重)', '成交样本数(去重)', '成交原始条数', '剔除重复', '样本均价(KRW)', '波动率%', '对零售溢价%', '数据新鲜度', '距采集(小时)', '采集时间(ISO)', '可买性', '研判分', '研判结论', '置信度%', '研判依据'];
+  const body = list.map(r => {
+    const st = stateOf(r), g = gradeOf(r).g;
+    const ok = canCalculate(r) && r.capCons != null;
+    return [
+    r.p.product_key, '"' + String(r.p.product_url || '').replace(/"/g, '""') + '"', r.p.model_code || '', '"' + String(r.p.title_kr || '').replace(/"/g, '""') + '"', r.p.brand || '',
+    r.bid == null ? '' : r.bid, r.ask == null ? '' : r.ask, r.last == null ? '' : r.last, r.retail == null ? '' : r.retail,
+    r.spreadPct == null ? '' : r.spreadPct.toFixed(2), st.label, g, ok ? '是' : '否（暂停计算）',
+    ok ? Math.round(r.capCons) : '', (r.capCons != null && !ok) ? Math.round(r.capCons) : '',
+    r.tcount == null ? '' : r.tcount, r.watch == null ? '' : r.watch,
+    r.bidQty || '', r.tierN || '', r.d7 == null ? '' : r.d7, r.tradeN || '', r.tradeNraw || 0, r.dupN || 0,
+    r.tAvg == null ? '' : r.tAvg,
+    r.cv == null ? '' : r.cv.toFixed(2), r.prem == null ? '' : r.prem.toFixed(2),
+    r.fr.short, r.fr.h == null ? '' : r.fr.h.toFixed(2), r.updated || '', Math.round(r.score || 0),
+    (r.jd || judgeOf(r)).score, (r.jd || judgeOf(r)).label, (r.jd || judgeOf(r)).conf, '"' + String((r.jd || judgeOf(r)).why || '').replace(/"/g, '""') + '"'
+  ].join(',');
+  });
+  const blob = new Blob(['\ufeff' + head.join(',') + '\n' + body.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kream_market_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* 高级筛选：每个数字输入都带前置标签，0/空一律视为「不限」，不把 0 当过滤条件 */
+function advNum(label, key, unit, w) {
+  const v = (MK[key] === 0 || MK[key] === '' || MK[key] == null) ? '' : MK[key];
+  return '<label class="lbl" style="gap:4px">' + label +
+    ' <input inputmode="numeric" placeholder="不限" value="' + esc(String(v)) + '" style="max-width:' + w + 'px" oninput="onNum(\'' + key + '\',this.value)">' +
+    ' <span class="mini">' + unit + '</span></label>';
+}
+async function viewKream(el) {
+  const rows = kreamRows();
+  const brands = Array.from(new Set(rows.map(r => r.p.brand).filter(Boolean))).sort();
+  const list = mkFilter(rows);
+  const favCount = rows.filter(r => r.fav).length;
+  const cols = (cache.collections || []);
+  const allSnaps = (cache.price_snapshots || []);
+  const lastAt = allSnaps.map(s => s.collected_at).sort().pop();
+  const bidN = rows.filter(r => r.bid).length;
+  const pts = allSnaps.length;
+  const stale = lastAt ? Math.round((Date.now() - new Date(lastAt).getTime()) / 3600000) : null;
+  const H = (typeof HEALTH !== 'undefined' && HEALTH) ? HEALTH : {};
+  const rate = (H.attempts_today != null && H.attempts_today > 0 && H.ok_today != null) ? H.ok_today / H.attempts_today * 100 : null;
+  /* 数据质量 12 格：默认折叠，只在状态条给 3 个关键数（GPT：首屏先做减法） */
+  const dqBid = rows.filter(r => r.bid).length;
+  const dqImg = rows.filter(hasImgOf).length;
+  const frN = { fresh: 0, aging: 0, stale: 0, dead: 0, none: 0 };
+  rows.forEach(r => { const k = (r.fr.cls || 'fr-none').replace('fr-', ''); frN[k] = (frN[k] || 0) + 1; });
+  const tRawSum = rows.reduce((a, r) => a + (r.tradeNraw || 0), 0);
+  const tUniq = rows.reduce((a, r) => a + (r.tradeN || 0), 0);
+  const pctCell = (v, tot, label, sub) => {
+    const p = tot ? v / tot * 100 : 0;
+    const cls = p >= 90 ? 'ok' : (p >= 60 ? 'mid' : 'bad');
+    return '<div class="dqcell ' + cls + '"><div class="k">' + label + '</div><div class="v">' + p.toFixed(0) + '%</div><div class="s">' + v + '/' + tot + (sub ? ' · ' + sub : '') + '</div></div>';
+  };
+  const dqHtml = '<div class="dqwrap"><div class="dq"><h4>数据健康详情（12 项 · 行情类指标用本页真实数据算，采集类指标来自本机 guard 日志）<span>' + rows.length + ' 款在库 · 最近采集 ' +
+      esc(String(lastAt || '').replace('T', ' ').slice(0, 16)) + '</span></h4><div class="dqgrid">' +
+    pctCell(dqBid, rows.length, 'Bid 覆盖率', '有求购价') +
+    pctCell(dqImg, rows.length, '图片覆盖率', '有商品图') +
+    '<div class="dqcell ' + (frN.fresh > 0 ? 'ok' : (frN.aging > 0 ? 'mid' : 'bad')) + '"><div class="k">新鲜度 ≤2h</div><div class="v">' + frN.fresh + '</div><div class="s">2-6h ' + frN.aging + ' · 6-24h ' + frN.stale + ' · 超24h ' + frN.dead + ' · 无时间 ' + frN.none + '</div></div>' +
+    '<div class="dqcell ' + (stale != null && stale <= 2 ? 'ok' : (stale != null && stale <= 6 ? 'mid' : 'bad')) + '"><div class="k">数据新鲜度</div><div class="v">' + (stale == null ? '—' : stale + 'h') + '</div><div class="s">' + (stale == null ? '无采集时间' : (stale <= 2 ? '新鲜' : (stale <= 6 ? '稍旧' : (stale <= 24 ? '过期' : '不可用于实时决策')))) + '</div></div>' +
+    '<div class="dqcell"><div class="k">成交记录去重</div><div class="v">' + tUniq + '</div><div class="s">原始 ' + tRawSum + ' 条 · 剔除重复 ' + (tRawSum - tUniq) + ' 条</div></div>' +
+    '<div class="dqcell"><div class="k">价格时点</div><div class="v">' + pts + '</div><div class="s">历史 ' + (new Set(allSnaps.map(s => String(s.collected_at || '').slice(0, 10))).size) + ' 天 · 目标 ≥30 天</div></div>' +
+    '<div class="dqcell ' + (rate == null ? '' : (rate >= 80 ? 'ok' : (rate >= 40 ? 'mid' : 'bad'))) + '"><div class="k">采集成功率（今日）</div><div class="v">' +
+      (rate == null ? '—' : rate.toFixed(0) + '%') + '</div><div class="s">' + (H.attempts_today == null ? '无记录' : '成功 ' + H.ok_today + ' / 尝试 ' + H.attempts_today) + '</div></div>' +
+    '<div class="dqcell ' + ((H.consecutive_fail || 0) > 0 ? 'bad' : 'ok') + '"><div class="k">连续失败</div><div class="v">' + (H.consecutive_fail == null ? '—' : H.consecutive_fail) + '</div><div class="s">' + ((H.consecutive_fail || 0) > 0 ? '链路异常中' : '无连续失败') + '</div></div>' +
+    '<div class="dqcell"><div class="k">最近成功采集</div><div class="v" style="font-size:12.5px">' + (H.last_ok_at ? esc(String(H.last_ok_at).slice(5, 16)) : '—') + '</div><div class="s">' + (H.last_ok_at ? frTag(H.last_ok_at) : '无成功记录') + '</div></div>' +
+    '<div class="dqcell ' + (H.last_batch && H.last_batch.items != null && H.last_batch.items >= (H.target_items || 10) ? 'ok' : 'mid') + '"><div class="k">最近批次条数</div><div class="v" style="font-size:13px">' + (H.last_batch && H.last_batch.items != null ? H.last_batch.items + '/' + (H.target_items || 10) : '—') + '</div><div class="s">' + (H.last_batch && H.last_batch.at ? esc(String(H.last_batch.at).slice(5, 16)) : '无批次') + '</div></div>' +
+    (function () {
+      const pl = H.plan;
+      if (!pl || pl.total_skus == null) return '';
+      const cp = pl.completeness_pct;
+      const cls = cp == null ? '' : (cp >= 80 ? 'ok' : (cp >= 40 ? 'mid' : 'bad'));
+      const dist = pl.freshness_dist || {};
+      return '<div class="dqcell ' + cls + '"><div class="k">数据完整率（逐 SKU）</div><div class="v">' + (cp == null ? '—' : cp.toFixed(0) + '%') +
+        '</div><div class="s">今日已覆盖 ' + (pl.covered_today == null ? '—' : pl.covered_today) + '/' + pl.total_skus + ' 款 · 目标 ' + (pl.target_per_day || 3) + ' 次/日</div></div>' +
+        '<div class="dqcell ' + ((pl.need_collect_count || 0) > 0 ? 'mid' : 'ok') + '"><div class="k">需补采（逐 SKU）</div><div class="v">' + (pl.need_collect_count == null ? '—' : pl.need_collect_count) + '</div>' +
+        '<div class="s">新鲜 ' + (dist.fresh || 0) + ' · 稍旧 ' + (dist.aging || 0) + ' · 过期 ' + (dist.stale || 0) + ' · 失效 ' + (dist.expired || 0) + '</div></div>';
+    })() +
+    '</div></div></div>';
+  /* 智能研判：折叠成一行四计数 + Top1，细节按需展开 */
+  const judged = list.map(r => Object.assign({}, r, { jd: r.jd || judgeOf(r) }));
+  const cnt = { rec: 0, mid: 0, bad: 0, na: 0, ref: 0 };
+  judged.forEach(x => {
+    const c = x.jd.cls;
+    if (c === 'rec') cnt.rec++; else if (c === 'mid') cnt.mid++; else if (c === 'na') cnt.na++; else if (c === 'ref') cnt.ref++; else cnt.bad++;
+  });
+  /* 过期统计基于全部在库款（rows），不受当前筛选/收藏过滤影响，否则横幅会说"在库 3 款" */
+  const staleN = rows.filter(r => r.fr && r.fr.h != null && r.fr.h > 6).length;
+  const staleRatio = rows.length ? staleN / rows.length : 0;
+  const ranked = judged.filter(x => x.jd.conf >= 55).sort((a, b) => b.jd.score - a.jd.score);
+  const avg = ranked.length ? Math.round(ranked.reduce((a, x) => a + x.jd.score, 0) / ranked.length) : null;
+  const topN = ranked.slice(0, 3);
+  const worst = ranked.length ? ranked[ranked.length - 1] : null;
+  const gaps = {};
+  judged.filter(x => x.jd.conf < 55).forEach(x => x.jd.dims.forEach(d => { if (d.v == null) gaps[d.name] = (gaps[d.name] || 0) + 1; }));
+  const gapTop = Object.entries(gaps).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const topRow = x => '<div class="srow" onclick="openKreamDetail(\'' + esc(x.p.product_key) + '\')">' +
+    '<span class="rk">' + esc(x.p.model_code || '') + '</span><b style="max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc((x.p.title_kr || '').slice(0, 30)) + '</b>' +
+    '<span class="jd jd-' + x.jd.cls + '">' + x.jd.label + ' ' + x.jd.score + '</span>' +
+    '<span class="muted small" style="flex:1">' + esc(String(x.jd.why).slice(0, 80)) + '</span></div>';
+  const HB = (typeof HEALTH !== 'undefined' && HEALTH) ? HEALTH : {};
+  const hbAge = lastAt ? (Date.now() - new Date(String(lastAt).replace(' ', 'T')).getTime()) / 3600000 : null;
+  const hbFailN = Number(HB.consecutive_fail || 0);
+  const hbBlocked = !!(HB.plan && HB.plan.blocked);
+  const hbFailTxt = hbFailN > 0 ? ('最后失败：连续 ' + hbFailN + ' 次采集失败（最近一次尝试 ' + esc(String(HB.last_probe_log_at || '').slice(0, 5)) + '）') : '最近无连续失败';
+  const hbState = hbBlocked ? '采集链路被阻断（KREAM 拒绝本机连接），当前不在产出新数据' : '采集仍在按计划运行';
+  const hbOldest = rows.reduce((a, r) => (r.fr && r.fr.h != null && r.fr.h > a) ? r.fr.h : a, 0);
+  const okTxt = String(lastAt || '').replace('T', ' ').slice(0, 16);
+  const bannerHtml = (staleRatio >= 0.8 && rows.length)
+    ? '<div class="banner3">' +
+        '<div class="b3 b3-run"><b>① 行情数据源连接异常</b>' +
+          'KREAM 数据源当前连接受限，实时行情暂未更新。最近成功采集 <b>' + esc(okTxt) + '</b>（' + (hbAge == null ? '—' : Math.round(hbAge) + ' 小时前）') + '；' + hbFailTxt + '。' +
+          '<div class="muted">历史行情、商品分析与数据追溯功能仍可查看（都是历史数据，不是实时）；预计恢复时间：<b>未知</b>（取决于出口 IP 是否重新放行，不做预测）。</div></div>' +
+        '<div class="b3 b3-asset"><b>② 历史行情资产 · 可查看</b>' +
+          '<b>' + rows.length + '</b> 款的历史 Bid / 成交 / 出售价、<b>' + pts + '</b> 个价格时点全部保留，可按时间与证据等级回看、对比、导出 CSV；' +
+          '部分款最后采样较早（最久 <b>' + Math.round(hbOldest) + '</b> 小时前），属历史资产，不作为当前下单价。</div>' +
+        '<div class="b3 b3-decision"><b>③ 采购决策 · 不可执行</b>' +
+          '<b>' + staleN + '/' + rows.length + '</b> 款价格字段超过 6 小时 → 缺实时 Bid / Ask / 成交，上限采购统一「暂停计算」并附历史值；' +
+          '全部研判降级「历史参考」。恢复条件：重新采集成功 + 三档价齐全 + 采集时间 ≤2h，通过完整性校验后自动恢复推荐（无需手工改）。</div>' +
+      '</div>'
+    : (staleRatio >= 0.3 && rows.length
+      ? '<div class="banner" style="background:#fffbeb;border-color:#fde68a;color:#92400e">⚠ <b>部分数据过期</b><span>' + staleN + '/' + rows.length + ' 款超过 6 小时，这些款只给历史参考。</span></div>'
+      : '');
+  const jdbar = '<div class="jdbar"><div class="cnt">' +
+      '<span><b style="color:#166534">' + cnt.rec + '</b>推荐买入</span>' +
+      '<span><b style="color:#854d0e">' + cnt.mid + '</b>可观察</span>' +
+      '<span><b style="color:#374151">' + cnt.ref + '</b>历史参考<button class="btnlink" style="font-size:11px;padding:0 2px" onclick="toggleMK(\'jdDef\')">?</button></span>' +
+      '<span><b style="color:#991b1b">' + cnt.bad + '</b>回避</span>' +
+      '<span><b style="color:#475569">' + cnt.na + '</b>证据不足</span>' +
+      (avg != null ? '<span>有结论款平均 <b style="font-size:14px;color:#111827">' + avg + '</b> 分</span>' : '') +
+    '</div>' + (MK.jdDef ? '<div class="auto" style="margin:0 0 6px 0"><b>结论定义</b>：推荐买入 = 数据 ≤2h 且六维置信度 ≥72、买卖价差 ≥8%；可观察 = 数据 ≤6h 且置信度 ≥55；<b>历史参考</b> = 数据 6–24h 或置信度够但样本不足，只可回看、不可据此下单价；回避 = 置信度 ≥55 但利润/流动性为负向；证据不足 = 置信度 &lt;55%，缺数据不当差评。' +
+      '<button class="btnlink" onclick="toggleMK(\'jdDef\')">收起</button></div>' : '') +
+    '<div class="top1">' + (topN.length ? 'Top1 ' + esc((topN[0].p.model_code || '') + ' · ' + String(topN[0].jd.why).slice(0, 60)) : '没有达到门槛的款，先补采集') + '</div>' +
+    '<span class="grow"></span><button class="btnlink" onclick="toggleMK(\'topOpen\')">' + (MK.topOpen ? '收起 ▴' : 'Top3 与缺口 ▾') + '</button></div>';
+  const topHtml = MK.topOpen ? '<div class="smart" style="margin-top:0"><div class="sh"><b>判断明细</b><span class="muted small">六维：买侧深度 25 · 流动性 20 · 稳定性 15 · 价差 15 · 利润空间 15 · 新鲜度 10；缺数据不计分、只降置信度</span></div>' +
+    (topN.length ? topN.map(topRow).join('') : '<div class="srow muted">当前没有置信度 ≥55% 的款，不给结论。</div>') +
+    (worst ? '<div class="srow" style="border-top:1px solid var(--line)"><span class="jd jd-bad">最需回避</span><b>' + esc((worst.p.model_code || '') + ' ' + (worst.p.title_kr || '').slice(0, 24)) + '</b><span class="muted small" style="flex:1">' + esc(String(worst.jd.why).slice(0, 90)) + '</span></div>' : '') +
+    (gapTop.length ? '<div class="small muted" style="margin-top:6px">证据不足的缺口：' + gapTop.map(g => g[0] + ' ' + g[1] + ' 款').join(' · ') + ' —— 补采后再评，不拿缺数据当差评。</div>' : '') + '</div>' : '';
+  const sortOpts = [['score', '研判分'], ['cap', '上限采购价'], ['edge', '价差率'], ['bid', '最高 Bid'], ['trade', '累计成交'], ['d7', '近7日成交'], ['depth', '求购挂单'], ['cv', '波动率（低→高）'], ['fresh', '数据新鲜度'], ['profit', '预计净利'], ['roi', '周期回报']];
+  const sel = (k, v) => '<select onchange="setMK(\'' + k + '\',this.value)">' + sortOpts.map(x => '<option value="' + x[0] + '" ' + (v === x[0] ? 'selected' : '') + '>' + x[1] + '</option>').join('') + '</select>';
+  const jdSel = '<select onchange="setMK(\'jd\',this.value)"><option value="">全部结论</option>' +
+    [['rec', '推荐买入'], ['mid', '可观察'], ['ref', '历史参考'], ['bad', '回避'], ['na', '证据不足']].map(x => '<option value="' + x[0] + '" ' + (MK.jd === x[0] ? 'selected' : '') + '>' + x[1] + '</option>').join('') + '</select>';
+  const toolbar = '<div class="toolbar sticky">' +
+      '<input id="mkQ" style="max-width:230px" placeholder="搜款号 / 标题 / 品牌 / KREAM 编号（/ 键聚焦）" value="' + esc(MK.q) + '" oninput="onSearch(this.value)">' +
+      '<select onchange="setMK(\'brand\',this.value)"><option value="">全部品牌</option>' + brands.map(b => '<option ' + (b === MK.brand ? 'selected' : '') + '>' + esc(b) + '</option>').join('') + '</select>' +
+      jdSel +
+      '<span class="mini">主排序</span>' + sel('sort', MK.sort) +
+      '<span class="mini">次排序</span>' + sel('sort2', MK.sort2) +
+      '<button onclick="setMK(\'advOpen\',!' + (MK.advOpen ? 'false' : 'true') + ')">高级筛选' + (MK.advOpen ? ' ▴' : ' ▾') + '</button>' +
+      '<div class="seg"><button class="' + (MK.view === 'cards' ? 'on' : '') + '" onclick="setMK(\'view\',\'cards\')">卡片</button>' +
+      '<button class="' + (MK.view === 'table' ? 'on' : '') + '" onclick="setMK(\'view\',\'table\')">表格</button></div>' +
+      '<button onclick="exportCsv()">导出 CSV</button>' +
+      '<button onclick="savePreset()">保存方案</button>' +
+      '<button onclick="loadPreset()">套用方案</button>' +
+      '<button onclick="openProfitParams()">利润参数</button>' +
+    '</div>';
+  const adv = '<div class="adv ' + (MK.advOpen ? 'on' : '') + '">' +
+      '<label class="lbl"><input type="checkbox" ' + (MK.bidOnly ? 'checked' : '') + ' onchange="setMK(\'bidOnly\',this.checked)"> 只看有 Bid</label>' +
+      '<label class="lbl"><input type="checkbox" ' + (MK.favOnly ? 'checked' : '') + ' onchange="setMK(\'favOnly\',this.checked)"> 只看收藏(' + favCount + ')</label>' +
+      '<label class="lbl"><input type="checkbox" ' + (MK.hasImg ? 'checked' : '') + ' onchange="setMK(\'hasImg\',this.checked)"> 只看有图</label>' +
+      '<select onchange="setMK(\'minSpread\',Number(this.value))">' +
+        [0, 5, 10, 15].map(v => '<option value="' + v + '" ' + (Number(MK.minSpread) === v ? 'selected' : '') + '>' + (v ? '价差 ≥' + v + '%' : '价差不限') + '</option>').join('') + '</select>' +
+      advNum('成交样本≥', 'minTrade', '笔', 70) +
+      advNum('数据年龄≤', 'maxAge', '小时', 74) +
+      advNum('波动≤', 'maxCv', '%', 66) +
+      advNum('上限采购≤', 'maxCap', '元', 96) +
+      advNum('上限采购≥', 'minCap', '元', 96) +
+      advNum('假设采购价', 'purchase', '¥', 110) +
+      '<button class="mini" onclick="clearAdv()">清空高级</button>' +
+    '</div>';
+  el.innerHTML = '<h2>行情中心 <span class="mini">韩国二奢包实时行情 · 中国买手采购决策 · 数据来源 KREAM 公开页面</span></h2>' +
+    '<div class="statusline">' +
+      '<span class="slg">市场覆盖 <b>' + rows.length + '</b> 只在库 · <b>' + bidN + '</b> 有 Bid · <b>' + (dqImg ? Math.round(dqImg / rows.length * 100) : 0) + '%</b> 有图</span>' +
+      '<span class="slg">数据质量 <b>' + (rate == null ? '—' : rate.toFixed(0) + '%</b> 采集成功') + ' · <b>' + staleN + '</b> 过期 · 最近 <b>' + esc(String(lastAt || '').replace('T', ' ').slice(11, 16)) + '</b> ' + frTag(lastAt) + '</span>' +
+      '<span class="slg">历史深度 <b>' + pts + '</b> 时点 · <b>' + (new Set((cache.price_snapshots || []).map(x => String(x.collected_at || '').slice(0, 10))).size) + '</b> 交易日 · <b>' + rows.reduce((a, r) => a + (r.tradeN || 0), 0) + '</b> 笔去重成交<span class="muted small">（样本口径：每款最多 6 条可见成交；云端成交表另含历史款，总行数多于此处合计）</span></span>' +
+      '<span class="grow"></span>' +
+      '<button class="btnlink" onclick="toggleMK(\'dqOpen\')">数据健康详情 ' + (MK.dqOpen ? '▴' : '▾') + '</button>' +
+      '<button class="btnlink" onclick="renderTab()">刷新</button>' +
+    '</div>' +
+    bannerHtml + jdbar + topHtml +
+    (MK.dqOpen ? dqHtml : '') +
+    toolbar + adv +
+    '<div id="mkSum">' + listSummary(list.length, rows.length) + '</div>' +
+    '<div id="mkList">' + listHtml(list) + '</div>' +
+    '<div style="margin-top:14px"><button class="btnlink" onclick="toggleMK(\'noteOpen\')">价格口径与数据说明 ' + (MK.noteOpen ? '▴' : '▾') + '</button>' +
+      (MK.noteOpen ? '<div class="note" style="margin-top:8px"><b>价格口径</b>：Bid 是买家挂出的最高求购价（非成交），最近成交是页面可见成交价，Ask 是最低出售价。' +
+        '「上限采购」= 在 15% 周期回报、44 天资金占用下最多能出的价，税费按官方口径（KREAM 6.6%、关税 8%、进口/销项 VAT 10% 可全抵、CIF 超 200 万韩元加征个别消费税 20% + 教育税 30%、汇率 1 元=199.57 韩元）。物流与天数为假设值。' +
+        '「智能研判」= 六维加权，缺数据的维度不计分并降低置信度，置信度低于 55% 一律标「证据不足」不下结论；分数只用于排序与解释，不等于真实成交依据。' +
+        '<b>新鲜度</b>：0–2h 新鲜、2–6h 稍旧、6–24h 过期、超 24h 不可用于实时采购决策（业务约定阈值）。' +
+        '<b>六态</b>：真实数值 / 0（确认零）/ —（平台未提供）/ 未采集 / 获取异常 / 已过期，互不混用。' +
+        '<b>成交去重</b>：按「成交日 + 规格 + 价格」去重。' +
+        '<b>市场深度</b>：Bid 挂单数来自求购档位 count 合计（真实值）；近 7 日成交与波动率基于页面可见成交样本（每款最多 6 笔），是样本口径不是全量；出售侧挂单数未采集，标 — 不填 0。' +
+        '<b>口径对照</b>：行情页「笔去重成交」是按款汇总的可见成交样本合计；云端 trade_events 表是全部历史成交记录（含已下架款），行数多于此处合计属正常。' +
+        '「最近成功」指全局最近一次成功采集时间；「最久」指单款最后采样时长，二者口径不同。</div>' : '') +
+    '</div>' +
+    '<h3 style="margin-top:16px"><button class="btnlink" onclick="toggleMK(\'favOpen\')">观察列表（本机 ' + favCount + ' 款 · 与加入时点价对照' + (cols.length ? ' · 云端 ' + cols.length : '') + '）</button></h3>' +
+    (MK.favOpen ? favListHtml() : '') +
+    cmpBarHtml();
+}
+function favListHtml() {
+  const m = favMeta();
+  const map = {};
+  (cache.records || []).forEach(r => { map[r.product_key] = r; });
+  const list = favs();
+  const rows = list.map(pk => {
+    const r = map[pk] || { p: { product_key: pk, model_code: pk.split(':')[1] || '', title_kr: '' } };
+    const mm = m[pk] || {};
+    const jd = judgeOf(r);
+    const dBid = (mm.bid != null && r.bid != null) ? (r.bid - mm.bid) : null;
+    const dLast = (mm.last != null && r.last != null) ? (r.last - mm.last) : null;
+    /* 没变化要说「无新变化」，没数据才说「—」，不把未更新伪装成持平（GPT 第四轮 TOP4） */
+    const arrow = d => d == null ? '<span class="muted">—（无对比基准）</span>' : (d > 0 ? '<span class="pl-ok">↑' + Math.abs(Math.round(d / 10000)) + '万</span>' : (d < 0 ? '<span class="pl-bad">↓' + Math.abs(Math.round(d / 10000)) + '万</span>' : '<span class="muted">无新变化</span>'));
+    const dQty = (mm.qty != null && r.bidQty != null) ? (r.bidQty - mm.qty) : null;
+    const jdChg = (mm.jd && mm.jd !== jd.label) ? ' <span class="mini">← 加入时 ' + esc(mm.jd) + '</span>' : '';
+    const st = stateOf(r);
+    return '<tr><td class="tcol1" title="' + esc(r.p.title_kr || '') + '"><a href="#" onclick="openKreamDetail(\'' + pk + '\',\'chart\');return false">' + esc(pk.split(':')[1] || pk) + '</a> <span class="muted">' + esc(String(r.p.title_kr || '').slice(0, 30)) + '</span></td>' +
+      '<td style="white-space:nowrap"><span class="jd jd-' + jd.cls + '">' + jd.label + '</span>' + jdChg + '</td>' +
+      '<td style="white-space:nowrap"><span class="tag ' + (st.k === 'FRESH' ? 'ok' : (st.k === 'PARTIAL' ? 'warn' : 'danger')) + '">' + st.label + '</span></td>' +
+      '<td style="white-space:nowrap">' + (mm.at ? esc(String(mm.at).replace('T', ' ').slice(5, 16)) : '—') + '</td>' +
+      '<td style="white-space:nowrap">' + (mm.bid != null ? Math.round(mm.bid).toLocaleString('zh-CN') : '—') + '</td>' +
+      '<td style="white-space:nowrap">' + (r.bid != null ? Math.round(r.bid).toLocaleString('zh-CN') : '—') + ' ' + arrow(dBid) + '</td>' +
+      '<td style="white-space:nowrap">' + (r.last != null ? Math.round(r.last).toLocaleString('zh-CN') : '—') + ' ' + arrow(dLast) + '</td>' +
+      '<td style="white-space:nowrap">' + (r.bidQty != null ? r.bidQty + ' 条' : '—') + ' ' + (dQty == null ? '' : (dQty === 0 ? '<span class="muted">无新变化</span>' : '<span class="' + (dQty > 0 ? 'pl-ok' : 'pl-bad') + '">' + (dQty > 0 ? '+' : '') + dQty + '</span>')) + '</td>' +
+      '<td><button class="btnlink" onclick="toggleFav(\'' + pk + '\')">移出</button></td></tr>';
+  });
+  return '<div class="auto"><b>怎么读这张表</b>：对比的是「加入观察时」与「当前最新采集」两个时点，不是连续监控（连续事件流要等常驻调度上线）。' +
+    '变化四类：Bid、最近成交、求购挂单条数、研判标签。<b>无新变化</b> = 拿到了新数据但值相同；<b>—（无对比基准）</b> = 加入时或当前缺该字段，不当作持平。' +
+    '数据状态取自统一状态机：FRESH 可直接用、PARTIAL 部分可用、STALE/INVALID 只作历史回看。</div>' +
+    table(['款号 / 名称', '现研判（变化）', '数据状态', '加入时间', '加入时 Bid', '现 Bid（变化）', '现成交（变化）', '现挂单（变化）', ''], rows,
+      '观察列表为空：点卡片右上角 ☆ 加入，回来可看加入后价格变化（价格提醒通道待接）');
+}
+function listSummary(shown, total) {
+  const sortName = ({ score: '研判分', cap: '上限采购价', edge: '价差率', bid: '最高 Bid', trade: '累计成交', d7: '近7日成交', depth: '求购挂单', cv: '波动率', fresh: '数据新鲜度', profit: '预计净利', roi: '周期回报' })[MK.sort] || MK.sort;
+  const sort2Name = ({ score: '研判分', cap: '上限采购价', edge: '价差率', bid: '最高 Bid', trade: '累计成交', d7: '近7日成交', depth: '求购挂单', cv: '波动率', fresh: '数据新鲜度', profit: '预计净利', roi: '周期回报' })[MK.sort2] || MK.sort2;
+  const act = [];
+  if (MK.q) act.push('关键词「' + esc(MK.q) + '」');
+  if (MK.brand) act.push('品牌 ' + esc(MK.brand));
+  if (MK.jd) act.push('结论 ' + ({ rec: '推荐买入', mid: '可观察', ref: '历史参考', bad: '回避', na: '证据不足' })[MK.jd]);
+  if (MK.bidOnly) act.push('有 Bid');
+  if (MK.favOnly) act.push('仅收藏');
+  if (MK.hasImg) act.push('有图');
+  if (MK.minSpread) act.push('价差 ≥' + MK.minSpread + '%');
+  if (MK.minTrade) act.push('成交 ≥' + MK.minTrade + ' 笔');
+  if (MK.maxAge) act.push('数据 ≤' + MK.maxAge + 'h');
+  if (MK.maxCv) act.push('波动 ≤' + MK.maxCv + '%');
+  if (String(MK.maxCap).trim()) act.push('上限 ≤¥' + MK.maxCap);
+  if (String(MK.minCap).trim()) act.push('上限 ≥¥' + MK.minCap);
+  return '<div class="small muted" style="margin-bottom:8px">显示 <b>' + shown + '</b> / ' + total + ' 款 · 排序「' + sortName + (MK.sort2 && MK.sort2 !== MK.sort ? '，其次 ' + sort2Name : '') + '」' +
+    (act.length ? ' · 筛选 ' + act.join(' · ') + ' <button class="btnlink" onclick="clearAdv()">清空</button>' : '') + '</div>';
+}
+function listHtml(list) {
+  if (!list.length) {
+    return '<div class="empty">没有符合条件的商品<br><span class="mini">试着放宽筛选，或 <button class="btnlink" onclick="clearAdv()">清空全部筛选</button></span></div>';
+  }
+  if (MK.view === 'cards') return '<div class="cards">' + list.map(priceCard).join('') + '</div>';
+  const head = [
+    ['商品 / 款号', ''], ['研判', 'score'], ['证据', ''], ['数据年龄', 'fresh'], ['求购 Bid', 'bid'], ['最近成交', ''], ['出售 Ask', ''],
+    ['价差', 'edge'], ['上限采购', 'cap'], ['7日成交', 'd7'], ['波动', 'cv'], ['对比', '']
+  ];
+  const ths = head.map(h => '<th' + (h[1] ? ' style="cursor:pointer" onclick="setMK(\'sort\',\'' + h[1] + '\')" title="按此列排序"' : '') + '>' + h[0] + (h[1] && MK.sort === h[1] ? ' ↓' : '') + '</th>').join('');
+  const trs = list.map(r => {
+    const j = r.jd || judgeOf(r);
+    const cmpOn = CMP.indexOf(r.p.product_key) >= 0;
+    return '<tr onclick="openKreamDetail(\'' + esc(r.p.product_key) + '\')" style="cursor:pointer">' +
+      '<td class="tcol1"><b>' + esc(r.p.model_code || r.p.product_id || '') + '</b> <span class="muted">' + esc((r.p.title_kr || '').slice(0, 20)) + '</span></td>' +
+      '<td><span class="jd jd-' + j.cls + '">' + j.label + (j.conf < 55 ? ' ' + j.conf + '%' : ' ' + j.score) + '</span></td>' +
+      '<td>' + (function (g) { return '<span class="gr gr-' + g.g + '" title="' + esc(g.why) + '">' + g.g + '</span>'; })(gradeOf(r)) + '</td>' +
+      '<td style="white-space:nowrap">' + frTag(r.updated) + '</td>' +
+      '<td style="white-space:nowrap">' + (r.bid != null ? '<b>' + num(r.bid) + '</b>' : '<span class="st st-na">未提供</span>') + '</td>' +
+      '<td style="white-space:nowrap">' + (r.last != null ? num(r.last) : '<span class="st st-na">—</span>') + '</td><td style="white-space:nowrap">' + (r.ask != null ? num(r.ask) : '<span class="st st-na">未提供</span>') + '</td>' +
+      '<td style="white-space:nowrap">' + (r.spreadPct == null ? '—' : r.spreadPct.toFixed(1) + '%') + '</td>' +
+      '<td style="white-space:nowrap" title="' + (r.capCons == null ? '无可用售价' : '历史参考 ¥' + Math.round(r.capCons).toLocaleString('zh-CN') + '（' + esc(String(r.updated || '').replace('T', ' ').slice(5, 16)) + '）') + '">' +
+        (r.capCons == null ? '—' : capCell(r, true)) + '</td>' +
+      '<td style="white-space:nowrap">' + (r.d7 == null ? '—' : r.d7) + '</td>' +
+      '<td style="white-space:nowrap">' + (r.cv == null ? '—' : '±' + r.cv.toFixed(1) + '%') + '</td>' +
+      '<td onclick="event.stopPropagation()"><input type="checkbox" ' + (cmpOn ? 'checked' : '') + ' onchange="toggleCmp(\'' + esc(r.p.product_key) + '\',this.checked)"></td></tr>';
+  }).join('');
+  return '<div class="tablewrap"><table class="cardtbl"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table></div>';
+}
+function refreshList() {
+  const elList = document.getElementById('mkList');
+  if (!elList) { renderTab(); return; }
+  const list = mkFilter(kreamRows());
+  elList.innerHTML = listHtml(list);
+  const elSum = document.getElementById('mkSum');
+  if (elSum) elSum.innerHTML = listSummary(list.length, kreamRows().length);
+  saveUrl();
+}
+let _listTimer = null;
+function debounceList() {
+  if (_listTimer) clearTimeout(_listTimer);
+  _listTimer = setTimeout(refreshList, 260);
+}
+function onSearch(v) {
+  MK.q = v;
+  debounceList();
+}
+function onNum(k, v) {
+  MK[k] = v;
+  if (k === 'maxCap' || k === 'minCap' || k === 'purchase') MK.purchase = MK.purchase;
+  debounceList();
+}
+function setMK(k, v) {
+  MK[k] = v;
+  if (k === 'advOpen' || k === 'dqOpen' || k === 'topOpen' || k === 'noteOpen' || k === 'favOpen' || k === 'view') { renderTab(); return; }
+  refreshList();
+}
+function toggleMK(k) {
+  MK[k] = !MK[k];
+  renderTab();
+}
+function clearAdv() {
+  MK.q = ''; MK.brand = ''; MK.jd = ''; MK.bidOnly = false; MK.favOnly = false; MK.hasImg = false;
+  MK.minSpread = 0; MK.minTrade = 0; MK.maxAge = 0; MK.maxCv = 0; MK.maxCap = ''; MK.minCap = '';
+  renderTab();
+}/* 同款匹配人工确认（GPT 评审：不得凭名称相似自动认定同款，必须人工确认）
+   确认结果先存本机 localStorage，等云端凭据可用时再回写 pairs 表 */
+function matchKeyOf(m) { return (m.product_key || m.kream_key || '') + '|' + (m.source_key || ''); }
+function matchDecisions() { try { return JSON.parse(localStorage.getItem('krdew_match') || '{}'); } catch (e) { return {}; } }
+function decideMatch(k, v) {
+  const d = matchDecisions();
+  const dt = new Date();
+  const stamp = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0') +
+    ' ' + String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+  if (v) d[k] = { v: v, at: stamp, by: '本机人工' };
+  else delete d[k];
+  try { localStorage.setItem('krdew_match', JSON.stringify(d)); } catch (e) {}
+  renderTab();
+}
+function matchTagOf(m) {
+  const d = matchDecisions()[matchKeyOf(m)];
+  if (!d) return '<span class="tag warn">待人工确认</span>';
+  return d.v === 'confirm' ? '<span class="tag ok">已确认同款</span>' : '<span class="tag err">已否决</span>';
+}
+
+async function viewSourcing(el) {
+  const ds = cache.domestic_sources || [], mc = cache.match_candidates || [], pairs = cache.pairs || [];
+  const localConf = Object.entries(matchDecisions()).filter(([, v]) => v && v.v === 'confirm');
+  const dsPrice = d => (d.price_now_cny != null ? d.price_now_cny : (d.price_cny != null ? d.price_cny : null));
+  const dsUrl = d => d.product_url || d.url || '';
+  const rj = d => {
+    const v = d.raw_json;
+    if (v && typeof v === 'object') return v;
+    if (typeof v === 'string') { try { return JSON.parse(v) || {}; } catch (e) { return {}; } }
+    return {};
+  };
+  const dsOrig = d => (d.price_origin_cny != null ? d.price_origin_cny : rj(d).price_origin_cny);
+  const dsWants = d => (d.want_count != null ? d.want_count : rj(d).want_count);
+  const dsVerify = d => d.verify_tag || rj(d).verify_tag || '';
+  const dsSorted = ds.slice().sort((a, b) => {
+    const pa = dsPrice(a), pb = dsPrice(b);
+    if (pa == null && pb == null) return 0;
+    if (pa == null) return 1;
+    if (pb == null) return -1;
+    return pa - pb;
+  });
+  const chTag = d => {
+    const ch = String(d.source_channel || '');
+    if (ch.indexOf('APP_OCR') >= 0 || String(d.data_tag || '').indexOf('APP_OCR') >= 0) return '<span class="tag">手机截图OCR</span>';
+    if (ch) return '<span class="tag">' + esc(ch) + '</span>';
+    return dash(ch);
+  };
+  el.innerHTML = '<h2>③ 国内货源对照</h2>' +
+    '<div class="note">实测（2026-12-26 真机·安卓 WIKO LGN-AN00）：' +
+    '<b>得物</b> App「95分」二手频道搜「celine赛琳包」返回“没有找到相关商品”，该频道只有鞋/服/3C/轻奢，<b>没有奢牌包</b>；得物新品价可读（CELINE AVA ¥7,883 / Cabas ¥5,991）。' +
+    '<b>闲鱼</b> App 可用：adb 截图 + macOS Vision OCR 已跑通，本轮 48 条 Celine 包真实货源入库（价格/成色/想要数/地区/验货宝；已剔除登录横幅等 OCR 噪声）。' +
+    '截图 OCR 拿不到单品详情页 ID 与链接，故 <b>product_url 留空、data_tag=APP_OCR</b>，不编造链接；同款匹配一律<b>人工确认</b>，名称相似不自动认定。</div>' +
+    '<h3>国内货源（' + ds.length + ' · 按价格升序）</h3>' + table(['平台','标题','价格(元)','原价','成色','想要','地区','验货宝','渠道','采集','链接'],
+      dsSorted.map(d => '<tr><td>' + dash(d.platform) + '</td><td style="max-width:320px"><span style="display:inline-block;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom" title="' + esc(d.title || '') + '">' + dash((d.title || '').slice(0, 60)) + '</span></td><td>' + num(dsPrice(d)) + '</td><td>' + num(dsOrig(d)) + '</td><td>' + dash(d.condition) + '</td><td>' + num(dsWants(d)) + '</td><td>' + dash(d.city) + '</td><td>' + (dsVerify(d) ? '<span class="tag ok">' + esc(dsVerify(d)) + '</span>' : '<span class="tag">未标</span>') + '</td><td>' + chTag(d) + '</td><td>' + dash((d.collect_date || d.collected_at || '').slice(5, 10)) + '</td><td>' + (dsUrl(d) ? '<a href="' + esc(dsUrl(d)) + '" target="_blank" rel="noopener">打开</a>' : '<span class="tag warn" title="App 截图 OCR 采集，无单品详情页链接">截图取证</span>') + '</td></tr>'),
+      '国内货源为空（手机 App 截图 OCR 采集链已就绪：collector/mobile/xianyu_ocr.py → tools/mobile_to_batch.py → uploader → domestic_sources）') +
+    '<h3>同款候选（' + mc.length + ' · 本机已确认 ' + localConf.length + '）</h3>' + table(['KREAM 款','国内货源','匹配分','依据','状态','操作'],
+      mc.map(m => {
+        const k = matchKeyOf(m);
+        return '<tr><td>' + esc(m.product_key || m.kream_key || '') + '</td><td>' + esc(m.source_key || '') + '</td><td>' + num(m.match_score) + '</td><td>' + esc((m.match_basis || '').slice(0, 40)) + '</td><td>' + matchTagOf(m) + '</td>' +
+          '<td><a href="#" onclick="decideMatch(\'' + esc(k) + '\',\'confirm\');return false">确认同款</a> · <a href="#" onclick="decideMatch(\'' + esc(k) + '\',\'reject\');return false">否决</a> · <a href="#" onclick="decideMatch(\'' + esc(k) + '\',null);return false">撤销</a></td></tr>';
+      }),
+      '还没有同款候选（先要有国内货源 + KREAM 商品两侧数据，才会算出候选）') +
+    '<h3>人工确认的配对（云端 ' + pairs.length + ' · 本机 ' + localConf.length + '）</h3>' + table(['配对','KREAM 款','国内货源','确认人'],
+      pairs.map(p => '<tr><td>' + esc(p.pair_id || '') + '</td><td>' + esc(p.kream_key || '') + '</td><td>' + esc(p.domestic_key || '') + '</td><td>' + dash(p.confirmed_by) + '</td></tr>')
+        .concat(localConf.map(([k, v]) => '<tr><td><span class="tag warn">本机待回写</span></td><td>' + esc(String(k).split('|')[0]) + '</td><td>' + esc(String(k).split('|')[1]) + '</td><td>' + esc(v.by + ' ' + v.at) + '</td></tr>')),
+      '还没有人工确认的配对（利润卡的国内采购价就来自这里）');
+}
+
+/* 逐款缺口：六态落地，缺什么列什么，不填 0（viewQuality 与导出共用同一份判断） */
+function gapRows() {
+  try {
+    return kreamRows().map(r => {
+      const pid = (r.p.product_id || String(r.p.product_key || '').split(':')[1] || '');
+      const hasImg = (typeof IMG_MAP !== 'undefined' && pid && IMG_MAP[pid]) || r.img || (r.p && r.p.image_ref);
+      const miss = [];
+      if (r.bid == null) miss.push('Bid');
+      if (!hasImg) miss.push('图片');
+      if (!r.tradeN) miss.push('成交');
+      if (r.ask == null) miss.push('Ask');
+      if (r.raw && r.raw.bid_status && r.raw.bid_status !== 'OK') miss.push('Bid异常');
+      if (r.fr && r.fr.h != null && r.fr.h > 6) miss.push('超6h');
+      if (r.snapN != null && r.snapN < 3) miss.push('时点<3');
+      return { key: r.p.product_key, title: r.p.title_kr || '', url: r.p.product_url || '', miss: miss };
+    }).filter(x => x.miss.length);
+  } catch (e) { return []; }
+}
+function exportGaps() {
+  const rows = gapRows();
+  const head = ['product_key', '标题', '商品链接', '缺口项'];
+  const body = rows.map(g => [g.key, '"' + String(g.title).replace(/"/g, '""') + '"', '"' + g.url + '"', g.miss.join('|')].join(','));
+  const blob = new Blob(['\ufeff' + head.join(',') + '\n' + body.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kream_gaps_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ===== 数据质量中心（GPT 第三处改造：从开发者排查工具 → 质量产品）===== */
+let QF = { miss: '', q: '', sort: 'sev' };
+const GAP_SEV = {
+  'Bid': 4, 'Ask': 4, '成交': 4, 'Bid异常': 3, '时点<3': 3, '超6h': 1, '图片': 1
+  /* 超6h 不再算作单款严重度：全体过期由页面顶部横幅统一提示，逐行重复只会淹没真正的缺口（GPT 第三轮 §C 第三处） */
+};
+const GAP_WHY = {
+  'Bid': '影响决策：没有求购价就判不了买侧空间',
+  'Ask': '影响决策：没有最低出售价就算不出价差',
+  '成交': '影响决策：没有成交样本就无法评估流动性与波动',
+  'Bid异常': '采集异常：Bid 字段本次取数失败，不是 0',
+  '时点<3': '样本不足：历史时点少于 3 个，不能判趋势',
+  '超6h': '数据老化：超过 6 小时未更新',
+  '图片': '体验问题：无图时显示品牌占位图'
+};
+function setQF(k, v) { QF[k] = v; renderTab(); }
+function gapRows2() {
+  const base = gapRows();
+  return base.map(g => Object.assign({}, g, {
+    sev: g.miss.reduce((a, m) => Math.max(a, GAP_SEV[m] || 1), 0),
+    sevName: g.miss.reduce((a, m) => Math.max(a, GAP_SEV[m] || 1), 0) >= 4 ? '高' : (g.miss.reduce((a, m) => Math.max(a, GAP_SEV[m] || 1), 0) >= 3 ? '中' : (g.miss.reduce((a, m) => Math.max(a, GAP_SEV[m] || 1), 0) >= 2 ? '低' : '提示'))
+  }));
+}
+function gapTag(m) {
+  const sev = GAP_SEV[m] || 1;
+  return '<span class="tag sev sev-' + sev + '" title="' + esc(GAP_WHY[m] || '') + '">' + esc(m) + '</span>';
+}
+async function viewQuality(el) {
+  const snap = cache.price_snapshots || [], rec = cache.records || [], ev = cache.evidence_files || [];
+  const H = (typeof HEALTH !== 'undefined' && HEALTH) ? HEALTH : {};
+  const rate = (H.attempts_today != null && H.attempts_today > 0 && H.ok_today != null) ? H.ok_today / H.attempts_today * 100 : null;
+  const rowsK = kreamRows();
+  const byDate = {};
+  for (const s of snap) { const d = String(s.collected_at || '').slice(0, 10); if (!d) continue; byDate[d] = byDate[d] || { n: 0, bid: 0 }; byDate[d].n++; if (bidOK(s)) byDate[d].bid++; }
+  const all = gapRows2();
+  const gapCount = {};
+  for (const g of all) for (const m of g.miss) gapCount[m] = (gapCount[m] || 0) + 1;
+  const staleRows = all.filter(g => g.miss.indexOf('超6h') >= 0).length;
+  const filt = all.filter(g => (!QF.miss || g.miss.indexOf(QF.miss) >= 0) &&
+    (!QF.q || (String(g.title) + g.key).toLowerCase().includes(QF.q.toLowerCase())))
+    .sort((a, b) => QF.sort === 'sev' ? (b.sev - a.sev) || (b.miss.length - a.miss.length) || a.key.localeCompare(b.key)
+      : (b.miss.length - a.miss.length) || (b.sev - a.sev) || a.key.localeCompare(b.key));
+  const cats = Object.entries(gapCount).sort((a, b) => b[1] - a[1]);
+  const catCard = (k, v) => '<div class="dqcell ' + ((GAP_SEV[k] || 1) >= 4 ? 'bad' : (GAP_SEV[k] || 1) >= 3 ? 'mid' : '') + '" style="cursor:pointer" onclick="setQF(\'miss\',\'' + (QF.miss === k ? '' : k) + '\')">' +
+    '<div class="k">' + esc(k) + (QF.miss === k ? ' · 筛选中' : '') + '</div><div class="v">' + v + '</div><div class="s">' + esc(GAP_WHY[k] || '') + '</div></div>';
+  const staleRatioQ = all.length ? staleRows / all.length : 0;
+  const qBanner = staleRatioQ >= 0.8
+    ? '<div class="banner"><div class="bh">⚠ 数据整体中断</div><div>' + staleRows + '/' + all.length + ' 款最近采集超过 6 小时。链路与决策状态见行情中心三层状态条（①运行 ②历史资产 ③决策）；下面是逐款缺口与证据，补采后自动恢复。</div></div>'
+    : '';
+  el.innerHTML = '<h2>数据质量中心</h2>' + qBanner +
+    '<div class="statusline">' +
+      '<span class="slg">任务成功率 <b>' + (rate == null ? '—' : rate.toFixed(0) + '%') + '</b> ' + (rate == null ? '' : '(' + (H.ok_today || 0) + '/' + (H.attempts_today || 0) + ' 次)') + '</span>' +
+      '<span class="slg">字段更新成功率 <b>' + (rowsK.length ? Math.round(rowsK.filter(x => x.bid != null).length / rowsK.length * 100) : 0) + '%</b> 有 Bid · <b>' + (rowsK.length ? Math.round(rowsK.filter(x => x.ask != null).length / rowsK.length * 100) : 0) + '%</b> 有 Ask</span>' +
+      '<span class="slg">新鲜度 <b>' + staleRows + '</b>/' + all.length + ' 过期 ' + (H.plan && H.plan.freshness_dist ? '（aging ' + (H.plan.freshness_dist.aging || 0) + ' · stale ' + (H.plan.freshness_dist.stale || 0) + '）' : '') + '</span>' +
+      '<span class="slg">有效覆盖率 <b>' + (rowsK.length ? Math.round(rowsK.filter(x => gradeOf(x).g === 'A').length / rowsK.length * 100) : 0) + '%</b> 达 A 级 · <b>' + snap.length + '</b> 时点 / <b>' + Object.keys(byDate).length + '</b> 天</span>' +
+      '<span class="grow"></span><span class="mini">四个数字口径不同，不可互相替代；价格快照按「商品 + 完整时间戳」去重</span>' +
+    '</div>' +
+    '<h3>异常分类（点开只看该类）</h3>' +
+    '<div class="dq"><div class="dqgrid">' + (cats.length ? cats.map(c => catCard(c[0], c[1])).join('') : '<div class="dqcell ok"><div class="k">状态</div><div class="v">0</div><div class="s">当前没有缺口</div></div>') + '</div></div>' +
+    '<h3>异常商品（' + filt.length + ' 款' + (QF.miss || QF.q ? ' · 已筛选' : '') + '）</h3>' +
+    '<div class="row">' +
+      '<input placeholder="搜款号 / 标题" value="' + esc(QF.q) + '" style="max-width:220px" onkeydown="if(event.key===\'Enter\'){QF.q=this.value;renderTab()}">' +
+      '<select onchange="setQF(\'sort\',this.value)">' +
+        [['sev', '按严重度'], ['cnt', '按缺口数量']].map(x => '<option value="' + x[0] + '" ' + (QF.sort === x[0] ? 'selected' : '') + '>' + x[1] + '</option>').join('') + '</select>' +
+      (QF.miss ? '<span class="tag warn">只看：' + esc(QF.miss) + ' <a href="#" onclick="setQF(\'miss\',\'\');return false">×</a></span>' : '') +
+      '<span class="grow"></span><button onclick="exportGaps()">导出缺口清单 CSV</button>' +
+    '</div>' +
+    (filt.length ? '<div class="tablewrap"><table class="cardtbl"><thead><tr><th>商品</th><th>严重度</th><th>缺口项</th><th>最近采集</th><th>证据</th></tr></thead><tbody>' +
+      filt.map(g => {
+        const rr = rowsK.find(x => x.p.product_key === g.key);
+        return '<tr><td class="tcol1"><b>' + esc(g.key.split(':')[1] || g.key) + '</b> <span class="muted">' + esc(String(g.title).slice(0, 34)) + '</span></td>' +
+          '<td><span class="tag ' + (g.sev >= 4 ? 'danger' : g.sev >= 2 ? 'warn' : '') + '">' + g.sevName + '</span></td>' +
+          '<td style="white-space:normal">' + g.miss.map(gapTag).join(' ') + '</td>' +
+          '<td>' + (rr ? frTag(rr.updated) : '—') + '</td>' +
+          '<td>' + (g.url ? '<a href="' + esc(g.url) + '" target="_blank" rel="noopener">KREAM ↗</a>' : '<span class="tag warn">无链接</span>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>'
+      : '<div class="empty">该筛选下没有异常商品</div>') +
+    '<div class="small muted" style="margin-top:8px">严重度：高=影响决策（Bid / Ask / 成交缺失）、中=采集异常或样本不足、低=数据老化、提示=体验问题。缺字段一律标缺口，不填 0、不按“已补齐”计。</div>' +
+    '<h3>采集批次追踪（按交易日）</h3>' + table(['日期', '快照条数', '其中带 Bid', '备注'],
+      Object.entries(byDate).sort().map(([d, v]) => '<tr><td>' + esc(d) + '</td><td>' + v.n + '</td><td>' + v.bid + '</td><td>' + (v.bid === 0 ? '<span class="tag warn">全无 Bid</span>' : '') + '</td></tr>'),
+      '还没有价格快照') +
+    '<h3>采集记录（最近 40 条）</h3>' + table(['时间', '平台', '商品', 'Bid', 'Bid 状态', 'Ask', '成交', '证据'],
+      rec.slice(0, 40).map(r => '<tr><td>' + fmt(r.collected_at) + '</td><td>' + dash(r.platform) + '</td><td>' + esc((r.product_id || r.product_key || '')) + '</td><td>' + num(r.bid_krw) + '</td><td>' + dash(r.bid_status) + '</td><td>' + num(r.ask_krw) + '</td><td>' + num(r.last_sale_krw) + '</td><td>' + (r.evidence_file ? '<a href="#" onclick="showEv(\'' + esc(r.evidence_file) + '\');return false">证据</a>' : '<span class="tag warn">无</span>') + '</td></tr>'),
+      '还没有采集记录') +
+    '<h3>证据文件（' + ev.length + '）</h3>' + table(['文件名', '类型', '大小', '时间'],
+      ev.slice(0, 30).map(f => '<tr><td>' + esc(f.file_name || f.evidence_key || '') + '</td><td>' + dash(f.content_type) + '</td><td>' + num(f.size_bytes) + '</td><td>' + fmt(f.collected_at) + '</td></tr>'),
+      '还没有证据文件');
+}
+async function showEv(key) {
+  const f = (cache.evidence_files || []).find(x => x.evidence_key === key);
+  if (!f || !f.storage_path) return openModal('证据', '<div class="empty">证据未上传</div>');
+  const r = await cloud.storage.createSignedUrl(f.storage_path, 600);
+  openModal('证据', r.data ? '<a href="' + esc(r.data) + '" target="_blank" rel="noopener">打开证据 ↗</a>' : '<div class="empty">链接不可用</div>');
+}
+
+function renderTab() {
+  const c = document.getElementById('content');
+  const map = { overview: viewOverview, kream: viewKream, sourcing: viewSourcing, quality: viewQuality };
+  Promise.resolve((map[tab] || viewOverview)(c)).then(() => {
+    saveUrl();
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    const i = TABS.findIndex(t => t[0] === tab);
+    if (i >= 0) document.querySelectorAll('nav button')[i].classList.add('active');
+    if (DT.pendingPk) { const pk = DT.pendingPk; DT.pendingPk = null; if (kreamRows().some(x => x.p.product_key === pk)) openKreamDetail(pk, DT.tab); }
+  }).catch(e => c.innerHTML = '<div class="err">加载失败：' + esc(e.message) + '</div>');
+}
+initFromUrl();
+initKeys();
+renderLogin();
 </script>
 </body></html>
