@@ -7,7 +7,7 @@ function imgUrl(p){
   if(!p) return p;
   if(/^https?:\/\//.test(p)) return p;
   var b=location.pathname; b=b.slice(0,b.lastIndexOf('/')+1);
-  return b+String(p).replace(/^\/+/, '')+'?v=20261231g';
+  return b+String(p).replace(/^\/+/, '')+'?v=20261231h';
 }
 </script>
 <script src="static_api.js"></script>
@@ -120,7 +120,7 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
 <div class="wrap">
   <div class="top">
     <div class="brand">KREAM 韩国站行情 <small>真实公开榜单 · 看图 → 按品牌筛 → 同款货源优先级</small></div>
-    <div id="krnavlinks"><a href="desk.html?v=20261231g">工作台</a><a href="flow.html?v=20261231g">带我跑</a><a href="collector.html?v=20261231g">采集台</a><a href="kream.html?v=20261231g">KREAM 行情</a><a href="sources.html?v=20261231g">国内货源</a><a href="verify.html?v=20261231g">待核验</a><a href="decision.html?v=20261231g">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261231g">采购管理</a><a href="health.html?v=20261231g">设置与数据健康</a></div>
+    <div id="krnavlinks"><a href="desk.html?v=20261231h">工作台</a><a href="flow.html?v=20261231h">带我跑</a><a href="collector.html?v=20261231h">采集台</a><a href="kream.html?v=20261231h">KREAM 行情</a><a href="sources.html?v=20261231h">国内货源</a><a href="verify.html?v=20261231h">待核验</a><a href="decision.html?v=20261231h">采购结论</a><i class="navspacer"></i><a href="procurement.html?v=20261231h">采购管理</a><a href="health.html?v=20261231h">设置与数据健康</a></div>
   </div>
 
 
@@ -182,8 +182,8 @@ input[type=search],select{font:13px/1.5 inherit;border:1px solid var(--line);bor
         <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="onlyImg">只看有图</label>
       </div>
       <div class="bar">
-        <a class="btn" href="collector.html?v=20261231g">去采集台补采</a>
-        <a class="btn" href="decision.html?v=20261231g">看采购结论</a>
+        <a class="btn" href="collector.html?v=20261231h">去采集台补采</a>
+        <a class="btn" href="decision.html?v=20261231h">看采购结论</a>
       </div>
     </div>
     <div class="catpick" id="catPick">
@@ -863,18 +863,21 @@ function loadMatch(x){
 
 
 /* ===== KREAM 采集台（选品类/品牌/款数 → 采集 → 图墙） ===== */
-var KCB=['CELINE','LOUIS VUITTON','CHANEL','DIOR','HERMES','GUCCI','PRADA','BOTTEGA VENETA','SAINT LAURENT','NIKE','JORDAN','NEW BALANCE','ADIDAS','SALOMON','ASICS',"ARC'TERYX",'MONCLER','APPLE'];
+
 var KCJOB=null, KCT0=0, KCTIMER=null;
 
 function kcFillBrands(){
-  var sel=$('kcBrand'); if(!sel||sel.dataset.filled)return;
-  var have={}; (DATA&&DATA.items||[]).forEach(function(x){if(x.brand)have[String(x.brand).toUpperCase()]=1;});
-  var list=KCB.slice();
-  Object.keys(have).forEach(function(b){ if(list.indexOf(b)<0) list.push(b); });
+  var sel=$('kcBrand'); if(!sel)return;
+  /* 品牌下拉一律用 KREAM 原样写法（源站品牌过滤区分大小写，大写会过滤成 0 条） */
+  var cnt={}; (DATA&&DATA.items||[]).forEach(function(x){
+    if(x.brand){ var b=String(x.brand); cnt[b]=(cnt[b]||0)+1; }
+  });
+  var list=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b);});
+  var cur=sel.value||'';
   sel.innerHTML='<option value="">品牌：全部</option>'+list.map(function(b){
-    return '<option value="'+b+'"'+(b==='CELINE'?' selected':'')+'>'+b+'</option>';
+    var v=String(b).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+    return '<option value="'+v+'"'+(b===cur?' selected':'')+'>'+v+'（'+cnt[b]+'）</option>';
   }).join('');
-  sel.dataset.filled='1';
 }
 
 var KCAT=null, KC1S=[], KC2S=[], KCQ=[], KCI=0, KCSUM=[], KCRUNNING=false;
