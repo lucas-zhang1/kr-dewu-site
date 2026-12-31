@@ -1,8 +1,8 @@
 {
  "meta": {
-  "source_file": "collector/probes_v2/output/kream_rank_raw_cumulative_15batches_20261231T031057Z.json",
-  "source_count": 176,
-  "batch_count": 15,
+  "source_file": "collector/probes_v2/output/kream_rank_raw_cumulative_17batches_20261231T032405Z.json",
+  "source_count": 183,
+  "batch_count": 17,
   "batches": {
    "20261229_165843+20261230T080136Z": 76,
    "20261230T084503Z": 20,
@@ -18,11 +18,13 @@
    "20261231T021353Z": 10,
    "20261231T024954Z": 30,
    "20261231T030030Z": 10,
-   "20261231T031057Z": 3
+   "20261231T031057Z": 3,
+   "20261231T032331Z": 4,
+   "20261231T032405Z": 10
   },
   "snapshot_run": "dec-20261229T023216Z",
   "snapshot_file": "procurement/out/snapshots/dec-20261229T023216Z.json",
-  "generated_at": "2026-12-31T11:11:49+08:00",
+  "generated_at": "2026-12-31T11:25:02+08:00",
   "fx_krw_to_cny": 0.0050108,
   "fx_source": "中国外汇交易中心 2026-12-25 9:15 中间价：1元=199.57韩元",
   "quote_ready_count": 153,
@@ -69,10 +71,11 @@
   "covered_today": 0,
   "total_skus": 57,
   "covered_days": null,
-  "attempts_today": 293,
+  "attempts_today": 294,
   "consecutive_fail": null,
-  "last_batch_at": "2026-12-29 15:29:34",
-  "last_code": "000"
+  "last_batch_at": "2026-12-31 11:25:02",
+  "last_code": "OK",
+  "channel": "reefapi"
  },
  "quote_rule": {
   "trade_rows": 6,
@@ -17021,6 +17024,11 @@
      "batch": "20261231T030030Z",
      "date": "20261231",
      "price_krw": 1607000
+    },
+    {
+     "batch": "20261231T032331Z",
+     "date": "20261231",
+     "price_krw": 1607000
     }
    ],
    "history_dates": [
@@ -17030,8 +17038,8 @@
    "history_days": 2,
    "trend_ready": false,
    "quote": {
-    "as_of": "2026-12-31T03:00:30+00:00",
-    "source_file": "collector/probes_v2/output/kream_rank_20261231T030030Z.json",
+    "as_of": "2026-12-31T03:23:31+00:00",
+    "source_file": "collector/probes_v2/output/kream_rank_20261231T032331Z.json",
     "trades": [
      {
       "date": "2026-12-30T15:41:05Z",
@@ -17080,8 +17088,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T030030Z",
-   "collected_at": "2026-12-31T11:02:19+08:00",
+   "batch": "20261231T032331Z",
+   "collected_at": "2026-12-31T11:23:36+08:00",
    "kream_category": [
     "가방",
     "기타 가방"
@@ -18173,6 +18181,16 @@
      "batch": "20261231T030030Z",
      "date": "20261231",
      "price_krw": 2930000
+    },
+    {
+     "batch": "20261231T032331Z",
+     "date": "20261231",
+     "price_krw": 2930000
+    },
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 2930000
     }
    ],
    "history_dates": [
@@ -18231,8 +18249,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T030030Z",
-   "collected_at": "2026-12-31T11:02:19+08:00",
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
    "kream_category": [
     "가방",
     "숄더백"
@@ -19116,6 +19134,11 @@
      "batch": "20261231T030030Z",
      "date": "20261231",
      "price_krw": 1439000
+    },
+    {
+     "batch": "20261231T032331Z",
+     "date": "20261231",
+     "price_krw": 1439000
     }
    ],
    "history_dates": [
@@ -19174,8 +19197,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T030030Z",
-   "collected_at": "2026-12-31T11:02:19+08:00",
+   "batch": "20261231T032331Z",
+   "collected_at": "2026-12-31T11:23:36+08:00",
    "kream_category": [
     "가방",
     "클러치"
@@ -19452,6 +19475,11 @@
      "batch": "20261231T030030Z",
      "date": "20261231",
      "price_krw": 1065000
+    },
+    {
+     "batch": "20261231T032331Z",
+     "date": "20261231",
+     "price_krw": 1065000
     }
    ],
    "history_dates": [
@@ -19511,8 +19539,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T030030Z",
-   "collected_at": "2026-12-31T11:02:19+08:00",
+   "batch": "20261231T032331Z",
+   "collected_at": "2026-12-31T11:23:36+08:00",
    "kream_category": [
     "가방",
     "미니백"
@@ -25150,12 +25178,12 @@
    "brand": "Louis Vuitton",
    "title_kr": "루이비통 알마 BB 모노그램",
    "model_en": "Louis Vuitton Alma BB Monogram",
-   "price_krw": 2750000,
-   "price_cny": 13779.7,
+   "price_krw": 2795000,
+   "price_cny": 14005.19,
    "discount_pct": null,
    "trades": 241,
    "reviews": 36,
-   "watch": 6312,
+   "watch": 6319,
    "bid_krw": 2501000,
    "ask_krw": 2750000,
    "last_krw": 2512000,
@@ -25287,6 +25315,11 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 2750000
+    },
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 2795000
     }
    ],
    "history_dates": [
@@ -25294,9 +25327,10 @@
     "20261225",
     "20261228",
     "20261229",
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 5,
+   "history_days": 6,
    "trend_ready": false,
    "quote": {
     "as_of": "2026-12-30T17:36:02+08:00",
@@ -25349,8 +25383,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
    "kream_category": [
     "가방",
     "숄더백"
@@ -25452,6 +25486,52 @@
     }
    ],
    "kream_detail_at": "2026-12-30T09:55:09+00:00"
+  },
+  {
+   "product_id": "47210",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 포쉐트 악세수아 NM 모노그램",
+   "model_en": "Louis Vuitton Pochette Accessoires NM Monogram",
+   "price_krw": 2350000,
+   "price_cny": 11775.38,
+   "discount_pct": null,
+   "trades": 232,
+   "reviews": 18,
+   "watch": 5355,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/47210",
+   "category": "가방 / 숄더백",
+   "image_local": "images/47210.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 2350000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
+   "kream_category": [
+    "가방",
+    "숄더백"
+   ]
   },
   {
    "product_id": "46016",
@@ -28260,9 +28340,9 @@
    "price_krw": 2879000,
    "price_cny": 14426.09,
    "discount_pct": null,
-   "trades": 118,
+   "trades": 119,
    "reviews": 23,
-   "watch": 2701,
+   "watch": 2707,
    "bid_krw": 2603000,
    "ask_krw": 2879000,
    "last_krw": 2965000,
@@ -28284,12 +28364,18 @@
      "batch": "20261230T095522Z",
      "date": "20261230",
      "price_krw": 2879000
+    },
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 2879000
     }
    ],
    "history_dates": [
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 1,
+   "history_days": 2,
    "trend_ready": false,
    "quote": {
     "as_of": "2026-12-30T17:36:02+08:00",
@@ -28342,8 +28428,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095522Z",
-   "collected_at": "2026-12-31T09:55:11+08:00",
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
    "kream_category": [
     "가방",
     "숄더백"
@@ -29070,6 +29156,52 @@
    "kream_detail_at": "2026-12-30T09:34:06+00:00"
   },
   {
+   "product_id": "47216",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 네오노에 MM 모노그램 카라멜",
+   "model_en": "Louis Vuitton Neonoe MM Monogram Caramel",
+   "price_krw": 3619000,
+   "price_cny": 18134.09,
+   "discount_pct": null,
+   "trades": 89,
+   "reviews": 20,
+   "watch": 1689,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/47216",
+   "category": "가방 / 숄더백",
+   "image_local": "images/47216.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 3619000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
+   "kream_category": [
+    "가방",
+    "숄더백"
+   ]
+  },
+  {
    "product_id": "146444",
    "brand": "Celine",
    "title_kr": "Celine 셀린느 미디움 아바 트리옹프 백 스무스 카프스킨 탄 41%",
@@ -29325,6 +29457,98 @@
    "kream_detail_at": "2026-12-30T09:34:09+00:00"
   },
   {
+   "product_id": "110347",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 네오노에 BB 모노그램",
+   "model_en": "Louis Vuitton Neonoe BB Monogram",
+   "price_krw": 3050000,
+   "price_cny": 15282.94,
+   "discount_pct": null,
+   "trades": 84,
+   "reviews": 14,
+   "watch": 2809,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/110347",
+   "category": "가방 / 숄더백",
+   "image_local": "images/110347.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 3050000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
+   "kream_category": [
+    "가방",
+    "숄더백"
+   ]
+  },
+  {
+   "product_id": "85899",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 루프 호보 모노그램",
+   "model_en": "Louis Vuitton Loop Hobo Monogram",
+   "price_krw": 3700000,
+   "price_cny": 18539.96,
+   "discount_pct": 9,
+   "trades": 78,
+   "reviews": 60,
+   "watch": 2755,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/85899",
+   "category": "가방 / 숄더백",
+   "image_local": "images/85899.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 3700000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
+   "kream_category": [
+    "가방",
+    "숄더백"
+   ]
+  },
+  {
    "product_id": "526431",
    "brand": "Celine",
    "title_kr": "Celine 셀린느 틴 오노린 백 트리옹프 캔버스 앤 카프스킨 탄",
@@ -29552,6 +29776,52 @@
     }
    ],
    "kream_detail_at": "2026-12-30T09:34:12+00:00"
+  },
+  {
+   "product_id": "53302",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 루프 모노그램",
+   "model_en": "Louis Vuitton Loop Monogram",
+   "price_krw": 3400000,
+   "price_cny": 17036.72,
+   "discount_pct": null,
+   "trades": 70,
+   "reviews": 24,
+   "watch": 2829,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/53302",
+   "category": "가방 / 숄더백",
+   "image_local": "images/53302.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 3400000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
+   "kream_category": [
+    "가방",
+    "숄더백"
+   ]
   },
   {
    "product_id": "48587",
@@ -30019,6 +30289,52 @@
    "kream_detail_at": "2026-12-30T09:34:18+00:00"
   },
   {
+   "product_id": "56575",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 네오노에 MM 모노그램 블랙",
+   "model_en": "Louis Vuitton Neonoe MM Monogram Black",
+   "price_krw": 3750000,
+   "price_cny": 18790.5,
+   "discount_pct": null,
+   "trades": 53,
+   "reviews": 12,
+   "watch": 1787,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/56575",
+   "category": "가방 / 숄더백",
+   "image_local": "images/56575.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 3750000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
+   "kream_category": [
+    "가방",
+    "숄더백"
+   ]
+  },
+  {
    "product_id": "423313",
    "brand": "Celine",
    "title_kr": "Celine 셀린느 백팩 보니 트리옹프 캔버스 카프스킨 탄 24%",
@@ -30253,6 +30569,52 @@
     }
    ],
    "kream_detail_at": "2026-12-30T09:34:21+00:00"
+  },
+  {
+   "product_id": "88093",
+   "brand": "Louis Vuitton",
+   "title_kr": "루이비통 스피디 반둘리에 20 모노그램 베이지",
+   "model_en": "Louis Vuitton Speedy Bandouliere 20 Monogram Beige",
+   "price_krw": 3200000,
+   "price_cny": 16034.56,
+   "discount_pct": null,
+   "trades": 47,
+   "reviews": 14,
+   "watch": 2810,
+   "bid_krw": null,
+   "ask_krw": null,
+   "last_krw": null,
+   "trade_count_krw": null,
+   "detail_source": null,
+   "quote_status": "NO_SNAPSHOT",
+   "missing_fields": [
+    "bid_krw",
+    "ask_krw",
+    "last_krw"
+   ],
+   "source_url": "https://kream.co.kr/products/88093",
+   "category": "가방 / 숄더백",
+   "image_local": "images/88093.png",
+   "image_remote": null,
+   "history": [
+    {
+     "batch": "20261231T032405Z",
+     "date": "20261231",
+     "price_krw": 3200000
+    }
+   ],
+   "history_dates": [
+    "20261231"
+   ],
+   "history_days": 1,
+   "trend_ready": false,
+   "quote": null,
+   "batch": "20261231T032405Z",
+   "collected_at": "2026-12-31T11:25:02+08:00",
+   "kream_category": [
+    "가방",
+    "숄더백"
+   ]
   },
   {
    "product_id": "380866",
