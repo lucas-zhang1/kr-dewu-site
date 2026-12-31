@@ -1,8 +1,8 @@
 {
  "meta": {
-  "source_file": "collector/probes_v2/output/kream_rank_raw_cumulative_14batches_20261231T030030Z.json",
+  "source_file": "collector/probes_v2/output/kream_rank_raw_cumulative_15batches_20261231T031057Z.json",
   "source_count": 176,
-  "batch_count": 14,
+  "batch_count": 15,
   "batches": {
    "20261229_165843+20261230T080136Z": 76,
    "20261230T084503Z": 20,
@@ -17,11 +17,12 @@
    "20261231T021347Z": 10,
    "20261231T021353Z": 10,
    "20261231T024954Z": 30,
-   "20261231T030030Z": 10
+   "20261231T030030Z": 10,
+   "20261231T031057Z": 3
   },
   "snapshot_run": "dec-20261229T023216Z",
   "snapshot_file": "procurement/out/snapshots/dec-20261229T023216Z.json",
-  "generated_at": "2026-12-31T11:02:19+08:00",
+  "generated_at": "2026-12-31T11:11:49+08:00",
   "fx_krw_to_cny": 0.0050108,
   "fx_source": "中国外汇交易中心 2026-12-25 9:15 中间价：1元=199.57韩元",
   "quote_ready_count": 153,
@@ -68,11 +69,10 @@
   "covered_today": 0,
   "total_skus": 57,
   "covered_days": null,
-  "attempts_today": 294,
+  "attempts_today": 293,
   "consecutive_fail": null,
-  "last_batch_at": "2026-12-31 11:02:19",
-  "last_code": "OK",
-  "channel": "reefapi"
+  "last_batch_at": "2026-12-29 15:29:34",
+  "last_code": "000"
  },
  "quote_rule": {
   "trade_rows": 6,
@@ -106,7 +106,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/83946",
    "category": "가방 / 백팩",
-   "image_local": "/images/83946.png",
+   "image_local": "images/83946.png",
    "image_remote": null,
    "history": [
     {
@@ -301,7 +301,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/385408",
    "category": "가방 / 토트백",
-   "image_local": "/images/385408.png",
+   "image_local": "images/385408.png",
    "image_remote": null,
    "history": [
     {
@@ -501,7 +501,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/64894",
    "category": "가방 / 숄더백",
-   "image_local": "/images/64894.png",
+   "image_local": "images/64894.png",
    "image_remote": null,
    "history": [
     {
@@ -598,7 +598,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/97807",
    "category": "가방 / 더플백",
-   "image_local": "/images/97807.png",
+   "image_local": "images/97807.png",
    "image_remote": null,
    "history": [
     {
@@ -793,7 +793,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/115774",
    "category": "가방 / 미니백",
-   "image_local": "/images/115774.png",
+   "image_local": "images/115774.png",
    "image_remote": null,
    "history": [
     {
@@ -1107,7 +1107,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/101705",
    "category": "가방 / 크로스백",
-   "image_local": "/images/101705.png",
+   "image_local": "images/101705.png",
    "image_remote": null,
    "history": [
     {
@@ -1302,7 +1302,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/140929",
    "category": "가방 / 백팩",
-   "image_local": "/images/140929.png",
+   "image_local": "images/140929.png",
    "image_remote": null,
    "history": [
     {
@@ -1394,7 +1394,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/300957",
    "category": "가방 / 백팩",
-   "image_local": "/images/300957.png",
+   "image_local": "images/300957.png",
    "image_remote": null,
    "history": [
     {
@@ -1594,7 +1594,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/115809",
    "category": "가방 / 숄더백",
-   "image_local": "/images/115809.png",
+   "image_local": "images/115809.png",
    "image_remote": null,
    "history": [
     {
@@ -1835,7 +1835,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/235772",
    "category": "가방 / 백팩",
-   "image_local": "/images/235772.png",
+   "image_local": "images/235772.png",
    "image_remote": null,
    "history": [
     {
@@ -2035,7 +2035,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/276092",
    "category": "가방 / 백팩",
-   "image_local": "/images/276092.png",
+   "image_local": "images/276092.png",
    "image_remote": null,
    "history": [
     {
@@ -2234,7 +2234,7 @@
    ],
    "source_url": "https://kream.co.kr/products/64898",
    "category": "가방 / 숄더백",
-   "image_local": "/images/64898.png",
+   "image_local": "images/64898.png",
    "image_remote": null,
    "history": [
     {
@@ -2280,7 +2280,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/97804",
-   "image_local": "/images/97804.png",
+   "image_local": "images/97804.png",
    "image_remote": null,
    "history": [
     {
@@ -2467,7 +2467,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/114689",
-   "image_local": "/images/114689.webp",
+   "image_local": "images/114689.webp",
    "image_remote": null,
    "history": [
     {
@@ -2696,7 +2696,7 @@
    ],
    "source_url": "https://kream.co.kr/products/205494",
    "category": "가방 / 숄더백",
-   "image_local": "/images/205494.png",
+   "image_local": "images/205494.png",
    "image_remote": null,
    "history": [
     {
@@ -2743,7 +2743,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/231512",
    "category": "가방 / 숄더백",
-   "image_local": "/images/231512.png",
+   "image_local": "images/231512.png",
    "image_remote": null,
    "history": [
     {
@@ -2948,7 +2948,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/173409",
    "category": "가방 / 백팩",
-   "image_local": "/images/173409.png",
+   "image_local": "images/173409.png",
    "image_remote": null,
    "history": [
     {
@@ -3040,7 +3040,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/84450",
    "category": "가방 / 백팩",
-   "image_local": "/images/84450.png",
+   "image_local": "images/84450.png",
    "image_remote": null,
    "history": [
     {
@@ -3235,7 +3235,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/100575",
    "category": "가방 / 백팩",
-   "image_local": "/images/100575.png",
+   "image_local": "images/100575.png",
    "image_remote": null,
    "history": [
     {
@@ -3429,7 +3429,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/49567",
-   "image_local": "/images/49567.webp",
+   "image_local": "images/49567.webp",
    "image_remote": null,
    "history": [
     {
@@ -3644,7 +3644,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/107609",
    "category": "가방 / 토트백",
-   "image_local": "/images/107609.png",
+   "image_local": "images/107609.png",
    "image_remote": null,
    "history": [
     {
@@ -3844,7 +3844,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/86011",
    "category": "가방 / 크로스백",
-   "image_local": "/images/86011.png",
+   "image_local": "images/86011.png",
    "image_remote": null,
    "history": [
     {
@@ -4039,7 +4039,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/79218",
    "category": "가방 / 백팩",
-   "image_local": "/images/79218.png",
+   "image_local": "images/79218.png",
    "image_remote": null,
    "history": [
     {
@@ -4233,7 +4233,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/38598",
-   "image_local": "/images/38598.png",
+   "image_local": "images/38598.png",
    "image_remote": null,
    "history": [
     {
@@ -4422,7 +4422,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/252714",
    "category": "가방 / 백팩",
-   "image_local": "/images/252714.png",
+   "image_local": "images/252714.png",
    "image_remote": null,
    "history": [
     {
@@ -4617,7 +4617,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/82955",
    "category": "가방 / 크로스백",
-   "image_local": "/images/82955.png",
+   "image_local": "images/82955.png",
    "image_remote": null,
    "history": [
     {
@@ -4812,7 +4812,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/146207",
    "category": "가방 / 백팩",
-   "image_local": "/images/146207.png",
+   "image_local": "images/146207.png",
    "image_remote": null,
    "history": [
     {
@@ -5006,7 +5006,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/49566",
-   "image_local": "/images/49566.webp",
+   "image_local": "images/49566.webp",
    "image_remote": null,
    "history": [
     {
@@ -5221,7 +5221,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/192080",
    "category": "가방 / 숄더백",
-   "image_local": "/images/192080.png",
+   "image_local": "images/192080.png",
    "image_remote": null,
    "history": [
     {
@@ -5426,7 +5426,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/171487",
    "category": "가방 / 백팩",
-   "image_local": "/images/171487.png",
+   "image_local": "images/171487.png",
    "image_remote": null,
    "history": [
     {
@@ -5621,7 +5621,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/126678",
    "category": "가방 / 토트백",
-   "image_local": "/images/126678.png",
+   "image_local": "images/126678.png",
    "image_remote": null,
    "history": [
     {
@@ -5935,7 +5935,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/126670",
    "category": "가방 / 토트백",
-   "image_local": "/images/126670.png",
+   "image_local": "images/126670.png",
    "image_remote": null,
    "history": [
     {
@@ -6038,7 +6038,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/186625",
    "category": "가방 / 크로스백",
-   "image_local": "/images/186625.png",
+   "image_local": "images/186625.png",
    "image_remote": null,
    "history": [
     {
@@ -6130,7 +6130,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/45789",
    "category": "지갑 / 카드 지갑",
-   "image_local": "/images/45789.png",
+   "image_local": "images/45789.png",
    "image_remote": null,
    "history": [
     {
@@ -6339,7 +6339,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/397316",
    "category": "가방 / 크로스백",
-   "image_local": "/images/397316.png",
+   "image_local": "images/397316.png",
    "image_remote": null,
    "history": [
     {
@@ -6431,7 +6431,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/51701",
    "category": "가방 / 클러치",
-   "image_local": "/images/51701.png",
+   "image_local": "images/51701.png",
    "image_remote": null,
    "history": [
     {
@@ -6647,7 +6647,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/144107",
    "category": "가방 / 크로스백",
-   "image_local": "/images/144107.png",
+   "image_local": "images/144107.png",
    "image_remote": null,
    "history": [
     {
@@ -6738,7 +6738,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/36753",
-   "image_local": "/images/36753.png",
+   "image_local": "images/36753.png",
    "image_remote": null,
    "history": [
     {
@@ -6927,7 +6927,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/45797",
    "category": "지갑 / 카드 지갑",
-   "image_local": "/images/45797.png",
+   "image_local": "images/45797.png",
    "image_remote": null,
    "history": [
     {
@@ -7136,7 +7136,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/50119",
    "category": "지갑 / 카드 지갑",
-   "image_local": "/images/50119.png",
+   "image_local": "images/50119.png",
    "image_remote": null,
    "history": [
     {
@@ -7335,7 +7335,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/58098",
    "category": "가방 / 백팩",
-   "image_local": "/images/58098.png",
+   "image_local": "images/58098.png",
    "image_remote": null,
    "history": [
     {
@@ -7549,7 +7549,7 @@
    ],
    "source_url": "https://kream.co.kr/products/169671",
    "category": "가방 / 숄더백",
-   "image_local": "/images/169671.png",
+   "image_local": "images/169671.png",
    "image_remote": null,
    "history": [
     {
@@ -7591,7 +7591,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/201858",
    "category": "가방 / 백팩",
-   "image_local": "/images/201858.png",
+   "image_local": "images/201858.png",
    "image_remote": null,
    "history": [
     {
@@ -7682,7 +7682,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/97785",
-   "image_local": "/images/97785.png",
+   "image_local": "images/97785.png",
    "image_remote": null,
    "history": [
     {
@@ -7885,7 +7885,7 @@
    ],
    "source_url": "https://kream.co.kr/products/185999",
    "category": "가방 / 토트백",
-   "image_local": "/images/185999.png",
+   "image_local": "images/185999.png",
    "image_remote": null,
    "history": [
     {
@@ -7933,7 +7933,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/55317",
    "category": "지갑 / 반지갑",
-   "image_local": "/images/55317.png",
+   "image_local": "images/55317.png",
    "image_remote": null,
    "history": [
     {
@@ -8142,7 +8142,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/46020",
    "category": "가방 / 숄더백",
-   "image_local": "/images/46020.webp",
+   "image_local": "images/46020.webp",
    "image_remote": null,
    "history": [
     {
@@ -8294,6 +8294,11 @@
      "batch": "20261231T021347Z",
      "date": "20261231",
      "price_krw": 1759000
+    },
+    {
+     "batch": "20261231T031057Z",
+     "date": "20261231",
+     "price_krw": 1759000
     }
    ],
    "history_dates": [
@@ -8357,8 +8362,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261231T021347Z",
-   "collected_at": "2026-12-31T10:13:48+08:00",
+   "batch": "20261231T031057Z",
+   "collected_at": "2026-12-31T11:11:49+08:00",
    "kream_category": [
     "가방",
     "숄더백"
@@ -8500,7 +8505,7 @@
    ],
    "source_url": "https://kream.co.kr/products/48549",
    "category": "가방 / 숄더백",
-   "image_local": "/images/48549.png",
+   "image_local": "images/48549.png",
    "image_remote": null,
    "history": [
     {
@@ -8541,7 +8546,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/36784",
-   "image_local": "/images/36784.webp",
+   "image_local": "images/36784.webp",
    "image_remote": null,
    "history": [
     {
@@ -8756,7 +8761,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/784898",
    "category": "가방 / 크로스백",
-   "image_local": "/images/784898.png",
+   "image_local": "images/784898.png",
    "image_remote": null,
    "history": [
     {
@@ -9063,7 +9068,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/196880",
-   "image_local": "/images/196880.webp",
+   "image_local": "images/196880.webp",
    "image_remote": null,
    "history": [
     {
@@ -9277,7 +9282,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/49493",
-   "image_local": "/images/49493.webp",
+   "image_local": "images/49493.webp",
    "image_remote": null,
    "history": [
     {
@@ -9625,7 +9630,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/295616",
    "category": "가방 / 숄더백",
-   "image_local": "/images/295616.png",
+   "image_local": "images/295616.png",
    "image_remote": null,
    "history": [
     {
@@ -9949,7 +9954,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/48883",
    "category": "패션잡화 / 스카프",
-   "image_local": "/images/48883.png",
+   "image_local": "images/48883.png",
    "image_remote": null,
    "history": [
     {
@@ -10148,7 +10153,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/863204",
    "category": "가방 / 백팩",
-   "image_local": "/images/863204.png",
+   "image_local": "images/863204.png",
    "image_remote": null,
    "history": [
     {
@@ -10239,7 +10244,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/48453",
-   "image_local": "/images/48453.png",
+   "image_local": "images/48453.png",
    "image_remote": null,
    "history": [
     {
@@ -10442,7 +10447,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/135056",
-   "image_local": "/images/135056.png",
+   "image_local": "images/135056.png",
    "image_remote": null,
    "history": [
     {
@@ -10635,7 +10640,7 @@
    ],
    "source_url": "https://kream.co.kr/products/127363",
    "category": "가방 / 토트백",
-   "image_local": "/images/127363.png",
+   "image_local": "images/127363.png",
    "image_remote": null,
    "history": [
     {
@@ -10676,7 +10681,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/141639",
-   "image_local": "/images/141639.png",
+   "image_local": "images/141639.png",
    "image_remote": null,
    "history": [
     {
@@ -10890,7 +10895,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/64516",
-   "image_local": "/images/64516.png",
+   "image_local": "images/64516.png",
    "image_remote": null,
    "history": [
     {
@@ -11090,10 +11095,10 @@
    "brand": "Celine",
    "title_kr": "셀린느 미디움 아바 트리옹프 백 스무스 카프스킨 블랙",
    "model_en": "Celine Medium Ava Triomphe Bag in Smooth Calfskin Black",
-   "price_krw": 2709000,
-   "price_cny": 13574.26,
-   "discount_pct": 26,
-   "trades": 1877,
+   "price_krw": 2700000,
+   "price_cny": 13529.16,
+   "discount_pct": 27,
+   "trades": 1881,
    "reviews": 304,
    "watch": 22000,
    "bid_krw": 2745000,
@@ -11104,7 +11109,8 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/146445",
-   "image_local": "/images/146445.webp",
+   "category": "가방 / 숄더백",
+   "image_local": "images/146445.webp",
    "image_remote": null,
    "history": [
     {
@@ -11251,6 +11257,11 @@
      "batch": "20261230T095149Z",
      "date": "20261230",
      "price_krw": 2709000
+    },
+    {
+     "batch": "20261231T031057Z",
+     "date": "20261231",
+     "price_krw": 2700000
     }
    ],
    "history_dates": [
@@ -11258,9 +11269,10 @@
     "20261225",
     "20261228",
     "20261229",
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 5,
+   "history_days": 6,
    "trend_ready": false,
    "quote": {
     "as_of": "2026-12-30T17:36:02+08:00",
@@ -11313,8 +11325,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095149Z",
-   "collected_at": "2026-12-30T17:51:49+08:00",
+   "batch": "20261231T031057Z",
+   "collected_at": "2026-12-31T11:11:49+08:00",
    "kream_category": [
     "가방",
     "숄더백"
@@ -11451,7 +11463,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/196879",
-   "image_local": "/images/196879.png",
+   "image_local": "images/196879.png",
    "image_remote": null,
    "history": [
     {
@@ -11666,7 +11678,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/45794",
    "category": "지갑 / 반지갑",
-   "image_local": "/images/45794.png",
+   "image_local": "images/45794.png",
    "image_remote": null,
    "history": [
     {
@@ -11874,7 +11886,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/136084",
-   "image_local": "/images/136084.webp",
+   "image_local": "images/136084.webp",
    "image_remote": null,
    "history": [
     {
@@ -12088,7 +12100,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/49486",
-   "image_local": "/images/49486.png",
+   "image_local": "images/49486.png",
    "image_remote": null,
    "history": [
     {
@@ -12296,7 +12308,7 @@
    ],
    "source_url": "https://kream.co.kr/products/266667",
    "category": "가방 / 토트백",
-   "image_local": "/images/266667.png",
+   "image_local": "images/266667.png",
    "image_remote": null,
    "history": [
     {
@@ -12342,7 +12354,7 @@
    ],
    "source_url": "https://kream.co.kr/products/141512",
    "category": "가방 / 토트백",
-   "image_local": "/images/141512.png",
+   "image_local": "images/141512.png",
    "image_remote": null,
    "history": [
     {
@@ -12383,7 +12395,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/53946",
-   "image_local": "/images/53946.png",
+   "image_local": "images/53946.png",
    "image_remote": null,
    "history": [
     {
@@ -12625,7 +12637,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/46025",
-   "image_local": "/images/46025.webp",
+   "image_local": "images/46025.webp",
    "image_remote": null,
    "history": [
     {
@@ -12946,7 +12958,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/36754",
-   "image_local": "/images/36754.png",
+   "image_local": "images/36754.png",
    "image_remote": null,
    "history": [
     {
@@ -13135,7 +13147,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/78117",
    "category": "패션잡화 / 팔찌",
-   "image_local": "/images/78117.png",
+   "image_local": "images/78117.png",
    "image_remote": null,
    "history": [
     {
@@ -13334,7 +13346,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/78122",
    "category": "패션잡화 / 팔찌",
-   "image_local": "/images/78122.png",
+   "image_local": "images/78122.png",
    "image_remote": null,
    "history": [
     {
@@ -13532,7 +13544,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/49848",
-   "image_local": "/images/49848.webp",
+   "image_local": "images/49848.webp",
    "image_remote": null,
    "history": [
     {
@@ -13879,7 +13891,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/68346",
-   "image_local": "/images/68346.png",
+   "image_local": "images/68346.png",
    "image_remote": null,
    "history": [
     {
@@ -14082,7 +14094,8 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/46027",
-   "image_local": "/images/46027.webp",
+   "category": "가방 / 숄더백",
+   "image_local": "images/46027.webp",
    "image_remote": null,
    "history": [
     {
@@ -14224,6 +14237,11 @@
      "batch": "20261230T095149Z",
      "date": "20261230",
      "price_krw": 1780000
+    },
+    {
+     "batch": "20261231T031057Z",
+     "date": "20261231",
+     "price_krw": 1780000
     }
    ],
    "history_dates": [
@@ -14231,9 +14249,10 @@
     "20261225",
     "20261228",
     "20261229",
-    "20261230"
+    "20261230",
+    "20261231"
    ],
-   "history_days": 5,
+   "history_days": 6,
    "trend_ready": false,
    "quote": {
     "as_of": "2026-12-30T17:36:02+08:00",
@@ -14286,8 +14305,8 @@
     "retail_price_krw": null,
     "data_tag": null
    },
-   "batch": "20261230T095149Z",
-   "collected_at": "2026-12-30T17:51:49+08:00",
+   "batch": "20261231T031057Z",
+   "collected_at": "2026-12-31T11:11:49+08:00",
    "kream_category": [
     "가방",
     "숄더백"
@@ -14424,7 +14443,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/146443",
-   "image_local": "/images/146443.webp",
+   "image_local": "images/146443.webp",
    "image_remote": null,
    "history": [
     {
@@ -14772,7 +14791,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/75215",
    "category": "패션잡화 / 머플러",
-   "image_local": "/images/75215.png",
+   "image_local": "images/75215.png",
    "image_remote": null,
    "history": [
     {
@@ -14975,7 +14994,7 @@
    ],
    "source_url": "https://kream.co.kr/products/202419",
    "category": "가방 / 토트백",
-   "image_local": "/images/202419.png",
+   "image_local": "images/202419.png",
    "image_remote": null,
    "history": [
     {
@@ -15017,7 +15036,7 @@
     "ask_krw"
    ],
    "source_url": "https://kream.co.kr/products/49494",
-   "image_local": "/images/49494.webp",
+   "image_local": "images/49494.webp",
    "image_remote": null,
    "history": [
     {
@@ -15308,7 +15327,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/383116",
-   "image_local": "/images/383116.png",
+   "image_local": "images/383116.png",
    "image_remote": null,
    "history": [
     {
@@ -15511,7 +15530,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/53238",
-   "image_local": "/images/53238.png",
+   "image_local": "images/53238.png",
    "image_remote": null,
    "history": [
     {
@@ -15772,7 +15791,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/77624",
    "category": "지갑 / 반지갑",
-   "image_local": "/images/77624.png",
+   "image_local": "images/77624.png",
    "image_remote": null,
    "history": [
     {
@@ -15965,7 +15984,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/46018",
-   "image_local": "/images/46018.webp",
+   "image_local": "images/46018.webp",
    "image_remote": null,
    "history": [
     {
@@ -16298,7 +16317,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/361632",
    "category": "지갑 / 카드 지갑",
-   "image_local": "/images/361632.png",
+   "image_local": "images/361632.png",
    "image_remote": null,
    "history": [
     {
@@ -16497,7 +16516,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/53197",
    "category": "신발 / 스니커즈",
-   "image_local": "/images/53197.png",
+   "image_local": "images/53197.png",
    "image_remote": null,
    "history": [
     {
@@ -16745,7 +16764,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/58882",
-   "image_local": "/images/58882.png",
+   "image_local": "images/58882.png",
    "image_remote": null,
    "history": [
     {
@@ -16985,7 +17004,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/47213",
    "category": "가방 / 기타 가방",
-   "image_local": "/images/47213.png",
+   "image_local": "images/47213.png",
    "image_remote": null,
    "history": [
     {
@@ -17185,7 +17204,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/46023",
    "category": "가방 / 클러치",
-   "image_local": "/images/46023.webp",
+   "image_local": "images/46023.webp",
    "image_remote": null,
    "history": [
     {
@@ -17528,7 +17547,7 @@
    ],
    "source_url": "https://kream.co.kr/products/508980",
    "category": "가방 / 토트백",
-   "image_local": "/images/508980.png",
+   "image_local": "images/508980.png",
    "image_remote": null,
    "history": [
     {
@@ -17570,7 +17589,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/45796",
    "category": "지갑 / 카드 지갑",
-   "image_local": "/images/45796.png",
+   "image_local": "images/45796.png",
    "image_remote": null,
    "history": [
     {
@@ -17773,7 +17792,7 @@
    ],
    "source_url": "https://kream.co.kr/products/57177",
    "category": "가방 / 클러치",
-   "image_local": "/images/57177.png",
+   "image_local": "images/57177.png",
    "image_remote": null,
    "history": [
     {
@@ -17814,7 +17833,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/50524",
-   "image_local": "/images/50524.webp",
+   "image_local": "images/50524.webp",
    "image_remote": null,
    "history": [
     {
@@ -18147,7 +18166,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/49215",
    "category": "가방 / 숄더백",
-   "image_local": "/images/49215.png",
+   "image_local": "images/49215.png",
    "image_remote": null,
    "history": [
     {
@@ -18237,7 +18256,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/46029",
-   "image_local": "/images/46029.png",
+   "image_local": "images/46029.png",
    "image_remote": null,
    "history": [
     {
@@ -18549,7 +18568,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/45791",
    "category": "지갑 / 기타 지갑",
-   "image_local": "/images/45791.png",
+   "image_local": "images/45791.png",
    "image_remote": null,
    "history": [
     {
@@ -18742,7 +18761,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/49489",
-   "image_local": "/images/49489.webp",
+   "image_local": "images/49489.webp",
    "image_remote": null,
    "history": [
     {
@@ -19085,7 +19104,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/136282",
    "category": "가방 / 클러치",
-   "image_local": "/images/136282.png",
+   "image_local": "images/136282.png",
    "image_remote": null,
    "history": [
     {
@@ -19181,7 +19200,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/67913",
-   "image_local": "/images/67913.png",
+   "image_local": "images/67913.png",
    "image_remote": null,
    "history": [
     {
@@ -19416,7 +19435,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/47209",
    "category": "가방 / 미니백",
-   "image_local": "/images/47209.png",
+   "image_local": "images/47209.png",
    "image_remote": null,
    "history": [
     {
@@ -19615,7 +19634,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/465439",
-   "image_local": "/images/465439.webp",
+   "image_local": "images/465439.webp",
    "image_remote": null,
    "history": [
     {
@@ -19932,7 +19951,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/145624",
-   "image_local": "/images/145624.webp",
+   "image_local": "images/145624.webp",
    "image_remote": null,
    "history": [
     {
@@ -20250,7 +20269,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/52341",
    "category": "가방 / 기타 가방",
-   "image_local": "/images/52341.png",
+   "image_local": "images/52341.png",
    "image_remote": null,
    "history": [
     {
@@ -20449,7 +20468,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/526427",
-   "image_local": "/images/526427.png",
+   "image_local": "images/526427.png",
    "image_remote": null,
    "history": [
     {
@@ -20766,7 +20785,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/46636",
-   "image_local": "/images/46636.png",
+   "image_local": "images/46636.png",
    "image_remote": null,
    "history": [
     {
@@ -20979,7 +20998,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/265170",
-   "image_local": "/images/265170.png",
+   "image_local": "images/265170.png",
    "image_remote": null,
    "history": [
     {
@@ -21184,7 +21203,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/45795",
    "category": "지갑 / 반지갑",
-   "image_local": "/images/45795.png",
+   "image_local": "images/45795.png",
    "image_remote": null,
    "history": [
     {
@@ -21377,7 +21396,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/62923",
-   "image_local": "/images/62923.png",
+   "image_local": "images/62923.png",
    "image_remote": null,
    "history": [
     {
@@ -21565,7 +21584,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/383115",
-   "image_local": "/images/383115.png",
+   "image_local": "images/383115.png",
    "image_remote": null,
    "history": [
     {
@@ -21774,7 +21793,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/55316",
    "category": "지갑 / 반지갑",
-   "image_local": "/images/55316.png",
+   "image_local": "images/55316.png",
    "image_remote": null,
    "history": [
     {
@@ -21967,7 +21986,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/346540",
-   "image_local": "/images/346540.png",
+   "image_local": "images/346540.png",
    "image_remote": null,
    "history": [
     {
@@ -22152,7 +22171,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/83787",
    "category": "패션잡화 / 머플러",
-   "image_local": "/images/83787.png",
+   "image_local": "images/83787.png",
    "image_remote": null,
    "history": [
     {
@@ -22349,7 +22368,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/46026",
-   "image_local": "/images/46026.png",
+   "image_local": "images/46026.png",
    "image_remote": null,
    "history": [
     {
@@ -22595,7 +22614,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/51585",
    "category": "신발 / 스니커즈",
-   "image_local": "/images/51585.png",
+   "image_local": "images/51585.png",
    "image_remote": null,
    "history": [
     {
@@ -22843,7 +22862,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/62987",
-   "image_local": "/images/62987.png",
+   "image_local": "images/62987.png",
    "image_remote": null,
    "history": [
     {
@@ -23024,7 +23043,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/223392",
    "category": "지갑 / 카드 지갑",
-   "image_local": "/images/223392.png",
+   "image_local": "images/223392.png",
    "image_remote": null,
    "history": [
     {
@@ -23222,7 +23241,7 @@
    ],
    "source_url": "https://kream.co.kr/products/61450",
    "category": "가방 / 클러치",
-   "image_local": "/images/61450.png",
+   "image_local": "images/61450.png",
    "image_remote": null,
    "history": [
     {
@@ -23263,7 +23282,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/112194",
-   "image_local": "/images/112194.png",
+   "image_local": "images/112194.png",
    "image_remote": null,
    "history": [
     {
@@ -23467,7 +23486,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/243236",
    "category": "가방 / 기타 가방",
-   "image_local": "/images/243236.png",
+   "image_local": "images/243236.png",
    "image_remote": null,
    "history": [
     {
@@ -23665,7 +23684,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/599558",
-   "image_local": "/images/599558.webp",
+   "image_local": "images/599558.webp",
    "image_remote": null,
    "history": [
     {
@@ -23966,7 +23985,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/52481",
-   "image_local": "/images/52481.png",
+   "image_local": "images/52481.png",
    "image_remote": null,
    "history": [
     {
@@ -24163,7 +24182,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/246868",
-   "image_local": "/images/246868.webp",
+   "image_local": "images/246868.webp",
    "image_remote": null,
    "history": [
     {
@@ -24438,7 +24457,7 @@
    ],
    "source_url": "https://kream.co.kr/products/75767",
    "category": "가방 / 클러치",
-   "image_local": "/images/75767.png",
+   "image_local": "images/75767.png",
    "image_remote": null,
    "history": [
     {
@@ -24484,7 +24503,7 @@
    ],
    "source_url": "https://kream.co.kr/products/51070",
    "category": "가방 / 클러치",
-   "image_local": "/images/51070.png",
+   "image_local": "images/51070.png",
    "image_remote": null,
    "history": [
     {
@@ -24593,7 +24612,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/101546",
    "category": "패션잡화 / 목걸이",
-   "image_local": "/images/101546.png",
+   "image_local": "images/101546.png",
    "image_remote": null,
    "history": [
     {
@@ -24803,7 +24822,7 @@
     "ask_krw"
    ],
    "source_url": "https://kream.co.kr/products/50525",
-   "image_local": "/images/50525.webp",
+   "image_local": "images/50525.webp",
    "image_remote": null,
    "history": [
     {
@@ -25104,7 +25123,7 @@
    ],
    "source_url": "https://kream.co.kr/products/55314",
    "category": "가방 / 클러치",
-   "image_local": "/images/55314.png",
+   "image_local": "images/55314.png",
    "image_remote": null,
    "history": [
     {
@@ -25146,7 +25165,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/271093",
    "category": "가방 / 숄더백",
-   "image_local": "/images/271093.png",
+   "image_local": "images/271093.png",
    "image_remote": null,
    "history": [
     {
@@ -25454,7 +25473,7 @@
     "bid_krw"
    ],
    "source_url": "https://kream.co.kr/products/46016",
-   "image_local": "/images/46016.webp",
+   "image_local": "images/46016.webp",
    "image_remote": null,
    "history": [
     {
@@ -25760,7 +25779,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/375693",
-   "image_local": "/images/375693.webp",
+   "image_local": "images/375693.webp",
    "image_remote": null,
    "history": [
     {
@@ -25995,7 +26014,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/50512",
    "category": "가방 / 미니백",
-   "image_local": "/images/50512.png",
+   "image_local": "images/50512.png",
    "image_remote": null,
    "history": [
     {
@@ -26187,7 +26206,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/249182",
-   "image_local": "/images/249182.webp",
+   "image_local": "images/249182.webp",
    "image_remote": null,
    "history": [
     {
@@ -26474,7 +26493,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/63001",
    "category": "패션잡화 / 키링",
-   "image_local": "/images/63001.png",
+   "image_local": "images/63001.png",
    "image_remote": null,
    "history": [
     {
@@ -26667,7 +26686,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/718793",
-   "image_local": "/images/718793.png",
+   "image_local": "images/718793.png",
    "image_remote": null,
    "history": [
     {
@@ -26919,7 +26938,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/190590",
-   "image_local": "/images/190590.webp",
+   "image_local": "images/190590.webp",
    "image_remote": null,
    "history": [
     {
@@ -27187,7 +27206,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/426160",
-   "image_local": "/images/426160.png",
+   "image_local": "images/426160.png",
    "image_remote": null,
    "history": [
     {
@@ -27406,7 +27425,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/445293",
-   "image_local": "/images/445293.png",
+   "image_local": "images/445293.png",
    "image_remote": null,
    "history": [
     {
@@ -27719,7 +27738,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/67909",
    "category": "패션잡화 / 벨트",
-   "image_local": "/images/67909.png",
+   "image_local": "images/67909.png",
    "image_remote": null,
    "history": [
     {
@@ -27951,7 +27970,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/840516",
-   "image_local": "/images/840516.png",
+   "image_local": "images/840516.png",
    "image_remote": null,
    "history": [
     {
@@ -28253,7 +28272,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/286598",
    "category": "가방 / 숄더백",
-   "image_local": "/images/286598.png",
+   "image_local": "images/286598.png",
    "image_remote": null,
    "history": [
     {
@@ -28445,7 +28464,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/145645",
-   "image_local": "/images/145645.png",
+   "image_local": "images/145645.png",
    "image_remote": null,
    "history": [
     {
@@ -28644,7 +28663,7 @@
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/78050",
    "category": "패션잡화 / 머플러",
-   "image_local": "/images/78050.png",
+   "image_local": "images/78050.png",
    "image_remote": null,
    "history": [
     {
@@ -28832,7 +28851,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/160168",
-   "image_local": "/images/160168.png",
+   "image_local": "images/160168.png",
    "image_remote": null,
    "history": [
     {
@@ -29068,7 +29087,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/146444",
-   "image_local": "/images/146444.png",
+   "image_local": "images/146444.png",
    "image_remote": null,
    "history": [
     {
@@ -29323,7 +29342,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/526431",
-   "image_local": "/images/526431.webp",
+   "image_local": "images/526431.webp",
    "image_remote": null,
    "history": [
     {
@@ -29552,7 +29571,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/48587",
-   "image_local": "/images/48587.png",
+   "image_local": "images/48587.png",
    "image_remote": null,
    "history": [
     {
@@ -29746,7 +29765,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/349988",
-   "image_local": "/images/349988.webp",
+   "image_local": "images/349988.webp",
    "image_remote": null,
    "history": [
     {
@@ -30017,7 +30036,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/423313",
-   "image_local": "/images/423313.png",
+   "image_local": "images/423313.png",
    "image_remote": null,
    "history": [
     {
@@ -30253,7 +30272,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/380866",
-   "image_local": "/images/380866.png",
+   "image_local": "images/380866.png",
    "image_remote": null,
    "history": [
     {
@@ -30532,7 +30551,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/627516",
-   "image_local": "/images/627516.png",
+   "image_local": "images/627516.png",
    "image_remote": null,
    "history": [
     {
@@ -30711,7 +30730,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/547550",
-   "image_local": "/images/547550.png",
+   "image_local": "images/547550.png",
    "image_remote": null,
    "history": [
     {
@@ -30944,7 +30963,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/559447",
-   "image_local": "/images/559447.webp",
+   "image_local": "images/559447.webp",
    "image_remote": null,
    "history": [
     {
@@ -31182,7 +31201,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/558190",
-   "image_local": "/images/558190.png",
+   "image_local": "images/558190.png",
    "image_remote": null,
    "history": [
     {
@@ -31377,7 +31396,7 @@
     "bid_krw"
    ],
    "source_url": "https://kream.co.kr/products/460823",
-   "image_local": "/images/460823.png",
+   "image_local": "images/460823.png",
    "image_remote": null,
    "history": [
     {
@@ -31563,7 +31582,7 @@
     "bid_krw"
    ],
    "source_url": "https://kream.co.kr/products/954762",
-   "image_local": "/images/954762.png",
+   "image_local": "images/954762.png",
    "image_remote": null,
    "history": [
     {
@@ -31715,7 +31734,7 @@
     "bid_krw"
    ],
    "source_url": "https://kream.co.kr/products/1193647",
-   "image_local": "/images/1193647.png",
+   "image_local": "images/1193647.png",
    "image_remote": null,
    "history": [
     {
@@ -31881,7 +31900,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/690585",
-   "image_local": "/images/690585.png",
+   "image_local": "images/690585.png",
    "image_remote": null,
    "history": [
     {
@@ -32028,7 +32047,7 @@
     "last_krw"
    ],
    "source_url": "https://kream.co.kr/products/1001980",
-   "image_local": "/images/1001980.png",
+   "image_local": "images/1001980.png",
    "image_remote": null,
    "history": [
     {
@@ -32117,7 +32136,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/1077677",
-   "image_local": "/images/1077677.png",
+   "image_local": "images/1077677.png",
    "image_remote": null,
    "history": [
     {
@@ -32349,7 +32368,7 @@
     "last_krw"
    ],
    "source_url": "https://kream.co.kr/products/1118856",
-   "image_local": "/images/1118856.png",
+   "image_local": "images/1118856.png",
    "image_remote": null,
    "history": [
     {
@@ -32435,7 +32454,7 @@
     "last_krw"
    ],
    "source_url": "https://kream.co.kr/products/1123803",
-   "image_local": "/images/1123803.png",
+   "image_local": "images/1123803.png",
    "image_remote": null,
    "history": [
     {
@@ -32579,7 +32598,7 @@
     "last_krw"
    ],
    "source_url": "https://kream.co.kr/products/1151133",
-   "image_local": "/images/1151133.png",
+   "image_local": "images/1151133.png",
    "image_remote": null,
    "history": [
     {
@@ -32682,7 +32701,7 @@
     "last_krw"
    ],
    "source_url": "https://kream.co.kr/products/1164366",
-   "image_local": "/images/1164366.png",
+   "image_local": "images/1164366.png",
    "image_remote": null,
    "history": [
     {
@@ -32764,7 +32783,7 @@
     "last_krw"
    ],
    "source_url": "https://kream.co.kr/products/1187517",
-   "image_local": "/images/1187517.png",
+   "image_local": "images/1187517.png",
    "image_remote": null,
    "history": [
     {
@@ -32904,7 +32923,7 @@
     "last_krw"
    ],
    "source_url": "https://kream.co.kr/products/1219004",
-   "image_local": "/images/1219004.png",
+   "image_local": "images/1219004.png",
    "image_remote": null,
    "history": [
     {
@@ -33003,7 +33022,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/133656",
-   "image_local": "/images/133656.png",
+   "image_local": "images/133656.png",
    "image_remote": null,
    "history": [
     {
@@ -33206,7 +33225,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/177698",
-   "image_local": "/images/177698.png",
+   "image_local": "images/177698.png",
    "image_remote": null,
    "history": [
     {
@@ -33413,7 +33432,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/441210",
-   "image_local": "/images/441210.png",
+   "image_local": "images/441210.png",
    "image_remote": null,
    "history": [
     {
@@ -33700,7 +33719,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/46639",
-   "image_local": "/images/46639.png",
+   "image_local": "images/46639.png",
    "image_remote": null,
    "history": [
     {
@@ -33995,7 +34014,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/47919",
-   "image_local": "/images/47919.png",
+   "image_local": "images/47919.png",
    "image_remote": null,
    "history": [
     {
@@ -34286,7 +34305,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/49130",
-   "image_local": "/images/49130.png",
+   "image_local": "images/49130.png",
    "image_remote": null,
    "history": [
     {
@@ -34573,7 +34592,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/57675",
-   "image_local": "/images/57675.png",
+   "image_local": "images/57675.png",
    "image_remote": null,
    "history": [
     {
@@ -34801,7 +34820,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/690589",
-   "image_local": "/images/690589.webp",
+   "image_local": "images/690589.webp",
    "image_remote": null,
    "history": [
     {
@@ -35072,7 +35091,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/74825",
-   "image_local": "/images/74825.png",
+   "image_local": "images/74825.png",
    "image_remote": null,
    "history": [
     {
@@ -35371,7 +35390,7 @@
     "last_krw"
    ],
    "source_url": "https://kream.co.kr/products/885121",
-   "image_local": "/images/885121.png",
+   "image_local": "images/885121.png",
    "image_remote": null,
    "history": [
     {
@@ -35449,7 +35468,7 @@
    "quote_status": "QUOTED",
    "missing_fields": [],
    "source_url": "https://kream.co.kr/products/960430",
-   "image_local": "/images/960430.png",
+   "image_local": "images/960430.png",
    "image_remote": null,
    "history": [
     {
@@ -35750,7 +35769,7 @@
     "last_krw"
    ],
    "source_url": "https://kream.co.kr/products/994653",
-   "image_local": "/images/994653.png",
+   "image_local": "images/994653.png",
    "image_remote": null,
    "history": [
     {
